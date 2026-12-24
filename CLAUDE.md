@@ -37,6 +37,8 @@ Supplied by the user on 2026-12-24.
   Estimates never replace actual figures. A spending limit is optional.
 - Model progression: no minimum number of models is set. Record each stage's
   configuration, results and cost.
+- Repository history: commits should be spread over time and show the work as
+  it happened. A repository recreated afterwards is not graded.
 
 ## Run invariants
 - Advocates run separately and receive the same charge sheet.
@@ -72,6 +74,43 @@ basis.
 - Label recommendations as recommendations, and cite sources.
 - Never commit secrets or API keys.
 - Never hand-edit run outputs. Report failed runs and checks as failures.
+
+## Recommended practices by stage
+From the course assistant's guidance. These are not lecturer requirements.
+
+**Every task**
+- Before changing files, present a plan: goal, success criteria, boundaries
+  and checks.
+- Stop and report if scope grows, the same fix keeps repeating, or the work no
+  longer serves the specification.
+- "Done" is a claim. Show the check that proves it.
+- Turn useful corrections into short rules here, and remove stale ones.
+
+**Specification**
+- State the problem, stakeholders, definition of done and what is out of scope.
+- Purpose: help a user weigh a hard judgment. Leave out features that do not
+  serve it.
+- Derive the gates from the specification before implementation.
+- If a build exposes a gap, revise the specification and record what changed
+  and why.
+
+**Architecture** (propose for approval)
+- Give each fact or calculation one authoritative home.
+- Keep model calls behind one defined interface.
+- Put routing, failure handling and checks in code, not only in prompts.
+- Treat charge sheet text and model output as untrusted data. Validate both,
+  and give each component only the access it needs.
+
+**Implementation**
+- Log every model call in one place: model, role, tokens, cost, latency, outcome.
+- Test failed, malformed and unexpected model responses.
+- Vet each dependency before proposing it.
+- If a secret is ever committed, treat it as exposed and replace it.
+
+**Review before merge**
+- Check the change against the specification, not only the test results.
+- Cover completeness, verification, engineering hygiene, rationale and
+  auditability.
 
 ## Approved decisions
 | Date | Decision | Reason |
