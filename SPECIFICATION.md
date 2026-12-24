@@ -256,7 +256,9 @@ beyond the pack's sequence; real-world criminal law; evidence excluded by E6.
 **Proposed:** other cases, and declaring any verdict correct.
 
 ## 11. Deferred decisions
-- **Prompt stage:** whether profile wording may be adapted (the pack calls the
-  advocate profiles "ready to use as prompts"), and how prompts are versioned
 - **Architecture stage:** technology, file formats, interface, retry limit
 - **Progression stage:** models, number of stages, any spending limit
+
+**Resolved at the prompt stage** (approved 2026-12-24):
+- Prompts keep the pack's original profile wording.
+- Each prompt carries an explicit version number in its header, starting at 1.0.

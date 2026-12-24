@@ -3,7 +3,8 @@
 Seven AI agents examine one hard decision from a well-known story and return
 three separate, reasoned verdicts. The verdicts are never combined.
 
-**Status:** specification approved. Nothing is implemented yet.
+**Status:** specification and agent prompts approved. The application is not
+implemented yet.
 
 ## The case
 TRB-JS-001: was Jon Snow justified in killing Daenerys Targaryen on purpose,
@@ -23,6 +24,23 @@ Based on the HBO series *Game of Thrones*.
 
 The judges apply principles drawn from these thinkers' books. They do not claim
 to give the thinkers' own verdicts.
+
+## Agent prompts
+The seven prompts are in `prompts/`. Each keeps its profile's original wording
+from the asset pack and states its version in the header.
+
+| Agent | Prompt |
+|---|---|
+| Jon Snow | [jon-snow.md](prompts/jon-snow.md) |
+| Tyrion Lannister | [tyrion-lannister.md](prompts/tyrion-lannister.md) |
+| Daenerys Targaryen | [daenerys-targaryen.md](prompts/daenerys-targaryen.md) |
+| Grey Worm | [grey-worm.md](prompts/grey-worm.md) |
+| Judge A | [judge-a.md](prompts/judge-a.md) |
+| Judge B | [judge-b.md](prompts/judge-b.md) |
+| Judge C | [judge-c.md](prompts/judge-c.md) |
+
+Advocate prompts have a slot for the charge sheet. Judge prompts have slots for
+the charge sheet and the four arguments, and none for another judge's ruling.
 
 ## How a run works
 1. Each advocate runs separately on the same charge sheet.

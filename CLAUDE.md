@@ -1,7 +1,8 @@
 # Tribunal: context for coding agents
 
 ## Status
-- Phase: specification approved. No code and no approved architecture.
+- Phase: specification and all seven agent prompts (`prompts/`) approved. No code
+  and no approved architecture.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
@@ -121,11 +122,11 @@ From the course assistant's guidance. These are not lecturer requirements.
 | 2026-12-24 | `SPECIFICATION.md` approved, including its Proposed decisions | Verified against the pack and the lecturer's texts |
 | 2026-12-24 | Advocates never see each other's arguments (section 5.2) | Keeps the four arguments independent |
 | 2026-12-24 | Failed runs: limited retries, both files still written, run marked INCOMPLETE (FR-14, FR-15) | Keeps failures and their cost visible |
+| 2026-12-24 | Prompts keep the pack's original profile wording | The pack is the primary source; avoids changes in meaning |
+| 2026-12-24 | Each prompt carries an explicit version number in its header, starting at 1.0 | Shows which version a run used |
 
 ## Open questions
 Raise each one at the development stage that needs it. Do not settle it early.
-- May the pack's profiles be reworded when they become prompts?
-- How are prompts versioned: Git history, explicit version numbers, or both?
 - Technology, file formats and model choices.
 
 ## Commands
