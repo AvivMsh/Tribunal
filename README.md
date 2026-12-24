@@ -3,7 +3,7 @@
 Seven AI agents examine one hard decision from a well-known story and return
 three separate, reasoned verdicts. The verdicts are never combined.
 
-**Status:** requirements analysis. Nothing is implemented yet.
+**Status:** specification approved. Nothing is implemented yet.
 
 ## The case
 TRB-JS-001: was Jon Snow justified in killing Daenerys Targaryen on purpose,
@@ -34,7 +34,7 @@ to give the thinkers' own verdicts.
 
 ## Charge sheet specification
 The case comes from the asset pack in `Materials/`. The project expresses it as
-a specification covering:
+a specification, [SPECIFICATION.md](SPECIFICATION.md), covering:
 - the goal and the reason for it
 - testable success criteria
 - architectural guidance
@@ -43,8 +43,6 @@ a specification covering:
 
 It also states what the charge sheet supplies, what the agents must produce
 from it, and how the result is checked.
-
-Not written yet.
 
 ## Evidence rules
 - Facts come only from the charge sheet and the TV series, up to and including

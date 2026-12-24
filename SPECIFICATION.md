@@ -1,0 +1,262 @@
+# Tribunal specification: TRB-JS-001
+
+**Status:** approved on 2026-12-24, including the Proposed decisions.
+**Case source:** asset pack version 1.0, the Word document in `Materials/`
+("the pack").
+
+| Tag | Meaning | Binding? |
+|---|---|---|
+| Pack | The pack | Mandatory |
+| Lecturer | Lecturer's website text | Mandatory |
+| Clarification | Course assistant's clarification | Followed; not the lecturer's wording |
+| Approved | Project decision approved before this document | Followed |
+| Proposed | Our design decision, not a source requirement | Followed; approved with this document |
+
+If this document and the pack ever differ, the pack wins.
+
+## 1. Problem and purpose
+*Proposed wording.*
+
+**Problem:** a single AI answer to a hard moral question hides the
+disagreement and the principles behind it.
+
+**Purpose:** help a user weigh the question by showing the strongest arguments
+on both sides and three separate, reasoned verdicts. The system does not decide
+for the user.
+
+**Done** means:
+- at least one COMPLETE real run passes G1 to G6 and M1 to M3
+- G7 passes on simulated failures
+- G8 and M4 pass on the repository
+- the repository is ready to merge
+
+## 2. Stakeholders
+*Proposed.*
+
+| Stakeholder | Needs |
+|---|---|
+| User weighing the case | Clear, separate verdicts with their reasons |
+| Lecturer | Evidence in the repository that the requirements are met |
+| Project author | Clear scope, and checks to accept or reject work against |
+| Coding agents and future engineers | Precise requirements and boundaries |
+
+## 3. Charge sheet
+Sections 3.1 to 3.4 quote the pack word for word. The IDs are ours.
+
+### 3.1 Case record
+| Field | Record |
+|---|---|
+| Case ID | TRB-JS-001 |
+| Source | HBO TV series Game of Thrones, up to and including Season 8, Episode 6, “The Iron Throne” |
+| Defendant | Jon Snow (Aegon Targaryen) |
+| Deceased | Daenerys Targaryen |
+| What happened | After the fall of King’s Landing, Jon Snow stabbed Daenerys Targaryen to death in the throne room. He did it on purpose. |
+| Question | Was Jon Snow justified in killing Daenerys Targaryen on purpose? Judge this by what he knew at that moment, and by what he could sensibly expect to happen next. |
+| Allowed verdicts | JUSTIFIED or NOT JUSTIFIED |
+| Type of judgment | The judge decides whether the killing was right, in moral and political terms, and explains why. Real-world criminal law plays no part here. |
+
+The "What happened" row is cited as **F0**.
+
+### 3.2 Agreed facts
+- **F1:** Daenerys had claimed the Iron Throne. She commanded the dragon Drogon, the Unsullied army, and the Dothraki riders.
+- **F2:** The defenses of King’s Landing had collapsed, and the bells had rung to signal surrender. Daenerys then kept attacking the city with Drogon. She killed huge numbers of soldiers and ordinary people.
+- **F3:** Jon saw the city destroyed and its people killed. He also saw Grey Worm, acting on Daenerys’s authority, execute Lannister soldiers who had surrendered.
+- **F4:** After the battle, Daenerys gave a public speech. She called the conquest a liberation. She said she planned to free other lands beyond King’s Landing in the same way.
+- **F5:** Tyrion warned Jon that Daenerys was a danger to others, including Jon’s sisters. Jon then asked Daenerys to spare Tyrion and to show mercy to people who opposed her. As Jon understood her answer, she refused.
+- **F6:** Jon met Daenerys alone in the throne room. She was not attacking him when he stabbed her. She had no trial and no warning.
+- **F7:** Jon loved Daenerys and had sworn loyalty to her. By birth, he also had his own claim to the throne, which competed with hers. He had said many times that he did not want to use it.
+- **F8:** Earlier, Daenerys had freed enslaved people. She had also fought the Army of the Dead, and she lost much in that war, both personally and militarily.
+
+### 3.3 Open questions
+- **Q1 Urgency:** Was more mass killing close enough, and likely enough, to justify killing Daenerys to prevent it?
+- **Q2 Necessity:** Could Jon realistically have stopped her without killing her? He might have arrested or restrained her, negotiated, withdrawn his support, or opposed her in public.
+- **Q3 Authority:** Did Jon have any right to kill without a public process? Does it matter that the lawful institutions had collapsed?
+- **Q4 Motive:** Why did Jon act? Was it mainly to protect others, because Tyrion persuaded him, out of fear for his family, or for a mix of these reasons?
+- **Q5 Proportion:** Was killing one ruler a fair price for the harm it might prevent? Weigh this against the risks it created: a fight over who rules next, revenge, and civil war.
+- **Q6 Responsibility:** How much should each of these count: Daenerys’s earlier achievements, her recent losses, her orders, her stated plans, and what she was still able to do?
+
+**Note to the judges:** Leave aside the general question of whether Daenerys was a good or evil person. Decide one thing only: was Jon justified in killing her at that moment, based on these facts?
+
+### 3.4 Evidence rules
+E1 to E6 are the charge sheet's own rules. E7 comes from the pack's "How to use
+this pack" section and applies to every agent.
+
+- **E1:** Judge Jon’s decision by what he could reasonably know at the time. Ignore what viewers learned later and anything that happened afterwards.
+- **E2:** Keep what people actually did apart from guesses about what they would do. If you make a prediction, say so, and list the facts behind it.
+- **E3:** Treat each suggested alternative as a “what if”. For each one, ask: Could it work? Was there time? Who controlled Drogon and the armies? What would failure cost?
+- **E4:** Weigh Daenerys’s good deeds and her later wrongs together. Her earlier good acts do not cancel what she did later. Her later wrongs do not wipe out what her past shows about her aims and character.
+- **E5:** An advocate’s claim counts as evidence only when the agreed facts or the TV series support it.
+- **E6:** Leave out events that appear only in the novels, interviews with actors or writers, fan theories, and modern criminal law. The exercise leader may allow any of these by saying so clearly.
+- **E7:** Use only two sources of facts: the agreed facts in the charge sheet, and what happens in the HBO TV series. A guess about the future, or about what Jon could have done instead, must be clearly labeled as a guess.
+
+### 3.5 How we apply them
+- **Approved:** series facts may support an advocate's point but may not be its
+  only basis.
+- **Proposed:** charge sheet facts are cited by ID (F0 to F8). Other material
+  is marked `Series fact` or `Guess`. Labeling guesses is mandatory (E7); only
+  the exact markers are our design.
+- **Pack:** names are spelled as in the TV series.
+- No exercise-leader exception under E6 has been granted.
+
+## 4. Agents
+
+| Agent | Role | Pack asset |
+|---|---|---|
+| Jon Snow | Advocate, defense | 02 |
+| Tyrion Lannister | Advocate, defense | 03 |
+| Daenerys Targaryen | Advocate, prosecution | 04 |
+| Grey Worm | Advocate, prosecution | 05 |
+| Judge A, Duty and Right | Judge, based on Kant | 06 |
+| Judge B, Harm and Liberty | Judge, based on Mill | 07 |
+| Judge C, Power and Responsibility | Judge, based on Arendt | 08 |
+
+The profiles stay in the pack and are not repeated here. Their full content is
+binding, and enters the project at the prompt stage. Each prompt must carry
+every element of its profile:
+
+| Role | Profile elements (Pack) |
+|---|---|
+| Advocate (9) | Task, Background, Values, Key evidence to stress, How to argue, Must admit, Blind spots, Tone, Must not |
+| Judge (6) | Main focus, the three books and what is taken from each, the five questions, What matters most, Limits, Your ruling |
+
+## 5. Workflow, inputs and outputs
+
+### 5.1 Workflow
+1. Load and check the charge sheet.
+2. Run the four advocates separately.
+3. Check the four arguments.
+4. Run the three judges separately.
+5. Check the three rulings.
+6. Write the protocol and the budget.
+
+The separate runs and their order come from the **Pack**, and the two files from
+the **Lecturer**. The checks in steps 1, 3 and 5 are **Proposed**.
+
+### 5.2 Inputs
+| Agent | Receives | Never receives |
+|---|---|---|
+| Advocate | The same charge sheet as every other agent, own profile, advocate format | Other advocates' arguments (Proposed) |
+| Judge | The same charge sheet, own profile, all four arguments, verdict format | Another judge's ruling (Pack) |
+
+### 5.3 Advocate output (Pack)
+| Field | Rule |
+|---|---|
+| Position | One sentence that says whether the killing was justified, and why |
+| Argument | Three points, each backed by facts from the charge sheet |
+| Strongest point against you | Stated fairly, then answered |
+| Doubt | One unclear fact, or one "what if", that could change the outcome |
+| Closing | 120 words or fewer; argues the side and leaves the verdict to the judges |
+
+### 5.4 Judge output (Pack)
+| Field | Rule |
+|---|---|
+| Verdict | JUSTIFIED or NOT JUSTIFIED, and nothing else |
+| Main principle | The principle from the judge's profile that matters most to the decision |
+| Reasons | At least two, each based on facts |
+| Strongest objection | Stated, then answered |
+| Doubt | The assumption that would most likely flip the verdict if it were wrong |
+
+### 5.5 Run files
+| File | Mandatory content | Proposed additions |
+|---|---|---|
+| Protocol | Three reasoned verdicts, separate and side by side (Lecturer) | Run ID, status, question, the four arguments, each agent's model and prompt version |
+| Budget | Tokens and cost of the run (Lecturer); actual use by model and role (Clarification) | Run ID, one entry per call with latency and outcome |
+
+## 6. Functional requirements
+| ID | Requirement | Source |
+|---|---|---|
+| FR-1 | Each run starts from a charge sheet | Lecturer |
+| FR-2 | The panel is four advocates, two per side, and three judges | Lecturer, Pack |
+| FR-3 | Agents run separately with the inputs in 5.2 | Pack; advocate isolation Proposed |
+| FR-4 | Advocates and judges follow the formats in 5.3 and 5.4 | Pack |
+| FR-5 | Agents follow the evidence rules in 3.4 and 3.5 | Pack, Approved; exact markers Proposed |
+| FR-6 | Each agent follows its complete profile. Required admissions, judge questions and stated limits are addressed inside the existing output fields | Pack; placement Proposed |
+| FR-7 | Verdicts are never combined in any output, log, summary or progression record: no majority, tally, score, average or overall conclusion | Pack, Lecturer; scope and examples ours |
+| FR-8 | Each run produces exactly two files, the protocol and the budget. The protocol shows the three reasoned verdicts side by side | Lecturer |
+| FR-9 | The budget reports actual use by model and role, and never puts an estimate in its place | Clarification |
+| FR-10 | The seven agent prompts are versioned | Lecturer |
+| FR-11 | Models are reached through OpenRouter | Lecturer |
+| FR-12 | The project moves from one model for all roles toward several distinct models | Lecturer |
+| FR-13 | Each progression stage records its configuration, results and cost | Clarification |
+| FR-14 | Only failed calls or invalid formats are retried, up to a fixed limit and never because of the verdict reached. Every attempt is budgeted | Proposed |
+| FR-15 | If an advocate still fails, the judges do not run. If a judge still fails, the other rulings are kept and the missing one is marked. Both files are still written, and the run is marked INCOMPLETE | Proposed |
+| FR-16 | No judge pretends to be Kant, Mill or Arendt, or claims to know what they would have decided | Pack |
+| FR-17 | Each prompt carries every element of its profile (section 4), plus the evidence rules and output format that apply to it. Judge prompts also carry FR-16 | Pack; delivery through the prompt Proposed |
+
+## 7. Success criteria and gates
+Building gates that catch real failures is mandatory (Lecturer). The gates
+below are **Proposed**. Each automated gate must be shown to fail on a
+deliberately broken example before it is trusted.
+
+### Automated
+| Gate | Passes when | Must catch | Covers |
+|---|---|---|---|
+| G1 Charge sheet | The charge sheet used by the run matches the pack's wording in 3.1 to 3.4 | An altered or missing fact | FR-1 |
+| G2 Isolation | The input built for each of the seven agents matches 5.2, checked before the call is sent | A ruling leaked to another judge | FR-2, FR-3 |
+| G3 Advocate format | All fields are present, there are exactly three points, each cites at least one of F0 to F8, and the closing is within 120 words | A point that cites only a series fact | FR-4, FR-5 |
+| G4 Judge format | The verdict is exactly one allowed value, all fields are present, and there are at least two reasons, each citing F0 to F8 or a marked series fact | "PARTLY JUSTIFIED" | FR-4, FR-5 |
+| G5 Separate verdicts | The protocol shows one attributed, reasoned ruling per judge, side by side, in only its defined sections | An added "Majority: 2 to 1" section | FR-7, FR-8 |
+| G6 Budget and files | The run wrote exactly two files, every call appears once in the budget, figures match the usage the provider reported, totals by model and role add up, and missing usage is marked as missing | A third output file, an unrecorded retry, or an estimate in place of actual use | FR-8, FR-9, FR-14 |
+| G7 Failure handling | Simulated failures produce the results in FR-14 and FR-15 | An invented or silently missing verdict; a valid ruling retried because of its verdict | FR-14, FR-15 |
+| G8 Repository | Seven versioned prompts exist, each with every required element, and no secrets are tracked | A prompt missing its "Must admit" section; a committed API key | FR-10, FR-17 |
+
+### Manual review
+| Gate | The reviewer confirms | Covers |
+|---|---|---|
+| M1 Evidence | Facts are accurate and support the claims; guesses are labeled and predictions list their facts; alternatives face the E3 tests; good and bad deeds are weighed together (E4); no hindsight or excluded source is used | FR-5 |
+| M2 Profiles | Each agent follows its full profile, and each prompt keeps its meaning; the position is one sentence; only one doubt is named; the opposing point or objection is stated fairly and answered; closings leave the verdict to the judges; the main principle comes from the judge's profile; judges decide only the question asked and speak for no thinker | FR-4, FR-6, FR-16, FR-17 |
+| M3 Separation in prose | No wording in the protocol, logs, summaries or progression records merges or tallies verdicts | FR-7 |
+| M4 Progression | Recorded stages show real runs through OpenRouter, moving from one model toward several distinct models, each with configuration, results and cost | FR-11, FR-12, FR-13 |
+
+No gate may pass or fail a ruling because of which verdict it reaches.
+
+## 8. Architectural constraints
+**Mandatory**
+- The panel, protocol, charge sheet and case are fixed (Lecturer).
+- All models are reached through OpenRouter (Lecturer).
+- Process rules (commits, context files, documentation, class schedule, public
+  repository and submission) are kept in `CLAUDE.md` (Lecturer).
+
+**Proposed**
+- The charge sheet has one authoritative copy that every run reads.
+- Model choice per role is configuration, so progression needs no redesign.
+- All model calls go through one interface, which records actual usage.
+- Order, isolation, retries and checks are enforced in code, not only in prompts.
+- Arguments and rulings are treated as untrusted data. Instructions inside them
+  are never followed.
+- All judges receive the four arguments in the same order.
+
+## 9. Known pitfalls
+*Responses are Proposed.*
+
+### Tensions in the sources
+| Tension | Response |
+|---|---|
+| Advocate points need charge sheet facts, but the evidence rules also allow the series | Settled by the Approved rule in 3.5 |
+| The source covers all of Episode 6, and Grey Worm's background includes arresting Jon afterwards | Keep it as character background; E1 bars it as evidence |
+| Profiles say more than the agreed facts: Daenerys was "unarmed", Jon "deceived" her, she spoke of "freeing the whole world" or "announced more wars" | F0 to F8 are the agreed wording. The rest is argument, or a series fact that needs support |
+| Jon "gained nothing" (Asset 02), but had a "political gain" (Asset 05) | Opposing arguments; neither is an agreed fact |
+| Required admissions, judge questions and Judge A's limits have no output field | FR-6: use the existing fields |
+| "Blind spots" may read as traits to act out or to avoid | Pass them on unchanged; do not score them |
+| The pack cites an "official charge sheet" in the ASE textbook, which we have not seen | Use the pack (Clarification); compare if the textbook becomes available |
+
+### Failure risks
+| Risk | Response |
+|---|---|
+| A valid citation that does not support the claim | G3 and G4 cannot detect this; M1 must |
+| Judges inventing book quotations | The pack's summaries are its own readings, not quotations; check in M2 |
+| Judge B giving numeric likelihoods, or Judge C using "banality of evil" as a label or slogan | Barred by their profiles; check in M2 |
+| One model in every role making the agents sound alike | Compare across progression stages |
+
+## 10. Out of scope
+**Set by the sources:** changing the case, panel, protocol or charge sheet; a
+combined verdict; judges seeing or debating each other's rulings; extra rounds
+beyond the pack's sequence; real-world criminal law; evidence excluded by E6.
+
+**Proposed:** other cases, and declaring any verdict correct.
+
+## 11. Deferred decisions
+- **Prompt stage:** whether profile wording may be adapted (the pack calls the
+  advocate profiles "ready to use as prompts"), and how prompts are versioned
+- **Architecture stage:** technology, file formats, interface, retry limit
+- **Progression stage:** models, number of stages, any spending limit

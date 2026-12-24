@@ -1,7 +1,7 @@
 # Tribunal: context for coding agents
 
 ## Status
-- Phase: requirements analysis. No code and no approved architecture.
+- Phase: specification approved. No code and no approved architecture.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
@@ -11,7 +11,8 @@
 2. The case asset pack in `Materials/` (do not edit)
 3. The course assistant's clarifications, in
    `Materials/CourseRequirements.md`, Part 2 (not the lecturer's own wording)
-4. Decisions approved by the user, recorded below
+4. `SPECIFICATION.md`: the approved requirements, gates and design decisions
+5. Decisions approved by the user, recorded below
 
 If sources conflict, stop and ask. Never resolve a conflict silently.
 
@@ -117,12 +118,12 @@ From the course assistant's guidance. These are not lecturer requirements.
 |---|---|---|
 | 2026-12-24 | "Agent run" means coding-agent tasks | Working interpretation; not confirmed by the lecturer |
 | 2026-12-24 | Series facts may support an advocate's point but not be its only basis | Reconciles the pack's evidence rules with its advocate output format |
+| 2026-12-24 | `SPECIFICATION.md` approved, including its Proposed decisions | Verified against the pack and the lecturer's texts |
+| 2026-12-24 | Advocates never see each other's arguments (section 5.2) | Keeps the four arguments independent |
+| 2026-12-24 | Failed runs: limited retries, both files still written, run marked INCOMPLETE (FR-14, FR-15) | Keeps failures and their cost visible |
 
 ## Open questions
 Raise each one at the development stage that needs it. Do not settle it early.
-- May advocates see each other's arguments? The pack says to run them
-  separately but does not explicitly forbid it.
-- What happens when an agent fails or returns invalid output?
 - May the pack's profiles be reworded when they become prompts?
 - How are prompts versioned: Git history, explicit version numbers, or both?
 - Technology, file formats and model choices.
