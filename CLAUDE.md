@@ -1,8 +1,9 @@
 # Tribunal: context for coding agents
 
 ## Status
-- Phase: specification, prompts 1.0 and architecture approved. No code yet.
-- Next: step 1 of the implementation plan below.
+- Phase: implementation. Steps 1 and 2 of the plan below are done: prompts 1.1, and
+  the charge sheet with its checksum and input building.
+- Next: step 3, the advocate and judge format checks.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
@@ -157,4 +158,6 @@ Each step ends with passing tests, the user's approval and a commit.
 After grading: save online runs, then delete the AWS resources and OpenRouter key.
 
 ## Commands
-None yet. Add only commands that have been run successfully.
+Add only commands that have been run successfully. Run them from the project root.
+- All tests, offline and free: `python -m unittest`
+- One test file: `python -m unittest tests.test_inputs`
