@@ -1,9 +1,10 @@
 # Tribunal: context for coding agents
 
 ## Status
-- Phase: implementation. Steps 1 to 3 of the plan below are done: prompts 1.1, the
-  charge sheet and input building, and the format checks.
-- Next: step 4, the OpenRouter client and failure handling, with a fake client.
+- Phase: implementation. Steps 1 to 4 of the plan below are done: prompts 1.1, the
+  charge sheet and input building, the format checks, and the OpenRouter client
+  with failure handling. No real model call has been made.
+- Next: step 5, run files and a complete offline run.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
@@ -150,12 +151,27 @@ Each step ends with passing tests, the user's approval and a commit.
 4. OpenRouter client and failures, with a fake client (G7).
 5. Runs and files: a complete offline run (G5, G6).
 6. API and web page, tested locally (G9, M5).
-7. Stage 1: one real test call, a full run with one model, manual review.
+7. Stage 1: one real test call, a full run with one model, manual review. Not
+   approved until the real-run review checklist below is complete.
 8. Stages 2 and 3, each after the user's approval.
 9. Final documents, private files removed from history, `main`, public repository.
 10. Deploy, repeat M5 on the live URL, add the URL to `README.md`, submit.
 
 After grading: save online runs, then delete the AWS resources and OpenRouter key.
+
+## Real-run review checklist
+Work from the files, not from conversation memory. After the first real run:
+1. Read the saved protocol and budget of that run.
+2. Complete every item, R1 to R8, in `reviews.md`, "First real run". They include:
+   - whether cited facts genuinely support each argument and reason (R1)
+   - whether each position is one sentence (R2)
+   - whether any answer cites a nonexistent fact, such as F9 (R3)
+   - every other known limit of G3 and G4 (R4 to R8)
+3. Record results and evidence in `reviews.md`, including failures.
+4. Fix every violation of the lecturer's requirements and check it in a new run
+   before asking the user to approve step 7.
+
+Repeat the checklist for each later stage.
 
 ## Commands
 Add only commands that have been run successfully. Run them from the project root.
