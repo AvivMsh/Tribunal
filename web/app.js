@@ -68,11 +68,9 @@ async function loadConfigurations() {
   const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
   let problem = "";
   if (!configurations.length) problem = "No model configuration exists yet.";
-  else if (!data.access_code_set) problem = "Starting runs is switched off: no access code is set on the server.";
   else if (!data.key_set) problem = "No OpenRouter API key is set on the server.";
   else if (location.protocol !== "https:" && !local) problem = "Open this page over HTTPS to start a run.";
   $("start-button").disabled = Boolean(problem);
-  $("code").disabled = Boolean(problem);
   if (problem) say(problem + " Saved runs can still be viewed.");
 }
 
@@ -84,9 +82,8 @@ async function startRun(event) {
     const { id } = await api("runs", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ configuration: $("configuration").value, access_code: $("code").value }),
+      body: JSON.stringify({ configuration: $("configuration").value }),
     });
-    $("code").value = "";
     say("The run has started. It continues even if you close this page.");
     location.hash = id;
     await loadSaved();

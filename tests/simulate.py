@@ -2,8 +2,7 @@
 
     python -m tests.simulate [folder for the runs]
 
-The access code is "simulated". Runs go to a temporary folder unless one is
-given, never to runs/, so that they cannot be mistaken for real results.
+Runs go to a temporary folder unless one is given, never to runs/, so that they cannot be mistaken for real results.
 """
 
 import sys
@@ -45,7 +44,7 @@ def main():
     folder = Path(sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp(prefix="tribunal-"))
     config = Config("simulated", "Simulated answers (no real models)", 1000,
                     {id: MODEL for id in IDS})
-    app = create_app({"simulated": config}, "no-key", "simulated", folder, SimulatedClient)
+    app = create_app({"simulated": config}, "no-key", folder, SimulatedClient)
     print(f"Simulated Tribunal at http://127.0.0.1:{PORT}, runs in {folder}", flush=True)
     serve(app, host="127.0.0.1", port=PORT, ident=None)
 

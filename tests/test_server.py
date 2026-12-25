@@ -13,7 +13,6 @@ from tests.test_run import CUT_OFF, IDS, MODELS, FakeClient, answered
 from tribunal import storage
 from tribunal.server import Config, ConfigError, create_app, load_configs
 
-CODE = "test access code"
 KEY = "test-key-not-real"
 CONFIG = Config("stage-x", "Stage X", 500, MODELS)
 
@@ -31,7 +30,7 @@ class ApiCase(unittest.TestCase):
         logging.disable(logging.CRITICAL)
         self.addCleanup(logging.disable, logging.NOTSET)
 
-    def make_app(self, key=KEY, code=CODE):
+    def make_app(self, key=KEY):
         def make_client(api_key, max_tokens):
             client = FakeClient(self.script)
             real_call = client.call
@@ -44,11 +43,11 @@ class ApiCase(unittest.TestCase):
             self.clients.append((api_key, max_tokens, client))
             return client
 
-        app = create_app({"stage-x": CONFIG}, key, code, self.runs, make_client, lambda s: None)
+        app = create_app({"stage-x": CONFIG}, key, self.runs, make_client, lambda s: None)
         return app.test_client()
 
     def start(self, api=None, **changes):
-        body = {"configuration": "stage-x", "access_code": CODE} | changes
+        body = {"configuration": "stage-x"} | changes
         return (api or self.api).post("/api/runs", json=body)
 
     def finish(self, run_id):
@@ -67,33 +66,22 @@ class ApiCase(unittest.TestCase):
 
 
 class Starting(ApiCase):
-    def test_missing_or_wrong_access_code(self):
-        for code in (None, "", "wrong", CODE + "x", CODE[:-1], 1, [CODE], "\ud800"):
-            with self.subTest(code):
-                response = self.start(access_code=code)
-                self.assertEqual(response.status_code, 403)
-                self.assertIn("access code", response.json["error"])
-        for request in ({"data": "text"}, {"json": []}, {"json": {"configuration": "stage-x"}},
-                        {"data": {"access_code": CODE, "configuration": "stage-x"}}):
-            self.assertEqual(self.api.post("/api/runs", **request).status_code, 403)
-        self.assert_no_run()
-
-    def test_code_in_the_address_or_a_header_is_not_accepted(self):
-        response = self.api.post(f"/api/runs?access_code={CODE}", json={"configuration": "stage-x"},
-                                 headers={"X-Access-Code": CODE})
-        self.assertEqual(response.status_code, 403)
-        self.assert_no_run()
-
-    def test_no_run_can_start_without_an_access_code_on_the_server(self):
-        for missing in (None, "", "  "):
-            api = self.make_app(code=missing)
-            for given in ("", None, "  ", CODE):
-                self.assertEqual(self.start(api, access_code=given).status_code, 403)
+    def test_only_a_json_request_can_start_a_run(self):
+        # Another website can send these through a visitor's browser, but not JSON.
+        body = json.dumps({"configuration": "stage-x"})
+        for request in ({"data": {"configuration": "stage-x"}}, {"data": body},
+                        {"data": body, "content_type": "text/plain"}, {"json": []},
+                        {"query_string": {"configuration": "stage-x"}}):
+            with self.subTest(request):
+                self.assertEqual(self.api.post("/api/runs", **request).status_code, 400)
+        self.assertEqual(self.api.get("/api/runs?configuration=stage-x").json, {"runs": []})
         self.assert_no_run()
 
     def test_no_run_can_start_without_a_key(self):
-        response = self.start(self.make_app(key=None))
-        self.assertEqual(response.status_code, 503)
+        for missing in (None, "", "  "):
+            api = self.make_app(key=missing)
+            self.assertFalse(api.get("/api/configs").json["key_set"])
+            self.assertEqual(self.start(api).status_code, 503)
         self.assert_no_run()
 
     def test_unknown_configuration(self):
@@ -103,7 +91,7 @@ class Starting(ApiCase):
         self.assert_no_run()
 
     def test_oversized_request(self):
-        self.assertIn(self.start(access_code="x" * 5000).status_code, (403, 413))
+        self.assertIn(self.start(extra="x" * 5000).status_code, (400, 413))
         self.assert_no_run()
 
     def test_second_run_while_one_is_active(self):
@@ -203,12 +191,12 @@ class Results(ApiCase):
 class PageAndSettings(ApiCase):
     def test_configurations_show_models_but_no_secrets(self):
         response = self.api.get("/api/configs")
-        self.assertEqual((response.json["key_set"], response.json["access_code_set"]), (True, True))
+        self.assertEqual(list(response.json), ["key_set", "configurations"])
+        self.assertTrue(response.json["key_set"])
         config = response.json["configurations"][0]
         self.assertEqual((config["id"], len(config["models"])), ("stage-x", 7))
         self.assertEqual(config["models"]["Jon Snow"], "maker/jon-snow")
         self.assertNotIn(KEY, response.text)
-        self.assertNotIn(CODE, response.text)
 
     def test_page_files_are_served_and_nothing_is_cacheable(self):
         for path in ("/", "/app.js", "/style.css", "/api/configs", "/api/runs", "/api/none"):

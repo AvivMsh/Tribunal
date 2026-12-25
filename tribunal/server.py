@@ -1,6 +1,5 @@
 """The API and the web page (SPECIFICATION.md, sections 8.4 and 8.5)."""
 
-import hmac
 import logging
 import re
 import threading
@@ -86,13 +85,13 @@ class Runner:
             self.active = None
 
 
-def create_app(configs, api_key, access_code, runs_folder=storage.RUNS,
+def create_app(configs, api_key, runs_folder=storage.RUNS,
                make_client=OpenRouterClient, sleep=time.sleep):
     app = Flask(__name__, static_folder=ROOT / "web", static_url_path="")
     app.config["MAX_CONTENT_LENGTH"] = 4096
     app.json.sort_keys = False
     runner = Runner(runs_folder, sleep)
-    api_key, access_code = (api_key or "").strip(), (access_code or "").strip()
+    api_key = (api_key or "").strip()
 
     def folder_of(run_id):
         folder = runs_folder / run_id
@@ -107,7 +106,6 @@ def create_app(configs, api_key, access_code, runs_folder=storage.RUNS,
         names = {agent.id: agent.name for agent in ADVOCATES + JUDGES}
         return jsonify(
             key_set=bool(api_key),
-            access_code_set=bool(access_code),
             configurations=[
                 {"id": c.id, "title": c.title, "max_tokens": c.max_tokens,
                  "models": {names[id]: model for id, model in c.models.items()}}
@@ -117,13 +115,10 @@ def create_app(configs, api_key, access_code, runs_folder=storage.RUNS,
 
     @app.post("/api/runs")
     def start():
+        # Only JSON is read: a form on another website cannot send it, so it
+        # cannot start runs through a visitor's browser.
         body = request.get_json(silent=True)
         body = body if isinstance(body, dict) else {}
-        # The code comes first, so that nothing else is revealed without it.
-        if not access_code:
-            return _error(403, "Starting runs is switched off: no access code is set.")
-        if not _same(body.get("access_code"), access_code):
-            return _error(403, "The access code is missing or wrong.")
         if not api_key:
             return _error(503, "No OpenRouter API key is set on the server.")
         name = body.get("configuration")
@@ -206,10 +201,3 @@ def create_app(configs, api_key, access_code, runs_folder=storage.RUNS,
 
 def _error(status, message):
     return jsonify(error=message), status
-
-
-def _same(given, expected):
-    if not isinstance(given, str):
-        return False
-    # Takes the same time wherever the first difference is.
-    return hmac.compare_digest(given.encode("utf-8", "replace"), expected.encode("utf-8"))

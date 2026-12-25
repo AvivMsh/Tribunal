@@ -214,7 +214,7 @@ deliberately broken example before it is trusted.
 | G6 Budget and files | The run wrote exactly two files, every call appears once in the budget, figures match the usage the provider reported, totals by model and role add up, and missing usage is marked as missing | A third output file, an unrecorded retry, or an estimate in place of actual use | FR-8, FR-9, FR-14 |
 | G7 Failure handling | Simulated failures produce the results in FR-14 and FR-15 | An invented or silently missing verdict; a valid ruling retried because of its verdict | FR-14, FR-15 |
 | G8 Repository | Seven versioned prompts exist, each with every required element, and no secrets are tracked | A prompt missing its "Must admit" section; a committed API key | FR-10, FR-17 |
-| G9 API | Every endpoint works against a fake OpenRouter client | A start with a missing or wrong access code, an unknown configuration or file, or a second run while one is active | FR-18 |
+| G9 API | Every endpoint works against a fake OpenRouter client | A start without a key, from another website's form, or with an unknown configuration; an unknown file; a second run while one is active | FR-18 |
 
 ### Manual review
 | Gate | The reviewer confirms | Covers |
@@ -223,7 +223,7 @@ deliberately broken example before it is trusted.
 | M2 Profiles | Each agent follows its full profile, and each prompt keeps its meaning; the position is one sentence; only one doubt is named; the opposing point or objection is stated fairly and answered; closings leave the verdict to the judges; the main principle comes from the judge's profile; judges decide only the question asked and speak for no thinker | FR-4, FR-6, FR-16, FR-17 |
 | M3 Separation in prose | No wording in the protocol, logs, summaries or progression records merges or tallies verdicts | FR-7 |
 | M4 Progression | Recorded stages show real runs through OpenRouter, moving from one model toward several distinct models, each with configuration, results and cost | FR-11, FR-12, FR-13 |
-| M5 Web page | A full run works, the three rulings appear side by side with no tally, both files download, and saved runs survive a restart. On the live URL: it uses HTTPS, plain HTTP does not expose the access code, and status is never served from a cache | FR-18 |
+| M5 Web page | A full run works, the three rulings appear side by side with no tally, both files download, and saved runs survive a restart. On the live URL: it uses HTTPS, a run starts without any sign-in or setup, and status is never served from a cache | FR-18 |
 
 No gate may pass or fail a ruling because of which verdict it reaches.
 
@@ -297,7 +297,7 @@ Details approved at step 4 (2026-12-25):
 | Endpoint | Purpose |
 |---|---|
 | `GET /api/configs` | Configurations and their models, and whether a key is set |
-| `POST /api/runs` | Start a run; needs the access code in the request body |
+| `POST /api/runs` | Start a run; accepts only a JSON request naming a configuration |
 | `GET /api/runs` | List saved runs and their status, without verdicts |
 | `GET /api/runs/{id}` | Status, progress, the separate rulings, and usage |
 | `GET /api/runs/{id}/files/{name}` | Download `protocol.md` or `budget.json` |
@@ -308,9 +308,13 @@ Details approved at step 4 (2026-12-25):
 - Responses are not cacheable. Model text is shown as plain text only.
 
 ### 8.5 Access and hosting
-- The OpenRouter key and access code come from environment variables. If no
-  access code is set, no run can start. Viewing saved runs needs no code.
-- The server uses its own OpenRouter key with a low spending cap.
+- The OpenRouter key comes from an environment variable and never reaches the page.
+  Without it, no run can start, but saved runs can be viewed.
+- Anyone who can open the page can start a run, without signing in (decided on
+  2026-12-25; this replaces the earlier access code). The protections are one run at
+  a time and the server's own OpenRouter key with a low spending cap.
+- Accepted trade-off: online, strangers could use up that cap or keep the app busy.
+  The cap limits the cost; if it is reached, runs fail until the user raises it.
 - Development and verification are local. Deployment is the last step.
 - Hosting is temporary: one AWS Lightsail server behind a Lightsail distribution
   with a free `amazonlightsail.com` HTTPS address, about $7.50 a month.

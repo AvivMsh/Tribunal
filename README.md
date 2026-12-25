@@ -90,7 +90,7 @@ python -m venv .venv
 ```
 
 **Try it without a key or any cost.** This runs the real page and server with
-made-up answers. Open http://127.0.0.1:8001 and use the access code `simulated`:
+made-up answers. Open http://127.0.0.1:8001:
 
 ```
 .venv/Scripts/python -m tests.simulate
@@ -99,15 +99,15 @@ made-up answers. Open http://127.0.0.1:8001 and use the access code `simulated`:
 **Tests**, offline and free: `.venv/Scripts/python -m unittest`
 
 **Real runs** cost money and need an [OpenRouter](https://openrouter.ai) key with a
-low spending cap. In PowerShell 7, set the key and an access code of your choice for
-this window only, start the application, and open http://127.0.0.1:8000:
+low spending cap. In PowerShell 7, set the key for this window only, start the
+application, and open http://127.0.0.1:8000:
 
 ```
 $env:OPENROUTER_API_KEY = Read-Host -MaskInput "OpenRouter key"
-$env:TRIBUNAL_ACCESS_CODE = Read-Host -MaskInput "Access code"
 .venv/Scripts/python -m tribunal
 ```
 
+The page needs no sign-in: anyone who can open it can start a run, one at a time.
 Never write the key in a file of this project. Model configurations are in `config/`.
 
 ## Model progression

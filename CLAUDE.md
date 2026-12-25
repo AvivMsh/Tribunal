@@ -142,6 +142,7 @@ From the course assistant's guidance. These are not lecturer requirements.
 | 2026-12-25 | Stage 1 uses `anthropic/claude-haiku-5.5` for all seven agents | Low cost ($0.10 input, $0.50 output per million tokens on this date) and fairly predictable length |
 | 2026-12-25 | At most 8,000 tokens per answer | A cut-off answer fails its agent; unused tokens cost nothing |
 | 2026-12-25 | $1 spending cap on the OpenRouter key; automatic top-up off | Limits the damage of a mistake or a leaked key |
+| 2026-12-25 | No access code: anyone who can open the page can start a run. One run at a time and the key's spending cap stay | The lecturer can run it without sign-in or setup |
 
 ## Open questions
 Raise each one at the development stage that needs it. Do not settle it early.
@@ -186,7 +187,7 @@ On Linux, use `.venv/bin/python` instead of `.venv/Scripts/python`.
 - All tests, offline and free: `.venv/Scripts/python -m unittest`
 - One test file: `.venv/Scripts/python -m unittest tests.test_inputs`
 - Page with simulated answers: `.venv/Scripts/python -m tests.simulate`, then open
-  http://127.0.0.1:8001 (access code: `simulated`)
+  http://127.0.0.1:8001
 - The application: `.venv/Scripts/python -m tribunal`, then open
-  http://127.0.0.1:8000. It reads `OPENROUTER_API_KEY` and `TRIBUNAL_ACCESS_CODE`,
-  and optionally `TRIBUNAL_HOST` and `TRIBUNAL_PORT`, from the environment
+  http://127.0.0.1:8000. It reads `OPENROUTER_API_KEY`, and optionally
+  `TRIBUNAL_HOST` and `TRIBUNAL_PORT`, from the environment
