@@ -271,11 +271,18 @@ and Waitress as its only dependencies; files on the server instead of a database
 ### 8.3 Failures
 | Situation | Action |
 |---|---|
-| Timeout, rate limit, server error, empty answer or invalid format | Same input again, up to 3 attempts in total |
+| Timeout, lost connection, rate limit, server error, empty, unreadable or unfinished answer (for example, stopped by a content filter), or invalid format | Same input again, up to 3 attempts in total |
 | Missing or invalid key, no credit, rejected request | Stop the run with a clear message |
 | Answer cut off by the length limit | That agent fails without a retry |
 
 An agent that still fails is handled by FR-15.
+
+Details approved at step 4 (2026-12-25):
+- When an advocate finally fails, the remaining advocates are skipped too. The run
+  cannot finish, and further calls would only cost money.
+- After a failed call, the app waits 5 seconds before the second attempt and 20
+  before the third. A badly formatted answer is retried at once.
+- A call fails after about 5 minutes without data.
 
 ### 8.4 API and storage
 | Endpoint | Purpose |

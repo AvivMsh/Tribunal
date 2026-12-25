@@ -1,0 +1,175 @@
+"""G7 (failure handling): FR-14 and FR-15, with a fake client."""
+
+import re
+import unittest
+from decimal import Decimal
+from unittest import mock
+
+from tests.test_checks import ARGUMENT, RULING
+from tribunal import run as run_module
+from tribunal.client import RETRY, STOP_AGENT, STOP_RUN, Reply, Usage
+from tribunal.inputs import ADVOCATES, JUDGES, InputError
+from tribunal.run import COMPLETE, INCOMPLETE, run_tribunal
+
+AGENTS = ADVOCATES + JUDGES
+IDS = [agent.id for agent in AGENTS]
+MODELS = {id: f"maker/{id}" for id in IDS}
+USAGE = Usage(100, 20, 120, Decimal("0.001"))
+
+BUSY = Reply("rate limited", RETRY, detail="429: busy")
+CUT_OFF = Reply("cut off", STOP_AGENT, text="## Verdict\nJUSTIFIED", detail="limit", usage=USAGE)
+REJECTED = Reply("rejected", STOP_RUN, detail="402: no credit")
+
+
+def answered(text):
+    return Reply("answered", text=text, usage=USAGE)
+
+
+class FakeClient:
+    """Plays scripted replies per agent, then valid answers."""
+
+    def __init__(self, script=None):
+        self.script = {id: list(replies) for id, replies in (script or {}).items()}
+        self.inputs = []  # (agent id, model, text)
+
+    def call(self, model, text):
+        name = re.search(r"^You are ([^,.]*?)(?:,| of the Tribunal)", text, re.MULTILINE)[1]
+        agent = next(a for a in AGENTS if a.name == name)
+        self.inputs.append((agent.id, model, text))
+        if self.script.get(agent.id):
+            return self.script[agent.id].pop(0)
+        return answered(RULING if agent.is_judge else ARGUMENT)
+
+
+class RunCase(unittest.TestCase):
+    def play(self, script=None):
+        self.client = FakeClient(script)
+        self.waits = []
+        run = run_tribunal(self.client, MODELS, sleep=self.waits.append)
+        # Holds for every run: each call is recorded once, in order.
+        self.assertEqual([(c.agent.id, c.requested_model) for c in run.calls],
+                         [(id, model) for id, model, _ in self.client.inputs])
+        # Every agent has an answer or a stated problem, never both or neither.
+        self.assertEqual(sorted([*run.answers, *run.problems]), sorted(IDS))
+        self.assertEqual(run.status, INCOMPLETE if run.problems else COMPLETE)
+        return run
+
+    def called(self):
+        return [id for id, _, _ in self.client.inputs]
+
+
+class NormalRun(RunCase):
+    def test_seven_calls_in_order(self):
+        run = self.play()
+        self.assertEqual(run.status, COMPLETE)
+        self.assertEqual(self.called(), IDS)
+        self.assertEqual([model for _, model, _ in self.client.inputs], list(MODELS.values()))
+        self.assertEqual(set(run.prompt_versions), set(IDS))
+        self.assertEqual(self.waits, [])
+
+    def test_no_judge_sees_a_ruling(self):
+        rulings = {j.id: RULING.replace("Lawful authority", f"Principle of {j.id}") for j in JUDGES}
+        self.play({id: [answered(text)] for id, text in rulings.items()})
+        for _, _, text in self.client.inputs:
+            self.assertNotIn("Principle of judge", text)
+
+    def test_judge_inputs_exist_before_any_ruling(self):
+        events = []
+        real = run_module.build_input
+        client = FakeClient()
+
+        def build(agent, *rest):
+            events.append(("build", agent.id))
+            return real(agent, *rest)
+
+        def call(model, text):
+            reply = FakeClient.call(client, model, text)
+            events.append(("call", client.inputs[-1][0]))
+            return reply
+
+        client.call = call
+        with mock.patch.object(run_module, "build_input", build):
+            run_tribunal(client, MODELS)
+        judges = [event for event in events if event[1].startswith("judge")]
+        self.assertEqual([kind for kind, _ in judges], ["build"] * 3 + ["call"] * 3)
+
+
+class Retries(RunCase):
+    def test_failed_calls_are_retried_with_the_same_input_and_model(self):
+        run = self.play({"jon-snow": [BUSY, BUSY]})
+        self.assertEqual(run.status, COMPLETE)
+        first = [entry for entry in self.client.inputs if entry[0] == "jon-snow"]
+        self.assertEqual(len(first), 3)
+        self.assertEqual(len(set(first)), 1)
+        self.assertEqual([(c.attempt, c.outcome) for c in run.calls[:3]],
+                         [(1, "rate limited"), (2, "rate limited"), (3, "answered")])
+        self.assertEqual(self.waits, [5, 20])
+
+    def test_invalid_format_is_retried_and_its_cost_kept(self):
+        run = self.play({"judge-b": [answered("The killing was justified.")]})
+        self.assertEqual(run.status, COMPLETE)
+        attempts = [c for c in run.calls if c.agent.id == "judge-b"]
+        self.assertEqual([c.outcome for c in attempts], ["invalid format", "answered"])
+        self.assertEqual(attempts[0].reply.usage, USAGE)
+        self.assertEqual(self.waits, [])
+
+    def test_never_more_than_three_attempts(self):
+        self.play({"judge-a": [BUSY] * 10})
+        self.assertEqual(self.called().count("judge-a"), 3)
+        self.assertEqual(self.waits, [5, 20])
+
+    def test_a_valid_ruling_is_never_retried_because_of_its_verdict(self):
+        for verdict in ("JUSTIFIED", "NOT JUSTIFIED"):
+            ruling = RULING.replace("NOT JUSTIFIED", verdict)
+            run = self.play({j.id: [answered(ruling)] for j in JUDGES})
+            self.assertEqual(self.called(), IDS)
+            for judge in JUDGES:
+                self.assertEqual(run.answers[judge.id].fields["Verdict"], verdict)
+
+
+class FinalFailures(RunCase):
+    def test_failed_advocate_means_no_judge_runs(self):
+        run = self.play({"tyrion-lannister": [BUSY] * 3})
+        self.assertEqual(self.called(), ["jon-snow"] + ["tyrion-lannister"] * 3)
+        self.assertEqual(list(run.answers), ["jon-snow"])
+        self.assertIn("failed after 3 of 3 attempts", run.problems["tyrion-lannister"])
+        for id in IDS[2:]:
+            self.assertIn("not run: Tyrion Lannister gave no valid argument", run.problems[id])
+
+    def test_failed_judge_keeps_the_other_rulings(self):
+        run = self.play({"judge-a": [answered("PARTLY JUSTIFIED")] * 3})
+        self.assertEqual(set(run.problems), {"judge-a"})
+        self.assertIn("invalid format", run.problems["judge-a"])
+        self.assertEqual({"judge-b", "judge-c"} & set(run.answers), {"judge-b", "judge-c"})
+
+    def test_cut_off_ruling_is_not_retried_or_used(self):
+        run = self.play({"judge-b": [CUT_OFF]})
+        self.assertEqual(self.called(), IDS)
+        self.assertIn("failed after 1 of 3 attempts: cut off", run.problems["judge-b"])
+
+    def test_rejected_request_stops_everything_at_once(self):
+        run = self.play({"judge-b": [REJECTED]})
+        self.assertEqual(self.called(), IDS[:6])
+        self.assertIn("judge-a", run.answers)
+        self.assertIn("402: no credit", run.problems["judge-b"])
+        self.assertIn("not run: OpenRouter rejected the request", run.problems["judge-c"])
+
+
+class BeforeAnyCall(unittest.TestCase):
+    def test_bad_configuration(self):
+        for models in ({}, MODELS | {"judge-a": ""}, MODELS | {"judge-d": "maker/x"}):
+            client = FakeClient()
+            with self.assertRaisesRegex(ValueError, "one model for each"):
+                run_tribunal(client, models)
+            self.assertEqual(client.inputs, [])
+
+    def test_changed_charge_sheet(self):
+        client = FakeClient()
+        with mock.patch.object(run_module, "load_charge_sheet", side_effect=InputError("changed")):
+            with self.assertRaises(InputError):
+                run_tribunal(client, MODELS)
+        self.assertEqual(client.inputs, [])
+
+
+if __name__ == "__main__":
+    unittest.main()
