@@ -3,8 +3,8 @@
 ## Status
 - Phase: implementation. Steps 1 to 6 of the plan below are done, up to the API and
   web page, tested locally with simulated answers. No real model call has been made.
-- Next: step 7, stage 1. First settle the open questions below, then add
-  `config/stage-1.toml`.
+- Now: step 7, stage 1. `config/stage-1.toml` is ready. Still to do: one small test
+  call, a full real run, and the real-run review checklist.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
@@ -77,7 +77,8 @@ basis.
 ## Working agreement
 - Get the user's approval for architecture, technology and dependencies.
 - Label recommendations as recommendations, and cite sources.
-- Never commit secrets or API keys.
+- Never commit secrets or API keys. The user sets the OpenRouter key in their own
+  terminal. Never ask for it, print it or read it.
 - `Materials/` is private. Never push this repository until the Word document and
   `CourseRequirements.md` are removed from the whole Git history. Rewrite history
   only on the user's explicit instruction, keeping commit messages, dates and order.
@@ -138,10 +139,14 @@ From the course assistant's guidance. These are not lecturer requirements.
 | 2026-12-25 | Charge sheet compared once with the pack, then checked by checksum | The app must not depend on the private Word document |
 | 2026-12-25 | Temporary hosting on AWS Lightsail with a free AWS HTTPS address, about $7.50 a month | No domain purchase, little maintenance |
 | 2026-12-25 | Word document and `CourseRequirements.md` stay private and leave Git history before publishing | They are the course's materials |
+| 2026-12-25 | Stage 1 uses `anthropic/claude-haiku-5.5` for all seven agents | Low cost ($0.10 input, $0.50 output per million tokens on this date) and fairly predictable length |
+| 2026-12-25 | At most 8,000 tokens per answer | A cut-off answer fails its agent; unused tokens cost nothing |
+| 2026-12-25 | $1 spending cap on the OpenRouter key; automatic top-up off | Limits the damage of a mistake or a leaked key |
 
 ## Open questions
 Raise each one at the development stage that needs it. Do not settle it early.
-- Exact models for each stage, the answer length limit, and the spending cap.
+- Exact models for stages 2 and 3, and whether the length limit and spending cap
+  still fit.
 
 ## Implementation plan
 Each step ends with passing tests, the user's approval and a commit.

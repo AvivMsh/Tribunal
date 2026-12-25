@@ -256,8 +256,11 @@ class Configurations(unittest.TestCase):
             with self.subTest(name), self.assertRaisesRegex(ConfigError, "stage-1.toml"):
                 self.load(text)
 
-    def test_files_in_the_repository_are_valid(self):
-        load_configs()
+    def test_stage_1_uses_one_model_for_all_seven_agents(self):
+        stage = load_configs()["stage-1"]
+        self.assertEqual(len(stage.models), 7)
+        self.assertEqual(set(stage.models.values()), {"anthropic/claude-haiku-5.5"})
+        self.assertEqual(stage.max_tokens, 8000)
 
 
 del ApiCase  # only its subclasses are tests

@@ -348,9 +348,8 @@ beyond the pack's sequence; real-world criminal law; evidence excluded by E6.
 database, streaming, and parallel agent calls.
 
 ## 11. Deferred decisions
-- **Before stage 1:** the exact model, the answer length limit, and the spending
-  cap on the OpenRouter key
-- **Before stages 2 and 3:** the exact models
+- **Before stages 2 and 3:** the exact models, and whether the length limit and
+  spending cap still fit
 
 **Resolved at the prompt stage** (approved 2026-12-24):
 - Prompts keep the pack's original profile wording.
@@ -367,3 +366,10 @@ database, streaming, and parallel agent calls.
 | 1 | One model for all seven agents |
 | 2 | Two: one for the advocates, one for the judges |
 | 3 | Four: one for the advocates, a different one for each judge |
+
+**Resolved before stage 1** (approved 2026-12-25):
+- Model for all seven agents: `anthropic/claude-haiku-5.5`, in `config/stage-1.toml`.
+- Length limit: 8,000 tokens per answer. A cut-off answer fails its agent without a
+  retry, and only tokens actually used are paid for.
+- Spending cap: $1 on the OpenRouter key, without a reset, and automatic top-up off.
+- Reasoning settings are not sent, so the model's default applies.

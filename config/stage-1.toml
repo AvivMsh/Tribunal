@@ -1,0 +1,12 @@
+# Stage 1: one model for all seven agents.
+title = "Stage 1: one model (Claude Haiku 5.5)"
+max_tokens = 8000  # length limit for one answer
+
+[models]
+jon-snow = "anthropic/claude-haiku-5.5"
+tyrion-lannister = "anthropic/claude-haiku-5.5"
+daenerys-targaryen = "anthropic/claude-haiku-5.5"
+grey-worm = "anthropic/claude-haiku-5.5"
+judge-a = "anthropic/claude-haiku-5.5"
+judge-b = "anthropic/claude-haiku-5.5"
+judge-c = "anthropic/claude-haiku-5.5"
