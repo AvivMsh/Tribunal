@@ -1,10 +1,11 @@
 # Tribunal: context for coding agents
 
 ## Status
-- Phase: implementation. Steps 1 to 4 of the plan below are done: prompts 1.1, the
-  charge sheet and input building, the format checks, and the OpenRouter client
-  with failure handling. No real model call has been made.
-- Next: step 5, run files and a complete offline run.
+- Phase: implementation. Steps 1 to 5 of the plan below are done: prompts 1.1, the
+  charge sheet and input building, the format checks, the OpenRouter client with
+  failure handling, and the run files with a complete offline run. No real model
+  call has been made.
+- Next: step 6, the API and web page, tested locally.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 

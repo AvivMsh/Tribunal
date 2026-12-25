@@ -1,15 +1,18 @@
 """G7 (failure handling): FR-14 and FR-15, with a fake client."""
 
 import re
+import tempfile
 import unittest
 from decimal import Decimal
+from pathlib import Path
 from unittest import mock
 
 from tests.test_checks import ARGUMENT, RULING
 from tribunal import run as run_module
+from tribunal import storage
 from tribunal.client import RETRY, STOP_AGENT, STOP_RUN, Reply, Usage
 from tribunal.inputs import ADVOCATES, JUDGES, InputError
-from tribunal.run import COMPLETE, INCOMPLETE, run_tribunal
+from tribunal.run import COMPLETE, INCOMPLETE, run_agents, start_run
 
 AGENTS = ADVOCATES + JUDGES
 IDS = [agent.id for agent in AGENTS]
@@ -42,10 +45,24 @@ class FakeClient:
 
 
 class RunCase(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.runs = folder.name
+        # Files stay in memory for speed; every save is still checked in full.
+        # tests/test_storage.py covers the disk.
+        files = {}
+        self.enterContext(mock.patch.object(
+            storage, "_replace", lambda path, text: files.update({path: text})))
+        self.enterContext(mock.patch.object(
+            storage, "_read_files",
+            lambda folder: (files[folder / "protocol.md"], files[folder / "budget.json"])))
+
     def play(self, script=None):
         self.client = FakeClient(script)
         self.waits = []
-        run = run_tribunal(self.client, MODELS, sleep=self.waits.append)
+        run = start_run(MODELS, "test", self.runs)
+        run_agents(run, self.client, sleep=self.waits.append)
         # Holds for every run: each call is recorded once, in order.
         self.assertEqual([(c.agent.id, c.requested_model) for c in run.calls],
                          [(id, model) for id, model, _ in self.client.inputs])
@@ -89,7 +106,7 @@ class NormalRun(RunCase):
 
         client.call = call
         with mock.patch.object(run_module, "build_input", build):
-            run_tribunal(client, MODELS)
+            run_agents(start_run(MODELS, "test", self.runs), client)
         judges = [event for event in events if event[1].startswith("judge")]
         self.assertEqual([kind for kind, _ in judges], ["build"] * 3 + ["call"] * 3)
 
@@ -155,20 +172,21 @@ class FinalFailures(RunCase):
         self.assertIn("not run: OpenRouter rejected the request", run.problems["judge-c"])
 
 
-class BeforeAnyCall(unittest.TestCase):
+class BeforeAnyCall(RunCase):
+    """A run that cannot start calls no model and leaves no files."""
+
+    def tearDown(self):
+        self.assertEqual(list(Path(self.runs).iterdir()), [])
+
     def test_bad_configuration(self):
         for models in ({}, MODELS | {"judge-a": ""}, MODELS | {"judge-d": "maker/x"}):
-            client = FakeClient()
             with self.assertRaisesRegex(ValueError, "one model for each"):
-                run_tribunal(client, models)
-            self.assertEqual(client.inputs, [])
+                start_run(models, "test", self.runs)
 
     def test_changed_charge_sheet(self):
-        client = FakeClient()
         with mock.patch.object(run_module, "load_charge_sheet", side_effect=InputError("changed")):
             with self.assertRaises(InputError):
-                run_tribunal(client, MODELS)
-        self.assertEqual(client.inputs, [])
+                start_run(MODELS, "test", self.runs)
 
 
 if __name__ == "__main__":

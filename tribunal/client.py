@@ -167,4 +167,8 @@ def _as_dict(value):
 
 
 def _as_text(value):
-    return value if isinstance(value, str) else None
+    """Return clean text: writable as UTF-8, with \\n as the only line ending."""
+    if not isinstance(value, str):
+        return None
+    value = value.encode("utf-8", "replace").decode("utf-8")
+    return value.replace("\r\n", "\n").replace("\r", "\n")

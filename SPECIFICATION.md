@@ -167,6 +167,15 @@ so that G3 and G4 can count them. The prompts ask for this from version 1.1.
 | Protocol | Three reasoned verdicts, separate and side by side (Lecturer) | Run ID, status, question, the four arguments, each agent's model and prompt version |
 | Budget | Tokens and cost of the run (Lecturer); actual use by model and role (Clarification) | Run ID, one entry per call with latency and outcome |
 
+Details approved at step 5 (2026-12-25):
+- Rejected answers are kept in the protocol for review, with the reason for each.
+  They have their own section after the rulings, marked as not valid and not used,
+  and are never shown as an argument, ruling or verdict of the Tribunal.
+- Totals are given for the run, by role (advocate or judge), by agent and by
+  requested model.
+- Costs are stored as text, so they are never rounded. Every total says how many
+  calls did not report a figure. An unknown amount is never shown as zero.
+
 ## 6. Functional requirements
 | ID | Requirement | Source |
 |---|---|---|
