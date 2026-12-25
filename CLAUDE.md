@@ -1,18 +1,19 @@
 # Tribunal: context for coding agents
 
 ## Status
-- Phase: specification and all seven agent prompts (`prompts/`) approved. No code
-  and no approved architecture.
+- Phase: specification, prompts 1.0 and architecture approved. No code yet.
+- Next: step 1 of the implementation plan below.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
 ## Sources of truth
 1. The lecturer's website texts (Tribunal, Project Rules, Grade), in
-   `Materials/CourseRequirements.md`, Part 1
-2. The case asset pack in `Materials/` (do not edit)
+   `Materials/CourseRequirements.md`, Part 1 (private)
+2. The case asset pack in `Materials/` (private; do not edit)
 3. The course assistant's clarifications, in
-   `Materials/CourseRequirements.md`, Part 2 (not the lecturer's own wording)
-4. `SPECIFICATION.md`: the approved requirements, gates and design decisions
+   `Materials/CourseRequirements.md`, Part 2 (private; not the lecturer's own wording)
+4. `SPECIFICATION.md`: the approved requirements, gates and design decisions.
+   Section 8 is the architecture
 5. Decisions approved by the user, recorded below
 
 If sources conflict, stop and ask. Never resolve a conflict silently.
@@ -75,6 +76,10 @@ basis.
 - Get the user's approval for architecture, technology and dependencies.
 - Label recommendations as recommendations, and cite sources.
 - Never commit secrets or API keys.
+- `Materials/` is private. Never push this repository until the Word document and
+  `CourseRequirements.md` are removed from the whole Git history. Rewrite history
+  only on the user's explicit instruction, keeping commit messages, dates and order.
+- The application must never read from `Materials/`.
 - Never hand-edit run outputs. Report failed runs and checks as failures.
 
 ## Recommended practices by stage
@@ -124,10 +129,32 @@ From the course assistant's guidance. These are not lecturer requirements.
 | 2026-12-24 | Failed runs: limited retries, both files still written, run marked INCOMPLETE (FR-14, FR-15) | Keeps failures and their cost visible |
 | 2026-12-24 | Prompts keep the pack's original profile wording | The pack is the primary source; avoids changes in meaning |
 | 2026-12-24 | Each prompt carries an explicit version number in its header, starting at 1.0 | Shows which version a run used |
+| 2026-12-25 | Prompts move to version 1.1, adding only a numbering instruction. Any prompt text change raises the version | Lets G3 and G4 count points and reasons |
+| 2026-12-25 | Architecture in `SPECIFICATION.md` section 8: plain web page, Flask and Waitress, files instead of a database | Simplest option that also runs online |
+| 2026-12-25 | FR-18 (web interface with saved-runs list), G9 and M5 added | Lets the lecturer run and review without installing anything |
+| 2026-12-25 | One model first; stages 2 and 3 only after a successful full run | Verify before adding models |
+| 2026-12-25 | Charge sheet compared once with the pack, then checked by checksum | The app must not depend on the private Word document |
+| 2026-12-25 | Temporary hosting on AWS Lightsail with a free AWS HTTPS address, about $7.50 a month | No domain purchase, little maintenance |
+| 2026-12-25 | Word document and `CourseRequirements.md` stay private and leave Git history before publishing | They are the course's materials |
 
 ## Open questions
 Raise each one at the development stage that needs it. Do not settle it early.
-- Technology, file formats and model choices.
+- Exact models for each stage, the answer length limit, and the spending cap.
+
+## Implementation plan
+Each step ends with passing tests, the user's approval and a commit.
+1. Prompts 1.1: add the numbering instruction only.
+2. Inputs: charge sheet, one-time comparison, checksum, input building (G1, G2, G8).
+3. Checks: advocate and judge formats (G3, G4).
+4. OpenRouter client and failures, with a fake client (G7).
+5. Runs and files: a complete offline run (G5, G6).
+6. API and web page, tested locally (G9, M5).
+7. Stage 1: one real test call, a full run with one model, manual review.
+8. Stages 2 and 3, each after the user's approval.
+9. Final documents, private files removed from history, `main`, public repository.
+10. Deploy, repeat M5 on the live URL, add the URL to `README.md`, submit.
+
+After grading: save online runs, then delete the AWS resources and OpenRouter key.
 
 ## Commands
 None yet. Add only commands that have been run successfully.

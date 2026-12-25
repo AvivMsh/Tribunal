@@ -3,8 +3,8 @@
 Seven AI agents examine one hard decision from a well-known story and return
 three separate, reasoned verdicts. The verdicts are never combined.
 
-**Status:** specification and agent prompts approved. The application is not
-implemented yet.
+**Status:** specification, agent prompts and architecture approved. The
+application is not implemented yet.
 
 ## The case
 TRB-JS-001: was Jon Snow justified in killing Daenerys Targaryen on purpose,
@@ -51,8 +51,8 @@ the charge sheet and the four arguments, and none for another judge's ruling.
    - **Budget:** the run's actual token use and cost, by model and role
 
 ## Charge sheet specification
-The case comes from the asset pack in `Materials/`. The project expresses it as
-a specification, [SPECIFICATION.md](SPECIFICATION.md), covering:
+The case comes from an asset pack supplied by the course, which is not published
+here. The project expresses it as a specification, [SPECIFICATION.md](SPECIFICATION.md), covering:
 - the goal and the reason for it
 - testable success criteria
 - architectural guidance
@@ -69,13 +69,24 @@ from it, and how the result is checked.
 - Jon's decision is judged by what he could reasonably know at the time.
 - Guesses are labeled as guesses.
 
+## Architecture
+- **Web page:** plain HTML, CSS and JavaScript. It starts runs and shows their
+  status, the three rulings side by side, usage and cost, and saved runs.
+- **Backend:** Python with Flask and Waitress. It runs the seven agents through
+  OpenRouter, checks their answers and handles failures.
+- **Storage:** one folder per run with `protocol.md` and `budget.json`. There is
+  no database.
+
+Details are in [SPECIFICATION.md](SPECIFICATION.md), section 8. The finished
+application will also be available online during grading.
+
 ## Setup and usage
-To be written once the technology is approved and a run works.
+To be written once a run works.
 
 ## Model progression
 The project moves from one model for all roles toward several distinct models,
 reached through OpenRouter. Each stage records its configuration, results and
-cost so that stages can be compared.
+cost so that stages can be compared. The plan is one model, then two, then four.
 
 | Stage | Model configuration | Run files | Actual cost | What changed |
 |---|---|---|---|---|
@@ -89,5 +100,5 @@ To be written with the gates: what each one checks and how to run it.
   philosophical authority.
 
 ## Sources
-- Case asset pack: `Materials/`
+- Case asset pack: supplied by the course, not published here
 - Course: Agentic Software Engineering, Mikael Gorsky

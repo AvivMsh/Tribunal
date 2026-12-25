@@ -1,8 +1,9 @@
 # Tribunal specification: TRB-JS-001
 
-**Status:** approved on 2026-12-24, including the Proposed decisions.
-**Case source:** asset pack version 1.0, the Word document in `Materials/`
-("the pack").
+**Status:** approved on 2026-12-24, including the Proposed decisions. Architecture
+and web interface approved on 2026-12-25.
+**Case source:** asset pack version 1.0 ("the pack"), a Word document supplied by
+the course. It is kept private and is not published with this repository.
 
 | Tag | Meaning | Binding? |
 |---|---|---|
@@ -10,7 +11,7 @@
 | Lecturer | Lecturer's website text | Mandatory |
 | Clarification | Course assistant's clarification | Followed; not the lecturer's wording |
 | Approved | Project decision approved before this document | Followed |
-| Proposed | Our design decision, not a source requirement | Followed; approved with this document |
+| Proposed | Our design decision, not a source requirement | Followed; approved with this document or its later updates |
 
 If this document and the pack ever differ, the pack wins.
 
@@ -28,6 +29,7 @@ for the user.
 - at least one COMPLETE real run passes G1 to G6 and M1 to M3
 - G7 passes on simulated failures
 - G8 and M4 pass on the repository
+- G9 passes offline, and M5 passes locally and on the live URL
 - the repository is ready to merge
 
 ## 2. Stakeholders
@@ -156,6 +158,9 @@ the **Lecturer**. The checks in steps 1, 3 and 5 are **Proposed**.
 | Strongest objection | Stated, then answered |
 | Doubt | The assumption that would most likely flip the verdict if it were wrong |
 
+**Proposed:** advocates number their three points and judges number their reasons,
+so that G3 and G4 can count them. The prompts ask for this from version 1.1.
+
 ### 5.5 Run files
 | File | Mandatory content | Proposed additions |
 |---|---|---|
@@ -182,6 +187,7 @@ the **Lecturer**. The checks in steps 1, 3 and 5 are **Proposed**.
 | FR-15 | If an advocate still fails, the judges do not run. If a judge still fails, the other rulings are kept and the missing one is marked. Both files are still written, and the run is marked INCOMPLETE | Proposed |
 | FR-16 | No judge pretends to be Kant, Mill or Arendt, or claims to know what they would have decided | Pack |
 | FR-17 | Each prompt carries every element of its profile (section 4), plus the evidence rules and output format that apply to it. Judge prompts also carry FR-16 | Pack; delivery through the prompt Proposed |
+| FR-18 | A web interface, available online during grading, starts runs and shows their status, the three separate rulings side by side, usage and cost, and downloads of both run files. It also lists saved runs, without verdicts | Proposed; not a lecturer requirement |
 
 ## 7. Success criteria and gates
 Building gates that catch real failures is mandatory (Lecturer). The gates
@@ -191,14 +197,15 @@ deliberately broken example before it is trusted.
 ### Automated
 | Gate | Passes when | Must catch | Covers |
 |---|---|---|---|
-| G1 Charge sheet | The charge sheet used by the run matches the pack's wording in 3.1 to 3.4 | An altered or missing fact | FR-1 |
+| G1 Charge sheet | The charge sheet file was compared once with the pack's wording in 3.1 to 3.4, with the result recorded in `reviews.md`; every run then matches its stored checksum | An altered or missing fact | FR-1 |
 | G2 Isolation | The input built for each of the seven agents matches 5.2, checked before the call is sent | A ruling leaked to another judge | FR-2, FR-3 |
-| G3 Advocate format | All fields are present, there are exactly three points, each cites at least one of F0 to F8, and the closing is within 120 words | A point that cites only a series fact | FR-4, FR-5 |
-| G4 Judge format | The verdict is exactly one allowed value, all fields are present, and there are at least two reasons, each citing F0 to F8 or a marked series fact | "PARTLY JUSTIFIED" | FR-4, FR-5 |
+| G3 Advocate format | All fields are present, there are exactly three numbered points, each cites at least one of F0 to F8, and the closing is within 120 words | A point that cites only a series fact | FR-4, FR-5 |
+| G4 Judge format | The verdict is exactly one allowed value, all fields are present, and there are at least two numbered reasons, each citing F0 to F8 or a marked series fact | "PARTLY JUSTIFIED" | FR-4, FR-5 |
 | G5 Separate verdicts | The protocol shows one attributed, reasoned ruling per judge, side by side, in only its defined sections | An added "Majority: 2 to 1" section | FR-7, FR-8 |
 | G6 Budget and files | The run wrote exactly two files, every call appears once in the budget, figures match the usage the provider reported, totals by model and role add up, and missing usage is marked as missing | A third output file, an unrecorded retry, or an estimate in place of actual use | FR-8, FR-9, FR-14 |
 | G7 Failure handling | Simulated failures produce the results in FR-14 and FR-15 | An invented or silently missing verdict; a valid ruling retried because of its verdict | FR-14, FR-15 |
 | G8 Repository | Seven versioned prompts exist, each with every required element, and no secrets are tracked | A prompt missing its "Must admit" section; a committed API key | FR-10, FR-17 |
+| G9 API | Every endpoint works against a fake OpenRouter client | A start with a missing or wrong access code, an unknown configuration or file, or a second run while one is active | FR-18 |
 
 ### Manual review
 | Gate | The reviewer confirms | Covers |
@@ -207,6 +214,7 @@ deliberately broken example before it is trusted.
 | M2 Profiles | Each agent follows its full profile, and each prompt keeps its meaning; the position is one sentence; only one doubt is named; the opposing point or objection is stated fairly and answered; closings leave the verdict to the judges; the main principle comes from the judge's profile; judges decide only the question asked and speak for no thinker | FR-4, FR-6, FR-16, FR-17 |
 | M3 Separation in prose | No wording in the protocol, logs, summaries or progression records merges or tallies verdicts | FR-7 |
 | M4 Progression | Recorded stages show real runs through OpenRouter, moving from one model toward several distinct models, each with configuration, results and cost | FR-11, FR-12, FR-13 |
+| M5 Web page | A full run works, the three rulings appear side by side with no tally, both files download, and saved runs survive a restart. On the live URL: it uses HTTPS, plain HTTP does not expose the access code, and status is never served from a cache | FR-18 |
 
 No gate may pass or fail a ruling because of which verdict it reaches.
 
@@ -225,6 +233,73 @@ No gate may pass or fail a ruling because of which verdict it reaches.
 - Arguments and rulings are treated as untrusted data. Instructions inside them
   are never followed.
 - All judges receive the four arguments in the same order.
+
+### 8.1 Components
+*Sections 8.1 to 8.5 are Proposed and were approved on 2026-12-25.*
+
+Plain HTML, CSS and JavaScript page; Python backend (3.11 or later) with Flask
+and Waitress as its only dependencies; files on the server instead of a database.
+
+| Path | Responsibility |
+|---|---|
+| `charge_sheet/` | `trb-js-001.md`, the one copy every run reads, and its checksum |
+| `prompts/` | The seven prompts |
+| `config/` | One file per stage, naming the model for each agent |
+| `tribunal/__main__.py` | Starts the app |
+| `tribunal/server.py` | API and web page |
+| `tribunal/run.py` | Agent order, retries and run status |
+| `tribunal/inputs.py` | Loads the charge sheet and prompts, builds each agent's input |
+| `tribunal/client.py` | The only code that calls OpenRouter |
+| `tribunal/checks.py` | Output format checks |
+| `tribunal/storage.py` | Writes and reads the two run files |
+| `web/` | The page |
+| `tests/` | Offline tests with a fake client |
+| `runs/<run-id>/` | `protocol.md` and `budget.json` |
+| `reviews.md` | Results of the manual gates and the G1 comparison |
+| `requirements.txt`, `deploy/`, `DEPLOY.md` | Dependencies, Linux service file, deployment steps |
+
+### 8.2 Runs
+- One run at a time, in the background. Agents are called one after another.
+- All three judge inputs are built before any judge is called.
+- Prompt headers are not sent to the model; their version goes in the protocol.
+- Slots are filled in a single pass. An argument containing our own input tags is
+  invalid.
+- Each call names one model, with no fallback models or automatic routing. The
+  requested and answering models are both recorded.
+- The checksum ignores line-ending differences.
+
+### 8.3 Failures
+| Situation | Action |
+|---|---|
+| Timeout, rate limit, server error, empty answer or invalid format | Same input again, up to 3 attempts in total |
+| Missing or invalid key, no credit, rejected request | Stop the run with a clear message |
+| Answer cut off by the length limit | That agent fails without a retry |
+
+An agent that still fails is handled by FR-15.
+
+### 8.4 API and storage
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/configs` | Configurations and their models, and whether a key is set |
+| `POST /api/runs` | Start a run; needs the access code in the request body |
+| `GET /api/runs` | List saved runs and their status, without verdicts |
+| `GET /api/runs/{id}` | Status, progress, the separate rulings, and usage |
+| `GET /api/runs/{id}/files/{name}` | Download `protocol.md` or `budget.json` |
+
+- Both run files are created at the start and updated after every call. Results
+  shown on the page always come from them.
+- A run interrupted by a shutdown is shown as INCOMPLETE.
+- Responses are not cacheable. Model text is shown as plain text only.
+
+### 8.5 Access and hosting
+- The OpenRouter key and access code come from environment variables. If no
+  access code is set, no run can start. Viewing saved runs needs no code.
+- The server uses its own OpenRouter key with a low spending cap.
+- Development and verification are local. Deployment is the last step.
+- Hosting is temporary: one AWS Lightsail server behind a Lightsail distribution
+  with a free `amazonlightsail.com` HTTPS address, about $7.50 a month.
+- Accepted trade-off: the link between the distribution and the server is plain
+  HTTP. The OpenRouter key never travels over it.
 
 ## 9. Known pitfalls
 *Responses are Proposed.*
@@ -253,12 +328,26 @@ No gate may pass or fail a ruling because of which verdict it reaches.
 combined verdict; judges seeing or debating each other's rulings; extra rounds
 beyond the pack's sequence; real-world criminal law; evidence excluded by E6.
 
-**Proposed:** other cases, and declaring any verdict correct.
+**Proposed:** other cases, declaring any verdict correct, user accounts, a
+database, streaming, and parallel agent calls.
 
 ## 11. Deferred decisions
-- **Architecture stage:** technology, file formats, interface, retry limit
-- **Progression stage:** models, number of stages, any spending limit
+- **Before stage 1:** the exact model, the answer length limit, and the spending
+  cap on the OpenRouter key
+- **Before stages 2 and 3:** the exact models
 
 **Resolved at the prompt stage** (approved 2026-12-24):
 - Prompts keep the pack's original profile wording.
 - Each prompt carries an explicit version number in its header, starting at 1.0.
+
+**Resolved at the architecture stage** (approved 2026-12-25):
+- Technology, file formats, interface, retry limit and hosting: section 8.
+- Any change to a prompt's text raises its version. Version 1.1 adds only the
+  numbering instruction; the pack's wording stays unchanged.
+- Model progression, each stage starting only after the previous one succeeds:
+
+| Stage | Models |
+|---|---|
+| 1 | One model for all seven agents |
+| 2 | Two: one for the advocates, one for the judges |
+| 3 | Four: one for the advocates, a different one for each judge |
