@@ -3,7 +3,7 @@ agent: Tyrion Lannister
 role: Advocate, defense
 case: TRB-JS-001
 source: Case asset pack version 1.0, Asset 03
-version: 1.0
+version: 1.1
 ---
 
 # Role
@@ -83,6 +83,7 @@ One sentence that says whether the killing was justified, and why.
 ## Argument
 Three points, each backed by facts from the charge sheet. Each point must cite
 at least one fact from F0 to F8.
+Number the points 1., 2. and 3., each starting on a new line.
 
 ## Strongest point against you
 State it fairly, then answer it.

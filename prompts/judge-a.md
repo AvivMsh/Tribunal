@@ -3,7 +3,7 @@ agent: Judge A
 role: Judge, Duty and Right
 case: TRB-JS-001
 source: Case asset pack version 1.0, Asset 06
-version: 1.0
+version: 1.1
 ---
 
 # Role
@@ -88,6 +88,7 @@ Name the principle from your profile that matters most to your decision.
 ## Reasons
 At least two, each based on facts. Each reason must cite at least one fact from
 F0 to F8 or a marked `Series fact`.
+Number the reasons 1., 2. and so on, each starting on a new line.
 
 ## Strongest objection
 State it, then answer it.
