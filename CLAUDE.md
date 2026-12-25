@@ -1,9 +1,9 @@
 # Tribunal: context for coding agents
 
 ## Status
-- Phase: implementation. Steps 1 and 2 of the plan below are done: prompts 1.1, and
-  the charge sheet with its checksum and input building.
-- Next: step 3, the advocate and judge format checks.
+- Phase: implementation. Steps 1 to 3 of the plan below are done: prompts 1.1, the
+  charge sheet and input building, and the format checks.
+- Next: step 4, the OpenRouter client and failure handling, with a fake client.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 

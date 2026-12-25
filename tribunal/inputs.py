@@ -48,7 +48,7 @@ JUDGES = (
 )
 
 _SLOT = re.compile(r"\{\{(\w+)\}\}")
-_OUR_TAGS = re.compile(r"<\s*/?\s*(?:argument|charge_sheet)\b", re.IGNORECASE)
+OUR_TAGS = re.compile(r"<\s*/?\s*(?:argument|charge_sheet)\b", re.IGNORECASE)
 _SHEET_BLOCK = re.compile(r"<charge_sheet>\n(.*?)\n</charge_sheet>", re.DOTALL)
 _ARGUMENT_BLOCK = re.compile(
     r'<argument advocate="([^"]*)" side="([^"]*)">\n(.*?)\n</argument>', re.DOTALL
@@ -98,7 +98,7 @@ def build_input(agent, prompt, charge_sheet, arguments=None):
     for author, text in arguments.items():
         if not text.strip():
             raise InputError(f"{agent.id}: the argument from {author} is empty.")
-        if _OUR_TAGS.search(text):
+        if OUR_TAGS.search(text):
             raise InputError(f"{agent.id}: the argument from {author} contains input tags.")
 
     values = {"CHARGE_SHEET": charge_sheet}

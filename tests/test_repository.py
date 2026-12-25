@@ -7,18 +7,17 @@ import unittest
 from pathlib import Path
 
 from tribunal import inputs
+from tribunal.checks import ADVOCATE_FIELDS, JUDGE_FIELDS
 from tribunal.inputs import ADVOCATES, JUDGES, ROOT, InputError
 
 ADVOCATE_PROFILE = [
     "Task", "Background", "Values", "Key evidence to stress", "How to argue",
     "Must admit", "Blind spots", "Tone", "Must not",
 ]
-ADVOCATE_OUTPUT = ["Position", "Argument", "Strongest point against you", "Doubt", "Closing"]
 JUDGE_PROFILE = [
     "Main focus", "The three books behind this judge", "Questions this judge must ask",
     "What matters most", "Limits", "Your ruling",
 ]
-JUDGE_OUTPUT = ["Verdict", "Main principle", "Reasons", "Strongest objection", "Doubt"]
 NOT_THE_THINKERS = "The judges do not pretend to be Kant, Mill, or Arendt."
 
 SECRETS = re.compile(
@@ -40,7 +39,7 @@ def prompt_problems(agent, body):
     problems = []
     if filled("Your profile") != (JUDGE_PROFILE if agent.is_judge else ADVOCATE_PROFILE):
         problems.append("profile")
-    if filled("Required output") != (JUDGE_OUTPUT if agent.is_judge else ADVOCATE_OUTPUT):
+    if filled("Required output") != list(JUDGE_FIELDS if agent.is_judge else ADVOCATE_FIELDS):
         problems.append("output format")
     rules = re.findall(r"^- \*\*E\d:\*\* (.+)$", inputs.load_charge_sheet(), re.MULTILINE)
     if len(rules) != 7 or any(rule not in sections.get("Evidence rules", "") for rule in rules):
