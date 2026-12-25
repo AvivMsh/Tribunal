@@ -1,0 +1,267 @@
+"""G9 (API), against a fake OpenRouter client."""
+
+import json
+import logging
+import tempfile
+import threading
+import time
+import unittest
+from pathlib import Path
+
+from tests.test_checks import RULING
+from tests.test_run import CUT_OFF, IDS, MODELS, FakeClient, answered
+from tribunal import storage
+from tribunal.server import Config, ConfigError, create_app, load_configs
+
+CODE = "test access code"
+KEY = "test-key-not-real"
+CONFIG = Config("stage-x", "Stage X", 500, MODELS)
+
+
+class ApiCase(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.runs = Path(folder.name)
+        self.clients = []
+        self.script = {}
+        self.may_answer = threading.Event()  # holds a run still until it is set
+        self.may_answer.set()
+        self.api = self.make_app()
+        logging.disable(logging.CRITICAL)
+        self.addCleanup(logging.disable, logging.NOTSET)
+
+    def make_app(self, key=KEY, code=CODE):
+        def make_client(api_key, max_tokens):
+            client = FakeClient(self.script)
+            real_call = client.call
+
+            def call(model, text):
+                self.assertTrue(self.may_answer.wait(20))
+                return real_call(model, text)
+
+            client.call = call
+            self.clients.append((api_key, max_tokens, client))
+            return client
+
+        app = create_app({"stage-x": CONFIG}, key, code, self.runs, make_client, lambda s: None)
+        return app.test_client()
+
+    def start(self, api=None, **changes):
+        body = {"configuration": "stage-x", "access_code": CODE} | changes
+        return (api or self.api).post("/api/runs", json=body)
+
+    def finish(self, run_id):
+        self.may_answer.set()
+        deadline = time.monotonic() + 30
+        while time.monotonic() < deadline:
+            data = self.api.get(f"/api/runs/{run_id}").json
+            if not data["running"]:
+                return data
+            time.sleep(0.05)
+        self.fail("the run did not finish")
+
+    def assert_no_run(self):
+        self.assertEqual(self.clients, [])
+        self.assertEqual(list(self.runs.iterdir()), [])
+
+
+class Starting(ApiCase):
+    def test_missing_or_wrong_access_code(self):
+        for code in (None, "", "wrong", CODE + "x", CODE[:-1], 1, [CODE], "\ud800"):
+            with self.subTest(code):
+                response = self.start(access_code=code)
+                self.assertEqual(response.status_code, 403)
+                self.assertIn("access code", response.json["error"])
+        for request in ({"data": "text"}, {"json": []}, {"json": {"configuration": "stage-x"}},
+                        {"data": {"access_code": CODE, "configuration": "stage-x"}}):
+            self.assertEqual(self.api.post("/api/runs", **request).status_code, 403)
+        self.assert_no_run()
+
+    def test_code_in_the_address_or_a_header_is_not_accepted(self):
+        response = self.api.post(f"/api/runs?access_code={CODE}", json={"configuration": "stage-x"},
+                                 headers={"X-Access-Code": CODE})
+        self.assertEqual(response.status_code, 403)
+        self.assert_no_run()
+
+    def test_no_run_can_start_without_an_access_code_on_the_server(self):
+        for missing in (None, "", "  "):
+            api = self.make_app(code=missing)
+            for given in ("", None, "  ", CODE):
+                self.assertEqual(self.start(api, access_code=given).status_code, 403)
+        self.assert_no_run()
+
+    def test_no_run_can_start_without_a_key(self):
+        response = self.start(self.make_app(key=None))
+        self.assertEqual(response.status_code, 503)
+        self.assert_no_run()
+
+    def test_unknown_configuration(self):
+        for name in (None, "", "stage-9", "../stage-x", ["stage-x"]):
+            with self.subTest(name):
+                self.assertEqual(self.start(configuration=name).status_code, 400)
+        self.assert_no_run()
+
+    def test_oversized_request(self):
+        self.assertIn(self.start(access_code="x" * 5000).status_code, (403, 413))
+        self.assert_no_run()
+
+    def test_second_run_while_one_is_active(self):
+        self.may_answer.clear()
+        first = self.start()
+        self.assertEqual(first.status_code, 202)
+        second = self.start()
+        self.assertEqual(second.status_code, 409)
+        self.assertEqual(len(list(self.runs.iterdir())), 1)
+        self.finish(first.json["id"])
+        third = self.start()
+        self.assertEqual(third.status_code, 202)
+        self.finish(third.json["id"])
+
+
+class Results(ApiCase):
+    def test_complete_run_through_every_endpoint(self):
+        self.may_answer.clear()
+        started = self.start()
+        run_id = started.json["id"]
+        self.assertEqual(self.clients[0][:2], (KEY, 500))
+
+        during = self.api.get(f"/api/runs/{run_id}").json
+        self.assertTrue(during["running"])
+        self.assertEqual(during["protocol"]["record"]["Status"], "INCOMPLETE")
+        self.assertTrue(self.api.get("/api/runs").json["runs"][0]["running"])
+
+        data = self.finish(run_id)
+        self.assertEqual(data["protocol"]["record"]["Status"], "COMPLETE")
+        self.assertEqual(data["protocol"]["record"]["Configuration"], "stage-x")
+        self.assertEqual(list(data["protocol"]["rulings"]), ["Judge A", "Judge B", "Judge C"])
+        self.assertEqual(list(data["protocol"]["rulings"]["Judge A"])[0], "Verdict")
+        self.assertEqual(data["budget"]["totals"]["run"]["calls"], 7)
+        self.assertEqual((data["protocol"], data["budget"]), storage.read_run(self.runs / run_id))
+
+        for name in ("protocol.md", "budget.json"):
+            response = self.api.get(f"/api/runs/{run_id}/files/{name}")
+            self.assertEqual(response.data, (self.runs / run_id / name).read_bytes())
+            self.assertIn("attachment", response.headers["Content-Disposition"])
+
+        # A restarted server still has the run.
+        restarted = self.make_app()
+        self.assertEqual(restarted.get(f"/api/runs/{run_id}").json, data)
+
+        listing = restarted.get("/api/runs")
+        self.assertEqual(len(listing.json["runs"]), 1)
+        self.assertEqual(listing.json["runs"][0]["status"], "COMPLETE")
+        self.assertNotIn("JUSTIFIED", listing.text)
+
+    def test_failed_judge_and_rejected_ruling(self):
+        rejected = RULING.replace(" (F6)", "")
+        self.script = {"judge-a": [answered(rejected)], "judge-b": [CUT_OFF]}
+        data = self.finish(self.start().json["id"])
+        self.assertEqual(data["protocol"]["record"]["Status"], "INCOMPLETE")
+        self.assertIsNone(data["protocol"]["rulings"]["Judge B"])
+        self.assertIsNotNone(data["protocol"]["rulings"]["Judge C"])
+        self.assertEqual([row["Agent"] for row in data["protocol"]["rejected"]],
+                         ["Judge A", "Judge B"])
+
+    def test_error_in_the_application_frees_the_server(self):
+        self.script = {"jon-snow": ["not a reply"]}
+        run_id = self.start().json["id"]
+        data = self.finish(run_id)
+        self.assertEqual(data["protocol"]["record"]["Status"], "INCOMPLETE")
+        self.assertEqual(data["protocol"]["record"]["Finished (UTC)"], "not finished")
+        self.script = {}
+        again = self.start()
+        self.assertEqual(again.status_code, 202)
+        self.finish(again.json["id"])
+
+    def test_damaged_run_is_reported_and_the_others_still_listed(self):
+        good = self.start().json["id"]
+        self.finish(good)
+        bad = self.runs / "20200101-000000-abcd"
+        bad.mkdir()
+        (bad / "protocol.md").write_text("## Majority: 2 to 1", encoding="utf-8")
+        (self.runs / "notes").mkdir()
+        runs = self.api.get("/api/runs").json["runs"]
+        self.assertEqual([(r["id"], r["status"]) for r in runs],
+                         [(good, "COMPLETE"), (bad.name, "DAMAGED FILES")])
+        self.assertEqual(self.api.get(f"/api/runs/{bad.name}").status_code, 500)
+
+    def test_unknown_runs_and_files(self):
+        run_id = self.start().json["id"]
+        self.finish(run_id)
+        (self.runs / "secret.txt").write_text("secret", encoding="utf-8")
+        (self.runs / run_id / "notes.txt").write_text("secret", encoding="utf-8")
+        for path in ("20200101-000000-abcd", "x", "..", "%2e%2e", f"{run_id}/files/x.md",
+                     f"{run_id}/files/../secret.txt", f"{run_id}/files/%2e%2e%2fsecret.txt",
+                     f"{run_id}/files/..%5csecret.txt", f"{run_id}/files/notes.txt", "../files/secret.txt"):
+            with self.subTest(path):
+                response = self.api.get("/api/runs/" + path)
+                self.assertEqual(response.status_code, 404)
+                self.assertNotIn(b"secret", response.data)
+
+
+class PageAndSettings(ApiCase):
+    def test_configurations_show_models_but_no_secrets(self):
+        response = self.api.get("/api/configs")
+        self.assertEqual((response.json["key_set"], response.json["access_code_set"]), (True, True))
+        config = response.json["configurations"][0]
+        self.assertEqual((config["id"], len(config["models"])), ("stage-x", 7))
+        self.assertEqual(config["models"]["Jon Snow"], "maker/jon-snow")
+        self.assertNotIn(KEY, response.text)
+        self.assertNotIn(CODE, response.text)
+
+    def test_page_files_are_served_and_nothing_is_cacheable(self):
+        for path in ("/", "/app.js", "/style.css", "/api/configs", "/api/runs", "/api/none"):
+            with self.subTest(path):
+                response = self.api.get(path)
+                self.assertEqual(response.status_code, 404 if path == "/api/none" else 200)
+                self.assertEqual(response.headers["Cache-Control"], "no-store")
+                self.assertIn("script-src 'self'", response.headers["Content-Security-Policy"])
+                response.close()
+
+    def test_page_cannot_run_model_text(self):
+        script = (storage.ROOT / "web" / "app.js").read_text(encoding="utf-8")
+        for name in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval(",
+                     "localStorage", "sessionStorage"):
+            self.assertNotIn(name, script)
+
+
+class Configurations(unittest.TestCase):
+    def load(self, text):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "stage-1.toml").write_text(text, encoding="utf-8")
+            return load_configs(Path(folder))
+
+    @staticmethod
+    def toml(models, limit="4000"):
+        lines = [f"{json.dumps(id)} = {json.dumps(model)}" for id, model in models.items()]
+        return "\n".join(['title = "Stage 1"', f"max_tokens = {limit}", "[models]", *lines])
+
+    def test_valid_file(self):
+        config = self.load(self.toml(MODELS))["stage-1"]
+        self.assertEqual((config.id, config.title, config.max_tokens), ("stage-1", "Stage 1", 4000))
+        self.assertEqual(list(config.models), IDS)
+
+    def test_invalid_files(self):
+        cases = {
+            "missing agent": self.toml({k: v for k, v in MODELS.items() if k != "judge-c"}),
+            "eighth agent": self.toml(MODELS | {"judge-d": "maker/x"}),
+            "automatic routing": self.toml(MODELS | {"judge-a": "openrouter/auto"}),
+            "no model": self.toml(MODELS | {"judge-a": ""}),
+            "no limit": self.toml(MODELS, "0"),
+            "not TOML": "title =",
+            "empty": "",
+        }
+        for name, text in cases.items():
+            with self.subTest(name), self.assertRaisesRegex(ConfigError, "stage-1.toml"):
+                self.load(text)
+
+    def test_files_in_the_repository_are_valid(self):
+        load_configs()
+
+
+del ApiCase  # only its subclasses are tests
+
+
+if __name__ == "__main__":
+    unittest.main()

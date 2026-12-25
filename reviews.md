@@ -46,3 +46,16 @@ reason, and what was found. Never edit the run's files to make an item pass.
 | Run ID | Date | Reviewer | Violations found | Action taken |
 |---|---|---|---|---|
 | None yet | | | | |
+
+## M5: web page
+| Where | Date | Checked by | Result |
+|---|---|---|---|
+| Locally, simulated answers | 2026-12-25 | Coding agent, with a script driving Chrome | Passed |
+| Locally, simulated answers | 2026-12-25 | Aviv Moshe, by hand in a browser | Passed: the simulated run worked, and both downloaded files were verified |
+| Locally, first real run | | | Open |
+| Live URL | | | Open |
+
+**Checked locally:** a wrong access code is refused; a full run shows live status; the
+three rulings stand side by side with no tally; the saved-runs list shows no verdict;
+a rejected answer is kept apart and marked as not valid; both files download; saved
+runs survive a restart; a run stopped midway is shown as INCOMPLETE.

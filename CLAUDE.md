@@ -1,11 +1,10 @@
 # Tribunal: context for coding agents
 
 ## Status
-- Phase: implementation. Steps 1 to 5 of the plan below are done: prompts 1.1, the
-  charge sheet and input building, the format checks, the OpenRouter client with
-  failure handling, and the run files with a complete offline run. No real model
-  call has been made.
-- Next: step 6, the API and web page, tested locally.
+- Phase: implementation. Steps 1 to 6 of the plan below are done, up to the API and
+  web page, tested locally with simulated answers. No real model call has been made.
+- Next: step 7, stage 1. First settle the open questions below, then add
+  `config/stage-1.toml`.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
@@ -176,5 +175,13 @@ Repeat the checklist for each later stage.
 
 ## Commands
 Add only commands that have been run successfully. Run them from the project root.
-- All tests, offline and free: `python -m unittest`
-- One test file: `python -m unittest tests.test_inputs`
+On Linux, use `.venv/bin/python` instead of `.venv/Scripts/python`.
+- Set up once: `python -m venv .venv`, then
+  `.venv/Scripts/python -m pip install -r requirements.txt`
+- All tests, offline and free: `.venv/Scripts/python -m unittest`
+- One test file: `.venv/Scripts/python -m unittest tests.test_inputs`
+- Page with simulated answers: `.venv/Scripts/python -m tests.simulate`, then open
+  http://127.0.0.1:8001 (access code: `simulated`)
+- The application: `.venv/Scripts/python -m tribunal`, then open
+  http://127.0.0.1:8000. It reads `OPENROUTER_API_KEY` and `TRIBUNAL_ACCESS_CODE`,
+  and optionally `TRIBUNAL_HOST` and `TRIBUNAL_PORT`, from the environment

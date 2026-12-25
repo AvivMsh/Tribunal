@@ -85,6 +85,12 @@ def _read_files(folder):
         )
 
 
+def read_file(folder, name):
+    """Return one file unchanged, for a download."""
+    with _lock:
+        return (folder / name).read_bytes()
+
+
 def _replace(path, text):
     # The temporary file stays outside the run's folder, which holds two files only.
     temporary = path.parent.parent / f".{path.parent.name}-{path.name}.tmp"

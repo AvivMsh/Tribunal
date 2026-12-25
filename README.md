@@ -3,8 +3,8 @@
 Seven AI agents examine one hard decision from a well-known story and return
 three separate, reasoned verdicts. The verdicts are never combined.
 
-**Status:** specification, agent prompts and architecture approved. The
-application is not implemented yet.
+**Status:** the application works locally with simulated answers. No run with real
+models has been made yet.
 
 ## The case
 TRB-JS-001: was Jon Snow justified in killing Daenerys Targaryen on purpose,
@@ -81,7 +81,24 @@ Details are in [SPECIFICATION.md](SPECIFICATION.md), section 8. The finished
 application will also be available online during grading.
 
 ## Setup and usage
-To be written once a run works.
+Needs Python 3.11 or later. On Linux and macOS, use `.venv/bin/python` instead of
+`.venv/Scripts/python`.
+
+```
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt
+```
+
+**Try it without a key or any cost.** This runs the real page and server with
+made-up answers. Open http://127.0.0.1:8001 and use the access code `simulated`:
+
+```
+.venv/Scripts/python -m tests.simulate
+```
+
+**Tests**, offline and free: `.venv/Scripts/python -m unittest`
+
+Instructions for real runs will be added with the first model configuration.
 
 ## Model progression
 The project moves from one model for all roles toward several distinct models,

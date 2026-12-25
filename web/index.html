@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tribunal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Tribunal</h1>
+    <p>Was Jon Snow justified in killing Daenerys Targaryen? Four advocates argue the
+      case and three judges rule separately. Their rulings are never combined: weighing
+      them is up to you.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="start-title">
+      <h2 id="start-title">Start a run</h2>
+      <form id="start">
+        <label>Model configuration <select id="configuration" required></select></label>
+        <label>Access code <input id="code" type="password" autocomplete="off" required></label>
+        <button id="start-button">Start run</button>
+      </form>
+      <p id="message" role="status"></p>
+      <details id="models" hidden><summary>Models in this configuration</summary><div></div></details>
+    </section>
+
+    <section aria-labelledby="saved-title">
+      <h2 id="saved-title">Saved runs</h2>
+      <div id="saved" class="scroll"></div>
+    </section>
+
+    <section id="run" aria-labelledby="run-title" hidden>
+      <h2 id="run-title"></h2>
+      <p id="run-status" role="status"></p>
+      <div id="run-content"></div>
+    </section>
+  </main>
+  <noscript>This page needs JavaScript.</noscript>
+</body>
+</html>
