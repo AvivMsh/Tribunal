@@ -4,8 +4,8 @@ Seven AI agents examine one hard decision from a well-known story and return
 three separate, reasoned verdicts. The verdicts are never combined.
 
 **Status:** the application works. The first real run completed, but its review found
-answers that break the case's rules. Corrected prompts and checks are ready and have
-been tested offline only; a new real run has not been made yet.
+answers that break the case's rules. The second stopped early because one answer reached
+its length limit. Both causes have corrections that are tested offline only so far.
 
 ## The case
 TRB-JS-001: was Jon Snow justified in killing Daenerys Targaryen on purpose,
@@ -109,7 +109,11 @@ $env:OPENROUTER_API_KEY = Read-Host -MaskInput "OpenRouter key"
 ```
 
 The page needs no sign-in: anyone who can open it can start a run, one at a time.
-Never write the key in a file of this project. Model configurations are in `config/`.
+Never write the key in a file of this project. 
+**Models.** Each file in `config/` names one OpenRouter model for each agent and a length
+limit. The application is not tied to a provider: any text model on OpenRouter that
+accepts a length limit can be used. Weaker models may fail the format checks; the run is
+then shown as INCOMPLETE.
 
 ## Model progression
 The project moves from one model for all roles toward several distinct models,
@@ -119,6 +123,7 @@ cost so that stages can be compared. The plan is one model, then two, then four.
 | Stage | Model configuration | Run files | Actual cost | What changed |
 |---|---|---|---|---|
 | 1 (not approved yet) | One model for all seven agents: `anthropic/claude-haiku-5.5`, prompts 1.1 | [protocol](runs/20261225-173354-1df4/protocol.md), [budget](runs/20261225-173354-1df4/budget.json) | $0.0210494 | First real run. Its [review](reviews.md) led to prompts 1.2 and stricter format checks |
+| 1 (incomplete run) | Same model, prompts 1.2 | [protocol](runs/20261226-091644-e0fd/protocol.md), [budget](runs/20261226-091644-e0fd/budget.json) | $0.0186495 | Grey Worm's answer reached the 8,000-token limit, so no judge ran. Led to prompts 1.3 and a limit of 16,000 |
 
 ## Verification
 Nine automated gates, G1 to G9, check the charge sheet, agent isolation, answer formats,

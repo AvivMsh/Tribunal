@@ -18,7 +18,7 @@ JUDGE_PROFILE = [
     "Main focus", "The three books behind this judge", "Questions this judge must ask",
     "What matters most", "Limits", "Your ruling",
 ]
-CHECKS = "Check before you answer"
+REMINDERS = "Reminders"
 NOT_THE_THINKERS = "The judges do not pretend to be Kant, Mill, or Arendt."
 
 SECRETS = re.compile(
@@ -47,14 +47,14 @@ def prompt_problems(agent, body):
         problems.append("evidence rules")
     if agent.is_judge and NOT_THE_THINKERS not in body:
         problems.append("FR-16")
-    if not sections.get(CHECKS, "").strip():
-        problems.append("final checks")
+    if not sections.get(REMINDERS, "").strip():
+        problems.append("reminders")
     return problems
 
 
-def final_checks(agent):
-    """Return the prompt's own list of checks, which must not differ between sides."""
-    return inputs.load_prompt(agent).body.split(f"# {CHECKS}\n")[1].split("\n# ")[0].strip()
+def reminders(agent):
+    """Return the prompt's own reminders, which must not differ between sides."""
+    return inputs.load_prompt(agent).body.split(f"# {REMINDERS}\n")[1].split("\n# ")[0].strip()
 
 
 class PromptGate(unittest.TestCase):
@@ -69,12 +69,12 @@ class PromptGate(unittest.TestCase):
                 prompt = inputs.load_prompt(agent)
                 self.assertEqual(prompt_problems(agent, prompt.body), [])
 
-    def test_final_checks_are_the_same_for_both_sides_and_all_judges(self):
-        advocates = {final_checks(agent) for agent in ADVOCATES}
-        judges = {final_checks(agent) for agent in JUDGES}
+    def test_reminders_are_the_same_for_both_sides_and_all_judges(self):
+        advocates = {reminders(agent) for agent in ADVOCATES}
+        judges = {reminders(agent) for agent in JUDGES}
         self.assertEqual((len(advocates), len(judges)), (1, 1))
         # All seven share the same start; only the last items depend on the role.
-        shared = [text.split("- **Doubt:**")[0] for text in advocates | judges]
+        shared = [re.split(r"^As an? ", text, flags=re.MULTILINE)[0] for text in advocates | judges]
         self.assertEqual(shared[0], shared[1])
 
     def test_missing_elements_are_caught(self):
@@ -86,7 +86,7 @@ class PromptGate(unittest.TestCase):
             (advocate, r"^- Leave out events.*\n", "evidence rules"),
             (judge, r"^## Limits\n.*\n", "profile"),
             (judge, r"The judges do not pretend.*\n", "FR-16"),
-            (judge, r"^# Check before you answer\n", "final checks"),
+            (judge, r"^# Reminders\n", "reminders"),
         ]
         for agent, removed, problem in cases:
             with self.subTest(removed):
@@ -101,7 +101,7 @@ class PromptGate(unittest.TestCase):
         original = (inputs.PROMPTS / "jon-snow.md").read_text(encoding="utf-8")
         with tempfile.TemporaryDirectory() as folder:
             for old, new in [
-                ("version: 1.2\n", ""),
+                ("version: 1.3\n", ""),
                 ("agent: Jon Snow\n", "agent: Grey Worm\n"),
                 ("---\nagent", "agent"),
             ]:
@@ -135,6 +135,16 @@ class SecretsGate(unittest.TestCase):
         for secret in ("sk-or-" + "v1-" + "0a" * 32, "AKIA" + "B" * 16,
                        "-----BEGIN RSA " + "PRIVATE KEY-----"):
             self.assertIsNotNone(SECRETS.search(f'KEY = "{secret}"'))
+
+
+class ModelNeutral(unittest.TestCase):
+    def test_only_the_configuration_names_a_model_or_provider(self):
+        names = re.compile(r"claude|haiku|sonnet|\bopus|anthropic|openai|\bgpt|gemini|deepseek", re.I)
+        files = [p for folder in ("tribunal", "prompts", "web")
+                 for p in (ROOT / folder).iterdir() if p.is_file()]
+        self.assertGreater(len(files), 15)
+        for path in files:
+            self.assertIsNone(names.search(path.read_text(encoding="utf-8")), path.name)
 
 
 class PrivateMaterials(unittest.TestCase):

@@ -13,7 +13,9 @@ from dataclasses import dataclass
 from decimal import Decimal
 
 URL = "https://openrouter.ai/api/v1/chat/completions"
-TIMEOUT = 300  # seconds without data, and for an answer that arrives slowly
+# Seconds without data, and for a slow answer. Enough for 16,000 tokens from a model
+# that writes about 27 tokens a second.
+TIMEOUT = 600
 
 # What a failed call means for the run (SPECIFICATION.md, section 8.3).
 RETRY = "retry"

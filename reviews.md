@@ -46,7 +46,8 @@ reason, and what was found. Never edit the run's files to make an item pass.
 
 | Run ID | Date | Reviewer | Violations found | Action taken |
 |---|---|---|---|---|
-| 20261225-173354-1df4 | 2026-12-26 | Coding agent; confirmed by Aviv Moshe | V1 to V17 below | Prompts 1.2 and stricter G3 and G4, prepared offline; a new run is needed |
+| 20261225-173354-1df4 | 2026-12-26 | Coding agent; confirmed by Aviv Moshe | V1 to V17 below | Prompts 1.2 and stricter G3 and G4 |
+| 20261226-091644-e0fd | 2026-12-26 | Coding agent | Not fully audited: INCOMPLETE, no rulings. See below | Prompts 1.3 and a 16,000-token limit, prepared offline; a new run is needed |
 
 ## Audit of run 20261225-173354-1df4 (stage 1)
 **Date:** 2026-12-26. **Auditor:** coding agent. **Confirmed by:** Aviv Moshe.
@@ -188,6 +189,22 @@ closed until a new run is reviewed. This run's files stay unchanged as evidence.
 **Left as they are, because no requirement asks for more:** reasoning tokens are
 included in the output tokens but not listed separately, and the exact text sent to each
 agent is not saved, though it can be rebuilt from the commit.
+
+## Run 20261226-091644-e0fd (stage 1, prompts 1.2): INCOMPLETE
+- **What happened:** three advocates gave valid answers. Grey Worm's was cut off at the
+  8,000-token limit, so no judge ran, as FR-15 requires. Both files were saved.
+- **Cause:** only about 320 words of that answer were visible. By our estimate about
+  7,400 tokens were hidden reasoning, which counts toward the limit. For all advocate
+  calls it rose from about 1,300 to 2,000 tokens in the first run to 2,600 to 7,400. The
+  long checks added in prompts 1.2 are the likely reason, but this is not proven.
+- **Rejected answers:** Tyrion's first closing had 134 words, and his second answer
+  replaced one heading with bold text. Both were real faults.
+- **Accepted answers still had faults.** Examples, not a full audit: **Jon** "Daenerys
+  was still killing people", although the battle was over; **Tyrion** says he betrayed
+  Varys "in ways that bought her favour", with no source.
+- **Correction:** prompts 1.3 replace those checks with shorter reminders. Parts a to k
+  of C1 are all still covered, here or by the evidence rules in the same prompt. The
+  limit is now 16,000 tokens.
 
 ## Checklist for the next real run
 Repeat R1 to R8 as defined above, then check the faults found in the first run. Read

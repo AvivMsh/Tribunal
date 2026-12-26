@@ -1,5 +1,6 @@
 """G7 (failure handling): FR-14 and FR-15, with a fake client."""
 
+import json
 import re
 import tempfile
 import unittest
@@ -10,7 +11,7 @@ from unittest import mock
 from tests.test_checks import ARGUMENT, RULING
 from tribunal import run as run_module
 from tribunal import storage
-from tribunal.client import RETRY, STOP_AGENT, STOP_RUN, Reply, Usage
+from tribunal.client import RETRY, STOP_AGENT, STOP_RUN, OpenRouterClient, Reply, Usage
 from tribunal.inputs import ADVOCATES, JUDGES, InputError
 from tribunal.run import COMPLETE, INCOMPLETE, run_agents, start_run
 
@@ -109,6 +110,70 @@ class NormalRun(RunCase):
             run_agents(start_run(MODELS, "test", self.runs), client)
         judges = [event for event in events if event[1].startswith("judge")]
         self.assertEqual([kind for kind, _ in judges], ["build"] * 3 + ["call"] * 3)
+
+
+class DifferentProviders(RunCase):
+    """The real client with simulated responses in the styles of several providers."""
+
+    MODELS = dict(zip(IDS, (
+        "anthropic/claude-haiku-5.5", "openai/gpt-6-luna", "google/gemini-3.8-flash",
+        "deepseek/deepseek-v4.1-flash", "anthropic/claude-sonnet-5.6",
+        "openai/gpt-6.1-terra", "google/gemini-3.8-flash")))
+
+    def play_providers(self, odd):
+        """Run with real model names. `odd` changes the first response of an agent."""
+        fake, odd = FakeClient(), dict(odd)
+
+        def post(url, headers, body, timeout):
+            request = json.loads(body)
+            text = fake.call(request["model"], request["messages"][0]["content"]).text
+            choice = {"finish_reason": "stop", "message": {"content": text}}
+            # The answering model often has a longer name than the requested one.
+            response = {"id": "gen-1", "model": request["model"] + "-20261201",
+                        "choices": [choice], "usage": {"prompt_tokens": 9, "completion_tokens": 5,
+                                                       "total_tokens": 14, "cost": 0.001}}
+            change = odd.pop(fake.inputs[-1][0], None)
+            if change:
+                change(response, choice)
+            return 200, json.dumps(response).encode()
+
+        run = start_run(self.MODELS, "test", self.runs)
+        run_agents(run, OpenRouterClient("test-key-not-real", 1000, post=post), lambda s: None)
+        return run
+
+    def test_other_styles_are_rejected_or_accepted_and_the_run_completes(self):
+        def fenced(response, choice):
+            choice["message"]["content"] = "```markdown\n" + choice["message"]["content"] + "```"
+
+        def thinking_in_the_answer(response, choice):
+            choice["message"]["content"] = "<think>Hm.</think>\n" + choice["message"]["content"]
+
+        def separate_reasoning(response, choice):
+            choice["message"]["reasoning"] = "The majority is 2 to 1."
+
+        def no_usage(response, choice):
+            del response["usage"]
+
+        run = self.play_providers({
+            "daenerys-targaryen": fenced, "grey-worm": thinking_in_the_answer,
+            "tyrion-lannister": separate_reasoning, "judge-b": no_usage})
+        self.assertEqual((run.status, run.problems), (COMPLETE, {}))
+        rejected = [c.agent.id for c in run.calls if c.outcome == "invalid format"]
+        self.assertEqual(rejected, ["daenerys-targaryen", "grey-worm"])
+        self.assertEqual(run.calls[0].reply.model, "anthropic/claude-haiku-5.5-20261201")
+        protocol, budget = storage.read_run(run.folder)
+        self.assertNotIn("majority", json.dumps(protocol).lower())
+        self.assertEqual(set(budget["totals"]["by_model"]), set(self.MODELS.values()))
+        self.assertEqual(budget["totals"]["run"]["calls_not_reporting"]["cost_usd"], 1)
+
+    def test_all_tokens_spent_on_hidden_reasoning(self):
+        def cut_off(response, choice):
+            choice.update(finish_reason="length", message={"content": None, "reasoning": "Hm"})
+
+        run = self.play_providers({"judge-c": cut_off})
+        self.assertEqual((run.status, list(run.problems)), (INCOMPLETE, ["judge-c"]))
+        self.assertEqual(run.calls[-1].reply.usage.completion_tokens, 5)
+        self.assertTrue({"judge-a", "judge-b"} <= set(run.answers))
 
 
 class Retries(RunCase):

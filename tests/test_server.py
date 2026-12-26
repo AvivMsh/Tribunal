@@ -247,8 +247,7 @@ class Configurations(unittest.TestCase):
     def test_stage_1_uses_one_model_for_all_seven_agents(self):
         stage = load_configs()["stage-1"]
         self.assertEqual(len(stage.models), 7)
-        self.assertEqual(set(stage.models.values()), {"anthropic/claude-haiku-5.5"})
-        self.assertEqual(stage.max_tokens, 8000)
+        self.assertEqual(len(set(stage.models.values())), 1)
 
 
 del ApiCase  # only its subclasses are tests

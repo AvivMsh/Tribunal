@@ -159,9 +159,9 @@ the **Lecturer**. The checks in steps 1, 3 and 5 are **Proposed**.
 | Doubt | The assumption that would most likely flip the verdict if it were wrong |
 
 **Proposed:** advocates number their three points and judges number their reasons,
-so that G3 and G4 can count them. The prompts ask for this from version 1.1. From
-version 1.2 each prompt ends its instructions with a list of checks, worded the same
-for both sides and for all judges.
+so that G3 and G4 can count them. The prompts ask for this from version 1.1. Each
+prompt ends its instructions with short reminders, worded the same for both sides and
+for all judges.
 
 ### 5.5 Run files
 | File | Mandatory content | Proposed additions |
@@ -215,7 +215,7 @@ deliberately broken example before it is trusted.
 | G5 Separate verdicts | The protocol shows one attributed, reasoned ruling per judge, side by side, in only its defined sections | An added "Majority: 2 to 1" section | FR-7, FR-8 |
 | G6 Budget and files | The run wrote exactly two files, every call appears once in the budget, figures match the usage the provider reported, totals by model and role add up, and missing usage is marked as missing | A third output file, an unrecorded retry, or an estimate in place of actual use | FR-8, FR-9, FR-14 |
 | G7 Failure handling | Simulated failures produce the results in FR-14 and FR-15 | An invented or silently missing verdict; a valid ruling retried because of its verdict | FR-14, FR-15 |
-| G8 Repository | Seven versioned prompts exist, each with every required element and the same final checks for both sides, and no secrets are tracked | A prompt missing its "Must admit" section or its final checks; a committed API key | FR-10, FR-17 |
+| G8 Repository | Seven versioned prompts exist, each with every required element and the same reminders for both sides, only the configuration names a model or provider, and no secrets are tracked | A prompt missing its "Must admit" section or its reminders; a committed API key | FR-10, FR-17 |
 | G9 API | Every endpoint works against a fake OpenRouter client | A start without a key, from another website's form, or with an unknown configuration; an unknown file; a second run while one is active | FR-18 |
 
 ### Manual review
@@ -244,6 +244,10 @@ No gate may pass or fail a ruling because of which verdict it reaches.
 - Arguments and rulings are treated as untrusted data. Instructions inside them
   are never followed.
 - All judges receive the four arguments in the same order.
+- The application, prompts and gates are independent of the model and provider. Any
+  text model on OpenRouter that accepts a length limit can be configured. Every model
+  faces the same gates, and one that fails them is reported as a failure (Approved,
+  2026-12-26).
 
 ### 8.1 Components
 *Sections 8.1 to 8.5 are Proposed and were approved on 2026-12-25.*
@@ -293,7 +297,8 @@ Details approved at step 4 (2026-12-25):
   cannot finish, and further calls would only cost money.
 - After a failed call, the app waits 5 seconds before the second attempt and 20
   before the third. A badly formatted answer is retried at once.
-- A call fails after about 5 minutes without data.
+- A call fails after about 10 minutes, so that a slow model can write 16,000 tokens
+  (raised from 5 minutes together with the length limit).
 
 ### 8.4 API and storage
 | Endpoint | Purpose |
@@ -375,7 +380,7 @@ database, streaming, and parallel agent calls.
 
 **Resolved before stage 1** (approved 2026-12-25):
 - Model for all seven agents: `anthropic/claude-haiku-5.5`, in `config/stage-1.toml`.
-- Length limit: 8,000 tokens per answer. A cut-off answer fails its agent without a
+- Length limit: 8,000 tokens per answer, raised to 16,000 on 2026-12-26. A cut-off answer fails its agent without a
   retry, and only tokens actually used are paid for.
 - Spending cap: $1 on the OpenRouter key, without a reset, and automatic top-up off.
 - Reasoning settings are not sent, so the model's default applies.
@@ -387,3 +392,9 @@ answers that broke the pack's rules:
   exist. All other faults found are about meaning and stay with M1 and M2.
 - Every violation of a mandatory requirement must be fixed and rechecked in a new real
   run before a stage is approved, whatever its severity.
+
+**Changed after the second real run** (2026-12-26), which one agent did not finish
+because hidden reasoning used up its length limit:
+- The limit, set per configuration, is 16,000 tokens. It includes hidden reasoning.
+- Prompts 1.3 replace the checks of 1.2 with shorter reminders that do not repeat the
+  evidence rules in full.

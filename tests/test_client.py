@@ -79,6 +79,8 @@ class Replies(unittest.TestCase):
             (answer(""), 200, "empty answer", RETRY),
             (answer(None), 200, "empty answer", RETRY),
             (answer("Half an ans", "length"), 200, "cut off", STOP_AGENT),
+            # All tokens went to hidden reasoning, as some models do.
+            (answer(None, "length"), 200, "cut off", STOP_AGENT),
             (answer("Half", "content_filter"), 200, "unfinished answer", RETRY),
             (b"<html>not JSON</html>", 200, "malformed response", RETRY),
             (b"\xff\xfe", 200, "malformed response", RETRY),

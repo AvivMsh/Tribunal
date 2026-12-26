@@ -4,8 +4,10 @@
 - Phase: implementation. Steps 1 to 6 of the plan below are done.
 - Now: step 7, stage 1. The first real run, `20261225-173354-1df4`, completed, but its
   audit in `reviews.md` found 17 violations of the pack's rules in the answers.
-- Corrections are prepared and tested offline: prompts 1.2, and stricter G3 and G4.
-  Whether they work with the real model is not known yet. Still to do: a new full run,
+- The second real run, `20261226-091644-e0fd` (prompts 1.2), ended INCOMPLETE: hidden
+  reasoning used up Grey Worm's 8,000 tokens, so no judge ran.
+- Prepared and tested offline: prompts 1.3 (shorter) and a limit of 16,000 tokens.
+  Whether they work with a real model is not known yet. Still to do: a new full run,
   only after the user approves it, and its review.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
@@ -145,6 +147,9 @@ From the course assistant's guidance. These are not lecturer requirements.
 | 2026-12-25 | At most 8,000 tokens per answer | A cut-off answer fails its agent; unused tokens cost nothing |
 | 2026-12-25 | $1 spending cap on the OpenRouter key; automatic top-up off | Limits the damage of a mistake or a leaked key |
 | 2026-12-26 | Every violation of a mandatory requirement is fixed and rechecked in a new real run, whatever its severity | The user decided not to lower the acceptance criteria |
+| 2026-12-26 | Prompts 1.3 (shorter reminders) and 16,000 tokens per answer | The longer checks of 1.2 probably caused more hidden reasoning, which counts toward the limit |
+| 2026-12-26 | The application, prompts and gates stay independent of model and provider. Only `config/` names models | It must work with Claude, GPT, Gemini, DeepSeek and others |
+| 2026-12-26 | Stage 1 stays on Haiku for the next run before any more expensive model is considered | The user's decision, to limit cost |
 | 2026-12-26 | Prompts 1.2: final checks, worded the same for both sides and all judges. G3 checks for a one-sentence position; G3 and G4 reject labels that do not exist | Corrects the faults found in the first real run without favoring a verdict |
 | 2026-12-25 | No access code: anyone who can open the page can start a run. One run at a time and the key's spending cap stay | The lecturer can run it without sign-in or setup |
 

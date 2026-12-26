@@ -1,0 +1,203 @@
+{
+  "run_id": "20261226-091644-e0fd",
+  "case": "TRB-JS-001",
+  "status": "INCOMPLETE",
+  "configuration": "stage-1",
+  "calls": [
+    {
+      "number": 1,
+      "agent": "Jon Snow",
+      "role": "advocate",
+      "attempt": 1,
+      "requested_model": "anthropic/claude-haiku-5.5",
+      "answering_model": "anthropic/claude-haiku-5.5",
+      "generation_id": "gen-1798276606-N9WfPBVroEJWNTEG8kQk",
+      "outcome": "answered",
+      "detail": "",
+      "latency_seconds": 22.358,
+      "prompt_tokens": 4048,
+      "completion_tokens": 4419,
+      "total_tokens": 8467,
+      "cost_usd": "0.0026143"
+    },
+    {
+      "number": 2,
+      "agent": "Tyrion Lannister",
+      "role": "advocate",
+      "attempt": 1,
+      "requested_model": "anthropic/claude-haiku-5.5",
+      "answering_model": "anthropic/claude-haiku-5.5",
+      "generation_id": "gen-1798276628-7P4zeYjLc5278gLJYehN",
+      "outcome": "invalid format",
+      "detail": "Closing has 134 words; the limit is 120",
+      "latency_seconds": 21.308,
+      "prompt_tokens": 4108,
+      "completion_tokens": 4285,
+      "total_tokens": 8393,
+      "cost_usd": "0.0025533"
+    },
+    {
+      "number": 3,
+      "agent": "Tyrion Lannister",
+      "role": "advocate",
+      "attempt": 2,
+      "requested_model": "anthropic/claude-haiku-5.5",
+      "answering_model": "anthropic/claude-haiku-5.5",
+      "generation_id": "gen-1798276649-Cn8GAphmJt84k8BiUU2e",
+      "outcome": "invalid format",
+      "detail": "the headings must be exactly: Position, Argument, Strongest point against you, Doubt, Closing",
+      "latency_seconds": 25.783,
+      "prompt_tokens": 4108,
+      "completion_tokens": 4920,
+      "total_tokens": 9028,
+      "cost_usd": "0.0028708"
+    },
+    {
+      "number": 4,
+      "agent": "Tyrion Lannister",
+      "role": "advocate",
+      "attempt": 3,
+      "requested_model": "anthropic/claude-haiku-5.5",
+      "answering_model": "anthropic/claude-haiku-5.5",
+      "generation_id": "gen-1798276675-5K8sCvkWZnfwJLrH5A8T",
+      "outcome": "answered",
+      "detail": "",
+      "latency_seconds": 22.856,
+      "prompt_tokens": 4108,
+      "completion_tokens": 4613,
+      "total_tokens": 8721,
+      "cost_usd": "0.0027173"
+    },
+    {
+      "number": 5,
+      "agent": "Daenerys Targaryen",
+      "role": "advocate",
+      "attempt": 1,
+      "requested_model": "anthropic/claude-haiku-5.5",
+      "answering_model": "anthropic/claude-haiku-5.5",
+      "generation_id": "gen-1798276698-9ImpLa2mwUiCqgQA5bs1",
+      "outcome": "answered",
+      "detail": "",
+      "latency_seconds": 29.785,
+      "prompt_tokens": 4091,
+      "completion_tokens": 6153,
+      "total_tokens": 10244,
+      "cost_usd": "0.0034856"
+    },
+    {
+      "number": 6,
+      "agent": "Grey Worm",
+      "role": "advocate",
+      "attempt": 1,
+      "requested_model": "anthropic/claude-haiku-5.5",
+      "answering_model": "anthropic/claude-haiku-5.5",
+      "generation_id": "gen-1798276728-UtD0WSLmCaOl5biU0uCq",
+      "outcome": "cut off",
+      "detail": "the answer reached the length limit",
+      "latency_seconds": 39.087,
+      "prompt_tokens": 4082,
+      "completion_tokens": 8000,
+      "total_tokens": 12082,
+      "cost_usd": "0.0044082"
+    }
+  ],
+  "totals": {
+    "run": {
+      "calls": 6,
+      "prompt_tokens": 24545,
+      "completion_tokens": 32390,
+      "total_tokens": 56935,
+      "cost_usd": "0.0186495",
+      "calls_not_reporting": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "cost_usd": 0
+      }
+    },
+    "by_role": {
+      "advocate": {
+        "calls": 6,
+        "prompt_tokens": 24545,
+        "completion_tokens": 32390,
+        "total_tokens": 56935,
+        "cost_usd": "0.0186495",
+        "calls_not_reporting": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "cost_usd": 0
+        }
+      }
+    },
+    "by_agent": {
+      "Jon Snow": {
+        "calls": 1,
+        "prompt_tokens": 4048,
+        "completion_tokens": 4419,
+        "total_tokens": 8467,
+        "cost_usd": "0.0026143",
+        "calls_not_reporting": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      "Tyrion Lannister": {
+        "calls": 3,
+        "prompt_tokens": 12324,
+        "completion_tokens": 13818,
+        "total_tokens": 26142,
+        "cost_usd": "0.0081414",
+        "calls_not_reporting": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      "Daenerys Targaryen": {
+        "calls": 1,
+        "prompt_tokens": 4091,
+        "completion_tokens": 6153,
+        "total_tokens": 10244,
+        "cost_usd": "0.0034856",
+        "calls_not_reporting": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      "Grey Worm": {
+        "calls": 1,
+        "prompt_tokens": 4082,
+        "completion_tokens": 8000,
+        "total_tokens": 12082,
+        "cost_usd": "0.0044082",
+        "calls_not_reporting": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "cost_usd": 0
+        }
+      }
+    },
+    "by_model": {
+      "anthropic/claude-haiku-5.5": {
+        "calls": 6,
+        "prompt_tokens": 24545,
+        "completion_tokens": 32390,
+        "total_tokens": 56935,
+        "cost_usd": "0.0186495",
+        "calls_not_reporting": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "cost_usd": 0
+        }
+      }
+    }
+  }
+}
