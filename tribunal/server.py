@@ -6,16 +6,18 @@ import threading
 import time
 import tomllib
 from dataclasses import dataclass
+from pathlib import Path
 
 from flask import Flask, Response, jsonify, request
 from werkzeug.exceptions import HTTPException
 
 from tribunal import storage
 from tribunal.client import OpenRouterClient
-from tribunal.inputs import ADVOCATES, JUDGES, ROOT, InputError
+from tribunal.inputs import ADVOCATES, JUDGES, InputError
 from tribunal.run import run_agents, start_run
 
-CONFIGS = ROOT / "config"
+HERE = Path(__file__).resolve().parent
+CONFIGS = HERE / "config"
 RUN_ID = re.compile(r"[0-9]{8}-[0-9]{6}-[0-9a-f]{4}")
 MODEL = re.compile(r"[\w.-]+/[\w.:-]+")
 
@@ -87,7 +89,7 @@ class Runner:
 
 def create_app(configs, api_key, runs_folder=storage.RUNS,
                make_client=OpenRouterClient, sleep=time.sleep):
-    app = Flask(__name__, static_folder=ROOT / "web", static_url_path="")
+    app = Flask(__name__, static_folder=HERE / "web", static_url_path="")
     app.config["MAX_CONTENT_LENGTH"] = 4096
     app.json.sort_keys = False
     runner = Runner(runs_folder, sleep)

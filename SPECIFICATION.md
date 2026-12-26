@@ -263,7 +263,7 @@ and Waitress as its only dependencies; files on the server instead of a database
 |---|---|
 | `charge_sheet/` | `trb-js-001.md`, the one copy every run reads, and its checksum |
 | `prompts/` | The seven prompts |
-| `config/` | One file per stage, naming the model for each agent |
+| `tribunal/config/` | One file per stage, naming the model for each agent |
 | `tribunal/__main__.py` | Starts the app |
 | `tribunal/server.py` | API and web page |
 | `tribunal/run.py` | Agent order, retries and run status |
@@ -271,7 +271,7 @@ and Waitress as its only dependencies; files on the server instead of a database
 | `tribunal/client.py` | The only code that calls OpenRouter |
 | `tribunal/checks.py` | Output format checks |
 | `tribunal/storage.py` | Writes and reads the two run files |
-| `web/` | The page |
+| `tribunal/web/` | The page |
 | `tests/` | Offline tests with a fake client |
 | `runs/<run-id>/` | `protocol.md` and `budget.json` |
 | `reviews.md` | Results of the manual gates and the G1 comparison |
@@ -414,7 +414,7 @@ None at present. Decisions deferred earlier were resolved as follows.
 | 3 | Four: one for the advocates, a different one for each judge |
 
 **Resolved before stage 1** (approved 2026-12-25):
-- Model for all seven agents: `anthropic/claude-haiku-5.5`, in `config/stage-1.toml`.
+- Model for all seven agents: `anthropic/claude-haiku-5.5`, in `tribunal/config/stage-1.toml`.
 - Length limit: 8,000 tokens per answer, raised to 16,000 on 2026-12-26. A
   cut-off answer fails its agent without a retry, and only tokens actually used are paid
   for.
@@ -442,7 +442,7 @@ because hidden reasoning used up its length limit:
   violation is fixed before a stage is approved, for this step only. The findings still
   count as violations, and stage 2 is reviewed against the same checklist.
 
-**Resolved before stage 2** (approved 2026-12-26), in `config/stage-2.toml`:
+**Resolved before stage 2** (approved 2026-12-26), in `tribunal/config/stage-2.toml`:
 - Advocates: `openai/gpt-6.1-terra`. Judges: `anthropic/claude-sonnet-5.6`.
 - The prompts, application code, gates, 16,000-token limit and $1 spending cap stay as in
   stage 1, so the models are the only planned difference.
@@ -456,7 +456,7 @@ because hidden reasoning used up its length limit:
   rule for this step only. The findings still count as violations, and stage 3 is reviewed
   against the same checklist.
 
-**Resolved before stage 3** (approved 2026-12-26), in `config/stage-3.toml`:
+**Resolved before stage 3** (approved 2026-12-26), in `tribunal/config/stage-3.toml`:
 - Advocates: `openai/gpt-6.1-terra`. Judge A: `google/gemini-4-hydrogen`. Judge B:
   `anthropic/claude-sonnet-5.6`. Judge C: `deepseek/deepseek-v4-pro-0813`.
 - Only the models of Judges A and C change from stage 2. The prompts, application code,

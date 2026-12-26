@@ -209,7 +209,7 @@ class PageAndSettings(ApiCase):
                 response.close()
 
     def test_page_cannot_run_model_text(self):
-        script = (storage.ROOT / "web" / "app.js").read_text(encoding="utf-8")
+        script = (storage.ROOT / "tribunal" / "web" / "app.js").read_text(encoding="utf-8")
         for name in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval(",
                      "localStorage", "sessionStorage"):
             self.assertNotIn(name, script)

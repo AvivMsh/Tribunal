@@ -165,7 +165,7 @@ From the course assistant's guidance. These are not lecturer requirements.
 | 2026-12-26 | Stage 2: `openai/gpt-6.1-terra` for the advocates, `anthropic/claude-sonnet-5.6` for the judges; 16,000 tokens and the $1 cap stay | The judges have the hardest task, and two providers are used. Estimated $0.29 per run |
 | 2026-12-26 | Every violation of a mandatory requirement is fixed and rechecked in a new real run, whatever its severity | The user decided not to lower the acceptance criteria |
 | 2026-12-26 | Prompts 1.3 (shorter reminders) and 16,000 tokens per answer | The longer checks of 1.2 probably caused more hidden reasoning, which counts toward the limit |
-| 2026-12-26 | The application, prompts and gates stay independent of model and provider. Only `config/` names models | It must work with Claude, GPT, Gemini, DeepSeek and others |
+| 2026-12-26 | The application, prompts and gates stay independent of model and provider. Only `tribunal/config/` names models | It must work with Claude, GPT, Gemini, DeepSeek and others |
 | 2026-12-26 | Stage 1 stays on Haiku for the next run before any more expensive model is considered | The user's decision, to limit cost |
 | 2026-12-26 | Prompts 1.2: final checks, worded the same for both sides and all judges. G3 checks for a one-sentence position; G3 and G4 reject labels that do not exist | Corrects the faults found in the first real run without favoring a verdict |
 | 2026-12-25 | No access code: anyone who can open the page can start a run. One run at a time and the key's spending cap stay | The lecturer can run it without sign-in or setup |

@@ -124,7 +124,7 @@ $env:OPENROUTER_API_KEY = Read-Host -MaskInput "OpenRouter key"
 The page needs no sign-in: anyone who can open it can start a run, one at a time.
 Never write the key in a file of this project.
 
-**Models.** Each file in `config/` names one OpenRouter model for each agent and a length
+**Models.** Each file in `tribunal/config/` names one OpenRouter model for each agent and a length
 limit. Any of the three stages can be run. The application is not tied to a provider: any
 text model on OpenRouter that accepts a length limit can be used. Weaker models may fail the format checks; the run is
 then shown as INCOMPLETE.
