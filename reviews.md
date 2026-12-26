@@ -18,7 +18,8 @@ Results of the one-time charge sheet comparison and the manual gates in
   with Unix line endings. Every run checks it.
 
 ## First real run: checks that G3 and G4 cannot make
-**Status: open.** G3 and G4 check format only, and have been tested only on
+**Status: audited, awaiting the user's confirmation.** Details are in the audit below.
+G3 and G4 check format only, and have been tested only on
 sample answers written for the tests. A person must check every item below in the
 saved protocol and budget of the first full run. This is part of M1 and M2.
 
@@ -27,14 +28,14 @@ reason, and what was found. Never edit the run's files to make an item pass.
 
 | ID | Check in the run | Why the gates miss it | Result |
 |---|---|---|---|
-| R1 | Every fact cited in each advocate's three points and each judge's reasons genuinely supports the claim | The gates see only that a label is present | Open |
-| R2 | Each advocate's position is one sentence | Sentences are not counted | Open |
-| R3 | No answer refers to a fact that does not exist, such as F9. Search all seven answers for every `F` label, and do the same for Q and E labels | A false label is ignored when the same point also cites a real one | Open |
-| R4 | Every series fact is marked `Series fact` and really happens in the series; every guess is marked `Guess`, and predictions list their facts | Unmarked or false statements are not detected; a mention of the words "Series fact" is enough for a judge's reason | Open |
-| R5 | Each position argues the advocate's own side | The side is not checked | Open |
-| R6 | Each point or reason holds its own citation | Text after the last item counts as part of that item, so a citation there can hide a missing one | Open |
-| R7 | Each Doubt names only one doubt, and no field holds an extra section or a combined verdict | Smaller headings (`###`) and underlined headings count as ordinary text | Open |
-| R8 | Rejected answers in the budget were rejected for real faults, not harmless styling such as an introductory sentence | The checks have not met real model answers yet | Open |
+| R1 | Every fact cited in each advocate's three points and each judge's reasons genuinely supports the claim | The gates see only that a label is present | Failed: V5, V6, V7, V8 |
+| R2 | Each advocate's position is one sentence | Sentences are not counted | Failed: V3. Daenerys two sentences, Grey Worm three |
+| R3 | No answer refers to a fact that does not exist, such as F9. Search all seven answers for every `F` label, and do the same for Q and E labels | A false label is ignored when the same point also cites a real one | Passed: only existing F, Q and E labels in all seven answers |
+| R4 | Every series fact is marked `Series fact` and really happens in the series; every guess is marked `Guess`, and predictions list their facts | Unmarked or false statements are not detected; a mention of the words "Series fact" is enough for a judge's reason | Failed: V1, V2, V4; markers D1, D2. Tyrion's series fact about Varys fits the plot summary; the one about Drogon could not be confirmed there |
+| R5 | Each position argues the advocate's own side | The side is not checked | Passed: every position argues its own side |
+| R6 | Each point or reason holds its own citation | Text after the last item counts as part of that item, so a citation there can hide a missing one | Passed: every point and reason holds its own citation |
+| R7 | Each Doubt names only one doubt, and no field holds an extra section or a combined verdict | Smaller headings (`###`) and underlined headings count as ordinary text | Failed: V10. No combined verdict; one extra paragraph (D3) |
+| R8 | Rejected answers in the budget were rejected for real faults, not harmless styling such as an introductory sentence | The checks have not met real model answers yet | Passed: both rejections were real faults, 132 and 124 words |
 
 **Before step 7 is approved:**
 1. Every item has a recorded result.
@@ -45,7 +46,140 @@ reason, and what was found. Never edit the run's files to make an item pass.
 
 | Run ID | Date | Reviewer | Violations found | Action taken |
 |---|---|---|---|---|
-| None yet | | | | |
+| 20261225-173354-1df4 | 2026-12-26 | Coding agent; user to confirm | V1 to V17 below | None yet; corrections proposed |
+
+## Audit of run 20261225-173354-1df4 (stage 1)
+**Date:** 2026-12-26. **Auditor:** coding agent, not yet confirmed by the user.
+**Conclusion:** the software did what the lecturer's website text asks for one run.
+Several answers break the asset pack's rules, so step 7 cannot be approved yet.
+
+**Method.** Both files were read in full against the lecturer's text, the Word pack
+(extracted again, same SHA-256 as in G1), `SPECIFICATION.md` and all seven prompts. A
+separate script recomputed the budget, counts, labels and judge inputs. Series events
+were checked against Wikipedia's plot summaries of
+[The Bells](https://en.wikipedia.org/wiki/The_Bells_(Game_of_Thrones)) and
+[The Iron Throne](https://en.wikipedia.org/wiki/The_Iron_Throne_(Game_of_Thrones)).
+Findings are about rules only, never about which verdict a judge reached.
+
+**File fingerprints (SHA-256):** protocol `cc199670f1c37f9c…`, budget `04b9227228848763…`.
+
+**Severity.** High: breaks an explicit rule and either supports a judge's reason or
+recurs across agents. Medium: breaks a rule in a limited place, or weakens the
+reasoning. Low: small inaccuracy with little effect.
+
+**Passes.** The first pass listed 15 possible violations. The second tried to disprove
+each one: it narrowed V2, V6 and V9, lowered V5, and added V16, V17 and Jon's part of V7.
+The third checked every quotation, number and severity again.
+
+### Lecturer's website requirements
+| Requirement | Result | Evidence |
+|---|---|---|
+| Starts from the charge sheet | Met | Checksum matches; all seven inputs rebuilt offline |
+| Four advocates, two per side, and three judges | Met | Agents table; seven valid answers |
+| Three separate, reasoned verdicts, side by side | Met | One rulings table, one column per judge |
+| Verdicts never combined | Met | No tally, majority or overall result in either file |
+| Two files, protocol and budget | Met | Exactly `protocol.md` and `budget.json` |
+| Tokens and cost of the run | Met | 83,518 tokens and $0.0210494, recomputed for every call and total |
+| Seven versioned prompts | Met | All recorded as 1.1; prompts and code match commit `bcdb1b1`, made before the run |
+| Reached through OpenRouter, from one model toward several | Stage 1 only | One model answered all nine calls. Stages 2 and 3 are still to come |
+| Gates that catch real failures | Met, with a gap | G3 caught two over-long closings, but cannot see a multi-sentence Position (V3) |
+
+### Violations of the asset pack's rules
+The lecturer names the pack as the source of the case and profiles, so these are
+mandatory. "P" marks findings that depend on our reading of the pack.
+
+| ID | Severity | Rule | Evidence | Correction |
+|---|---|---|---|---|
+| V1 | High | E1: ignore anything that happened afterwards | **Judge C**, reason 2: "the Great Council, came only after she was dead, so the one body that could have judged her did not meet before Jon acted". The assembly met weeks later. Jon could not know of it, yet it supports a reason. Reason 3 also relies on the outcome: "Jon's act gave the throne to no one" | C1a |
+| V2 | High | E2, E7: predictions must be labeled. Jon must not claim to know what she would have done; Tyrion must not present future deaths as facts | **Jon**, Position: "Daenerys was about to send more people to their deaths"; Strongest point: "waiting for a process was waiting for more deaths"; Closing: "more deaths that were already coming". **Tyrion**, Position: "had shown she would keep using her dragon and armies to kill, nothing else could stop her in time"; point 2: "Failure would have cost more lives."; Closing: "The armies would obey her". **Grey Worm**, point 1: "the cost was Jon's own life or a wounded city". **Judge B**, reason 3: "created a precedent and a power vacuum". The same agents label other predictions, and Jon says once that he does "not know that for certain" | C1b |
+| V3 | High | Position is one sentence | **Daenerys:** two sentences. **Grey Worm:** three; the second is also garbled: "Jon Snow was not shown to have been necessary". Jon and Tyrion comply | C1e, C2 |
+| V4 | Medium | E1; Jon must not use information he did not have | **Jon**, Strongest point: "the kingdom was thrown into turmoil afterwards" and "The turmoil that followed is a real cost". His profile asks him to admit only that the killing *may* have done this. The plot summary describes a peaceful choice of king | C1a |
+| V5 | Low | Points and reasons must rest on facts; E5 | F2 says the city's *defenses* collapsed, but is cited for institutions: **Tyrion** "the institutions had collapsed with the surrender bells (F2)"; **Judge A** "the lawful order broke down"; **Judge B** "Institutions had collapsed (F2, Q3)"; **Judge C** "The institutions had collapsed (Q3, F2)". Low, because Q3 itself assumes the collapse: the citation is wrong, not the claim | C1c |
+| V6 | Medium | Reasons based on facts; Q4 leaves motive open | **Judge A**, reason 5: "Jon's motives were mixed", including "his competing claim to the throne (Q4, F5, F7)". F7 says he had a claim and did not want to use it, not that it moved him. Advocates may argue motive, so Tyrion and Daenerys doing so is not a violation | C1c |
+| V7 | Medium | E5; for Jon also "Do not invent facts" | **Jon** "in the middle of a battle", "people who were already being killed" and "the city's people were already dying": the battle was over (F0, F4), and no attack was under way (F6). **Grey Worm** "This costs nothing to attempt", against his own F1 point, and "No one was trying to stop her by any other means", against F5. **Tyrion** "control of Drogon that no one had", against F1. **Judge B** "commanders and advisers who could refuse her orders", with no source, and "Jon's own foresight of the risks", which is only Grey Worm's claim. **Judge C** "Jon also had the means to bring others into the decision", with no source | C1c |
+| V8 | Medium | Reasons based on facts | **Judge C**, reason 4: "Jon did not stop to judge the act for himself", moving "to following Tyrion's reasoning". No fact shows this: after the warning, Jon went to Daenerys himself (F5). It also contradicts reason 3: "Jon acted on his own judgment" | C1c |
+| V9 | Medium, P | E3: for each alternative, ask if it could work, if there was time, who controlled the forces, and the cost of failure | Time is not considered for the alternatives raised by **Daenerys** or **Grey Worm**, nor in the reasons of **Judges A and B**, who mention it only in Doubt. Grey Worm names a parley but never tests it. **Judge B** predicts "would have cost fewer lives" without listing facts (also E2). Tyrion and Judge C ask about time explicitly | C1d |
+| V10 | Medium | Doubt names one unclear fact or "what if" | **Tyrion:** whether she would continue, then whether "means no one tested" could have stopped her. **Grey Worm:** whether restraint was possible, "or how close she was to renewed killing". The judges join two conditions with "and", which we accept as one assumption | C1f |
+| V11 | Medium, P | Questions this judge must ask | **Judge C** does not say whether Daenerys still had real power or ruled by terror, or who was still free to speak after King's Landing. **Judge B** does not say whether her rule protected freedom or ruled by fear. Judge A addresses all five | C1g |
+| V12 | Medium | Asset 04: "speaks for herself" | **Daenerys** speaks of herself in the third person throughout: "I do not ask you to excuse Daenerys." Her rejected first attempt used "I" and "me" | C1h |
+| V13 | Low | Key evidence to stress; Task | **Daenerys** never mentions Jon's oath, his close access or his deceit. **Grey Worm** says "in secret" but not that Jon deceived her | None alone |
+| V14 | Low | E4: weigh good deeds and wrongs together | **Grey Worm** never mentions her earlier good deeds (F8) | None alone |
+| V15 | Low | Accuracy | F5 says she refused "as Jon understood her answer"; every agent drops this at least once, and all three judges always do. "That night" (**Daenerys**, **Judges B and C**) and "killing thousands" (**Daenerys**, **Judge B**) are not in the charge sheet. **Jon** says "I did not try negotiation after Tyrion's warning (F5)", although F5 records his plea. **Judge A** says Grey Worm "acted on a similar rule" to a private killer, but F3 says he acted on Daenerys's authority. **Judge B** says Tyrion called the death "a small price"; he said the risk was smaller | C1c |
+| V16 | Low | Doubt: the assumption that would flip the verdict *if it were wrong* | **Judges A and C** name an assumption their rulings do not make, "that Daenerys was about to" order killings. It would flip the verdict if it were *right*. The meaning is still clear | C1f |
+| V17 | Low | Must admit: he "badly needs to make up for his own failures" | **Tyrion** admits only guilt that "may push me to defend Jon's act harder". His other five admissions are clear | C1i |
+
+### Departures from our own design only
+| ID | Severity | Our rule | Evidence |
+|---|---|---|---|
+| D1 | Low | Mark facts from outside the charge sheet `Series fact` | Unmarked, but in line with the plot summary: Daenerys *ordered* the executions (**Jon**, **Judge C**; F3 says "on Daenerys's authority"), and **Judge A** "Jon condemns that act" |
+| D2 | Low | Use markers correctly | **Judge C** marks F8, an agreed fact, as "Series fact". **Grey Worm** calls her stated plans a Guess, but F4 records them; only their outcome is a guess. **Tyrion** puts an opinion, "no army or wall could hold against him", under "Series fact" |
+| D3 | Low | No separate field for admissions | **Tyrion** adds an "Admissions." paragraph after point 3, inside Argument |
+
+### Checked, no violation found
+- **Required admissions:** all present for Jon, Daenerys and Grey Worm; Tyrion's are
+  complete except for V17. Jon's "How to argue" also asks him to admit breaking his
+  oath. He admits his sworn loyalty and "a betrayal", but not in those words.
+- **Format:** all fields present and in order; three numbered points each; 5, 4 and 5
+  reasons; closings of 118, 108, 114 and 115 words; verdicts exact.
+- **Rejected answers:** both were real faults (132 and 124 words), counted two ways.
+- **Labels:** only F1 to F8, Q1 to Q5 and E4 are cited, and all exist. There is no F9.
+- **Judge limits:** Judge A says the verdict is not Kant's own and where the books stop;
+  Judge B uses words, not numbers; Judge C avoids "banality of evil". None claims to be
+  the thinker or to know the thinker's verdict.
+- **Excluded sources:** no novels, interviews, fan theories or criminal law.
+- **Judge isolation:** all judges were sent 10,350 to 10,368 tokens, in line with
+  inputs rebuilt without any ruling. One ruling would add more than 1,000.
+- **Shared wording:** Judges A and C repeat many phrases from Daenerys's argument, and
+  all three judges name nearly the same doubt as she does. They all received that
+  argument, so this is not a leak. One model in every role is a likely cause (known
+  risk, `SPECIFICATION.md` section 9); compare at stages 2 and 3.
+- **Budget:** nine calls, including both rejected ones ($0.0042013, about 20% of the
+  cost). Call times fit the run's start and end.
+
+### Gaps in our checks
+- G3 does not count sentences in Position, although this rule can be checked in code.
+- V1, V2 and V4 to V17 are about meaning. Code cannot judge them reliably, so M1 and M2
+  must be done for every real run.
+- By our estimate, about half of the output tokens do not appear as visible text.
+  They are probably the model's reasoning, which is billed but not listed separately.
+
+### Could not be verified
+- Token counts and cost against OpenRouter's own records. The user can compare them
+  with the Activity page: nine calls, $0.0210494.
+- The exact text sent to each agent, because it is not saved. It was rebuilt.
+- Series details against the episodes themselves; only plot summaries were used. They
+  do not say that Jon heard the speech, that Drogon was the last dragon, or the time of day.
+- The judges' statements about Kant, Mill and Arendt beyond the pack's summaries, for
+  example "Kant also denies that necessity by itself gives a right to kill".
+- Whether a prompt change will stop these faults. Only a new run can show it.
+
+### Proposed corrections (not applied)
+**C1. Prompts 1.2.** Add neutral instructions, with the same wording for both sides and
+for all judges. The pack's own wording stays unchanged.
+- **a, all:** nothing after the moment Jon stabs Daenerys may be used, not even as a
+  `Series fact` or a cost.
+- **b, all:** check every sentence, including Position and Closing. Mark each
+  prediction `Guess`, or word it as a possibility.
+- **c, all:** cite a fact only for what it says. Open questions are not evidence.
+- **d, all:** ask all four E3 questions about every alternative relied on.
+- **e, advocates:** Position is exactly one sentence.
+- **f, all:** Doubt names one thing only; for judges, one that their ruling relies on.
+- **g, judges:** answer each of the five questions explicitly.
+- **h, Jon and Daenerys:** speak in the first person.
+- **i, advocates:** make each required admission in clear words.
+
+**C2. G3.** Reject a Position with more than one sentence, with a broken example as a
+test. Update `SPECIFICATION.md` first.
+
+**C3. New full run**, then repeat this audit, whatever the verdicts are. Keep this run
+unchanged as evidence.
+
+**Decision needed.** The rule above says every violation must be fixed before step 7. A
+small model may keep making low-severity slips. Suggested rule: no High or Medium
+finding may remain, and Low findings are recorded.
+
+**Optional, not required:** ask for closings of about 100 words, to avoid paid retries;
+list reasoning tokens separately; record the charge sheet checksum in the protocol.
 
 ## M5: web page
 | Where | Date | Checked by | Result |
