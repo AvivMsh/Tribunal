@@ -21,6 +21,7 @@ models.
 | 3 (final run) | Same four models as the first run, prompts 1.4, no checker | [protocol](../runs/20261226-180428-f5c1/protocol.md), [budget](../runs/20261226-180428-f5c1/budget.json) | $0.20084111 | Complete, no retries. The software passed; the [review](reviews.md) found 10 faults in the answers (X1 to X10), none of high severity, published as known limits |
 | After stage 3 (free test 1, incomplete) | A different free model for each agent, chosen on the page, prompts 1.4. Only `google/gemma-4-26b-a4b-it:free` was called | [protocol](../runs/20261226-193618-646d/protocol.md), [budget](../runs/20261226-193618-646d/budget.json) | not reported | Stopped at the first agent: all three attempts returned "429: Provider returned error" |
 | After stage 3 (free test 2, incomplete) | Another set of seven free models, prompts 1.4. Only `z-ai/glm-5.3:free` was called | [protocol](../runs/20261226-193909-64be/protocol.md), [budget](../runs/20261226-193909-64be/budget.json) | not reported | The same error. The page therefore starts with the models of the final stage 3 run |
+| After stage 3 (final local run) | The default models of the page, which are the four models of stage 3, prompts 1.4 | [protocol](../runs/20261226-195457-0410/protocol.md), [budget](../runs/20261226-195457-0410/budget.json) | $0.1932023 | Complete, no retries. Confirms that the version with model selection works before deployment. Its answers passed the automated gates but were not audited for meaning |
 
 The two free tests are not a progression stage. They produced no answers, so there was
 nothing to audit. The message points to busy providers rather than an account limit, but the
@@ -31,7 +32,7 @@ stages 2 and 3 had none. Each configuration ran only once or a few times, so thi
 observation, not a measurement.
 
 ## Figures
-All nine real runs, in order. The figures come from each run's `budget.json`.
+All ten real runs, in order. The figures come from each run's `budget.json`.
 
 | Run | Stage | Prompts | Status | Calls | Tokens in | Tokens out | Cost | Duration |
 |---|---|---|---|---|---|---|---|---|
@@ -44,6 +45,7 @@ All nine real runs, in order. The figures come from each run's `budget.json`.
 | `20261226-180428-f5c1` | 3 | 1.4 | COMPLETE | 7 | 32,244 | 21,637 | $0.20084111 | 195 s |
 | `20261226-193618-646d` | free test 1 | 1.4 | INCOMPLETE | 3 | not reported | not reported | not reported | 26 s |
 | `20261226-193909-64be` | free test 2 | 1.4 | INCOMPLETE | 3 | not reported | not reported | not reported | 27 s |
+| `20261226-195457-0410` | final local run | 1.4 | COMPLETE | 7 | 32,620 | 29,592 | $0.1932023 | 274 s |
 
 A complete run without the checker needs seven calls. Extra calls are retries of badly
 formatted answers. [reviews.md](reviews.md) compares the stages in more detail.

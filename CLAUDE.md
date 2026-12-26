@@ -10,14 +10,16 @@
 - No further paid runs. Prompts stay at 1.4. Add no features beyond the approved model
   selection on the page.
 - Two free test runs on 2026-12-26 ended INCOMPLETE with 429 errors from the providers. The
-  page therefore starts with the paid models of run `20261226-180428-f5c1`. Next: step 10.
+  page therefore starts with the paid models of run `20261226-180428-f5c1`. The final local run with these defaults,
+  `20261226-195457-0410`, is COMPLETE. It closes no stage and was not audited for meaning.
 - The private course files left the whole Git history on 2026-12-26, before anything was
   published. Messages, dates and order are unchanged; all commit hashes changed, and the
   documents cite the new ones.
 - Public repository: https://github.com/AvivMsh/Tribunal, branch `main` only. Work on `dev`
   and update `main` from it. Every push needs the user's approval.
 - Deployment was approved on 2026-12-26 and follows `docs/deployment.md`. The user does the
-  AWS console steps. The website has its own OpenRouter key with a $1 limit that resets daily.
+  AWS console steps. The website gets its own OpenRouter key with a $1 limit that resets
+  daily. Nothing is created on AWS yet; it is planned for 2026-12-27.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
