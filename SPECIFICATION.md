@@ -273,6 +273,7 @@ and Waitress as its only dependencies; files on the server instead of a database
 | `tribunal/storage.py` | Writes and reads the two run files |
 | `tribunal/web/` | The page |
 | `tests/` | Offline tests with a fake client |
+| `experiments/` | The former compliance checker (section 8.6); the application does not use it |
 | `runs/<run-id>/` | `protocol.md` and `budget.json` |
 | `reviews.md` | Results of the manual gates and the G1 comparison |
 | `requirements.txt`, `deploy/`, `DEPLOY.md` | Dependencies, Linux service file, deployment steps |
@@ -350,9 +351,8 @@ reported broken rules, and no agent saw another judge's ruling.
 some good answers, and often raised new objections to a corrected draft.
 
 **What is kept**
-- `gate/`: the checker's instructions and the correction request
-- `tests/compliance.py` and `tests/try_checker.py`: the checker and its test
-- `checker-tests/`: the paid test's result
+- `experiments/compliance_checker/`: the checker's instructions, the correction request, the
+  code with its tests, and the paid test's result in `results/`
 - `reviews.md`: the answer key, the test and the review of run `20261226-172636-6467`
 - The loop itself is in the Git history, from commit `67cc054` to `3f9409a`. The application
   still opens the run that was made with it.

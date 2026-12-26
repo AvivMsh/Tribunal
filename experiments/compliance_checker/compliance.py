@@ -12,11 +12,12 @@ side or a verdict.
 import json
 import re
 from dataclasses import dataclass
+from pathlib import Path
 
 from tribunal.checks import FormatError
-from tribunal.inputs import ADVOCATES, ROOT, InputError, check_blocks
+from tribunal.inputs import ADVOCATES, InputError, check_blocks
 
-GATE = ROOT / "gate"
+GATE = Path(__file__).resolve().parent
 PASS, FAIL = "PASS", "FAIL"
 SHOW, KEEP = "show", "keep"  # must be found in the answer; must not be broken by it
 

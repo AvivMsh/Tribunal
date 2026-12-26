@@ -11,10 +11,10 @@ from decimal import Decimal
 from pathlib import Path
 from unittest import mock
 
-from tests import try_checker
-from tests.test_compliance import FakeChecker
+from experiments.compliance_checker import try_checker
+from experiments.compliance_checker.test_compliance import FakeChecker
 from tests.test_run import BUSY, CUT_OFF, REJECTED, USAGE, answered
-from tests.try_checker import REVIEWS, TestError, load_cases, main, read_key
+from experiments.compliance_checker.try_checker import REVIEWS, TestError, load_cases, main, read_key
 from tribunal.client import Reply, Usage
 
 KEY = REVIEWS.read_text(encoding="utf-8")

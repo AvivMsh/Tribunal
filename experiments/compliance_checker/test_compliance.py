@@ -7,7 +7,7 @@ import unittest
 from tests.test_checks import ARGUMENT, RULING
 from tests.test_run import AGENTS, answered
 from tribunal.checks import FormatError
-from tests.compliance import (
+from experiments.compliance_checker.compliance import (
     KEEP, NOT_RULES, SHOW, build_check, build_correction, load_gate, load_rules, read_report,
 )
 from tribunal.client import Reply

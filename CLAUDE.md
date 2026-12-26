@@ -216,7 +216,7 @@ On Linux, use `.venv/bin/python` instead of `.venv/Scripts/python`.
 - Page with simulated answers: `.venv/Scripts/python -m tests.simulate`, then open
   http://127.0.0.1:8001
 - What the former checker test would send, free:
-  `.venv/Scripts/python -m tests.try_checker 3`. With `--paid` it costs money
+  `.venv/Scripts/python -m experiments.compliance_checker.try_checker 3`. With `--paid` it costs money
 - The application: `.venv/Scripts/python -m tribunal`, then open
   http://127.0.0.1:8000. It reads `OPENROUTER_API_KEY`, and optionally
   `TRIBUNAL_HOST` and `TRIBUNAL_PORT`, from the environment

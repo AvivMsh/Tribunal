@@ -757,7 +757,7 @@ saved answer. Rules that are not listed are met.
 ## Checker tests
 
 ### Test 1: stage 3 answers, 2026-12-26, not passed
-Saved in `checker-tests/stage-3-20261226-164249.json`. Checker `openai/gpt-6.2-sol`,
+Saved in `experiments/compliance_checker/results/stage-3-20261226-164249.json`. Checker `openai/gpt-6.2-sol`,
 instructions 1.0, 7 calls, no retries, $0.3547095. **Confirmed by:** open.
 
 It found 32 of 37 broken rules, missed 5 and rejected 8 rules that the key counted as met.

@@ -1,14 +1,14 @@
 """Tests the compliance checker (G10) on saved answers whose faults are already known.
 
-    python -m tests.try_checker STAGE           shows what would be sent; free
-    python -m tests.try_checker STAGE --paid    calls the real checker and costs money
+    python -m experiments.compliance_checker.try_checker STAGE           shows what would be sent; free
+    python -m experiments.compliance_checker.try_checker STAGE --paid    calls the real checker and costs money
 
 STAGE is 1, 2 or 3. Stages 2 and 3 are for adjusting the checker's instructions. Stage 1 is
 the final test, so its results must not be used to adjust them.
 
 The expected results are the answer key in reviews.md. The rules, the checker's input and
-the test of its report are those that the application used while it had this gate. The test passes only if every answer was
-checked and no broken rule was missed. Each paid test is saved in checker-tests/.
+the test of its report are those that the application used while it had this gate. The test
+passes only if every answer was checked and no broken rule was missed. Each paid test is saved in results/.
 """
 
 import argparse
@@ -21,8 +21,9 @@ import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from decimal import Decimal
+from pathlib import Path
 
-from tests.compliance import build_check, load_gate, load_rules, read_report
+from experiments.compliance_checker.compliance import build_check, load_gate, load_rules, read_report
 from tribunal import storage
 from tribunal.checks import FormatError, check_advocate, check_judge
 from tribunal.client import RETRY, STOP_RUN, OpenRouterClient
@@ -30,7 +31,7 @@ from tribunal.inputs import ADVOCATES, JUDGES, ROOT, load_charge_sheet, load_pro
 from tribunal.run import ATTEMPTS, WAITS
 
 REVIEWS = ROOT / "reviews.md"
-RESULTS = ROOT / "checker-tests"
+RESULTS = Path(__file__).resolve().parent / "results"
 CHECKER = "openai/gpt-6.2-sol"
 MAX_TOKENS = 16000
 FINAL = 1
@@ -233,7 +234,7 @@ def record(stage, run_id, model, started, earlier, cases):
 
 
 def main(arguments=None, client=OpenRouterClient, folder=RESULTS, sleep=time.sleep):
-    parser = argparse.ArgumentParser(prog="python -m tests.try_checker")
+    parser = argparse.ArgumentParser(prog="python -m experiments.compliance_checker.try_checker")
     parser.add_argument("stage", type=int, choices=(1, 2, 3))
     parser.add_argument("--paid", action="store_true", help="call the real checker")
     options = parser.parse_args(arguments)

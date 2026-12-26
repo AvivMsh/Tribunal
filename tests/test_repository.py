@@ -140,8 +140,9 @@ class SecretsGate(unittest.TestCase):
 class ModelNeutral(unittest.TestCase):
     def test_only_the_configuration_names_a_model_or_provider(self):
         names = re.compile(r"claude|haiku|sonnet|\bopus|anthropic|openai|\bgpt|gemini|deepseek", re.I)
-        files = [p for folder in ("tribunal", "tribunal/web", "prompts", "gate")
+        files = [p for folder in ("tribunal", "tribunal/web", "prompts")
                  for p in (ROOT / folder).iterdir() if p.is_file()]
+        files += (ROOT / "experiments").rglob("*.md")
         self.assertGreater(len(files), 15)
         for path in files:
             self.assertIsNone(names.search(path.read_text(encoding="utf-8")), path.name)
