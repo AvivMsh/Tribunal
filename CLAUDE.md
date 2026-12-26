@@ -5,8 +5,9 @@
 - Step 7, stage 1, is closed: technically successful, but not fully semantically
   compliant. In run `20261226-094331-a8b9` (prompts 1.3) the software passed; the audit
   in `reviews.md` leaves W1 to W14 open.
-- Now: step 8, planning stage 2. Its models need the user's approval, and so does its
-  paid run. The prompts stay at 1.3.
+- Now: step 8, stage 2, prepared in `config/stage-2.toml` and tested offline. One paid
+  run is approved; the user starts it. Then comes its review with R1 to R14. The prompts
+  stay at 1.3.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
@@ -145,6 +146,7 @@ From the course assistant's guidance. These are not lecturer requirements.
 | 2026-12-25 | At most 8,000 tokens per answer | A cut-off answer fails its agent; unused tokens cost nothing |
 | 2026-12-25 | $1 spending cap on the OpenRouter key; automatic top-up off | Limits the damage of a mistake or a leaked key |
 | 2026-12-26 | Stage 1 is recorded as technically successful but not fully semantically compliant. Stage 2 may start with W1 to W14 open | Three prompt versions did not stop these faults; stage 2 tests whether other models do. Relaxes the next rule for this step only |
+| 2026-12-26 | Stage 2: `openai/gpt-6.1-terra` for the advocates, `anthropic/claude-sonnet-5.6` for the judges; 16,000 tokens and the $1 cap stay | The judges have the hardest task, and two providers are used. Estimated $0.29 per run |
 | 2026-12-26 | Every violation of a mandatory requirement is fixed and rechecked in a new real run, whatever its severity | The user decided not to lower the acceptance criteria |
 | 2026-12-26 | Prompts 1.3 (shorter reminders) and 16,000 tokens per answer | The longer checks of 1.2 probably caused more hidden reasoning, which counts toward the limit |
 | 2026-12-26 | The application, prompts and gates stay independent of model and provider. Only `config/` names models | It must work with Claude, GPT, Gemini, DeepSeek and others |
@@ -154,8 +156,7 @@ From the course assistant's guidance. These are not lecturer requirements.
 
 ## Open questions
 Raise each one at the development stage that needs it. Do not settle it early.
-- Exact models for stages 2 and 3, and whether the length limit and spending cap
-  still fit.
+- Exact models for stage 3, and whether the length limit and spending cap still fit.
 
 ## Implementation plan
 Each step ends with passing tests, the user's approval and a commit.

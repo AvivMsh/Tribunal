@@ -11,6 +11,7 @@ from pathlib import Path
 from tests.test_checks import RULING
 from tests.test_run import CUT_OFF, IDS, MODELS, FakeClient, answered
 from tribunal import storage
+from tribunal.inputs import ADVOCATES, JUDGES
 from tribunal.server import Config, ConfigError, create_app, load_configs
 
 KEY = "test-key-not-real"
@@ -248,6 +249,15 @@ class Configurations(unittest.TestCase):
         stage = load_configs()["stage-1"]
         self.assertEqual(len(stage.models), 7)
         self.assertEqual(len(set(stage.models.values())), 1)
+
+    def test_stage_2_uses_one_model_for_advocates_and_another_for_judges(self):
+        stages = load_configs()
+        models = stages["stage-2"].models
+        self.assertEqual(len(models), 7)
+        advocates = {models[agent.id] for agent in ADVOCATES}
+        judges = {models[agent.id] for agent in JUDGES}
+        self.assertEqual((len(advocates), len(judges), len(advocates | judges)), (1, 1, 2))
+        self.assertEqual(stages["stage-2"].max_tokens, stages["stage-1"].max_tokens)
 
 
 del ApiCase  # only its subclasses are tests
