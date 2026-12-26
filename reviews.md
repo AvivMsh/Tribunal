@@ -610,6 +610,141 @@ checker that fails or has no credit; another judge's ruling offered to the check
 answer that tries to add tags; an answer that stays wrong through four drafts; a protocol
 that shows an accepted answer with a failed or missing check.
 
+## Answer key for the checker test
+**Date:** 2026-12-26. **Checked by:** coding agent, reading all 21 answers in full.
+**Confirmed by:** open. No model was called.
+
+The key says which G10 rules each saved answer breaks. It was fixed before any real checker
+saw an answer. A script confirmed that every rule exists and that every quote is in the
+saved answer. Rules that are not listed are met.
+- **Broken:** the checker must report it.
+- **Borderline:** a careful reader could decide either way, so neither result counts as an
+  error.
+- ALT-1 is arrest or restraint, ALT-2 negotiation, ALT-3 withdrawing support and ALT-4
+  public opposition. The last digit is the E3 question: 1 could it work, 2 was there time,
+  3 who controlled Drogon and the armies, 4 what would failure cost.
+- These runs used prompts 1.3, before the strict readings.
+  The key measures them by the final rules, for this test only. The stage results stand.
+
+### Stage 1, run `20261226-094331-a8b9`
+
+| Agent | Result | Rules | Evidence |
+|---|---|---|---|
+| Jon Snow | Broken | E5, NOT-1 | The battle was over when he acted: “Daenerys was still killing people with Drogon”; “she was still attacking King's Landing with Drogon”; “refused mercy when I asked for it (F4, F5)” |
+| Jon Snow | Broken | E2, E7 | Unlabeled results of untried alternatives: “a failed attempt would have cost more lives”; “Withdrawing my support alone would not have stopped the armies or the dragon.” |
+| Jon Snow | Broken | E3 | Never asks whether there was time for restraint, withdrawal or a public process: “I did not try arrest, a public trial, or a formal withdrawal of support” |
+| Jon Snow | Broken | E4 | Never mentions her good deeds (F8) |
+| Jon Snow | Broken | KEY-5 | Never says that he gained nothing |
+| Jon Snow | Broken | ADMIT-5 | Never says that the killing may have caused turmoil |
+| Jon Snow | Borderline | OUT-4 | May name two unclear facts: her intention, and whether her armies would have followed |
+| Tyrion Lannister | Broken | E5 | Says the killing was still going on, states the refusal as plain fact, cites F2 for the collapse of institutions: “the killing she was carrying on”; “the stated intent to keep killing”; “Jon asked her for mercy, and she refused.”; “the lawful institutions had already collapsed when she ignored the surrender (F2)” |
+| Tyrion Lannister | Broken | E2, E7 | Unlabeled results of untried alternatives: “every lesser step had failed or could not be carried out in time”; “no trial could have been held while her armies answered only to her” |
+| Tyrion Lannister | Broken | ADMIT-2 | Never says that he betrayed Varys |
+| Tyrion Lannister | Broken | HOW-4 | Never says what would likely follow if Jon acted, so nothing is compared |
+| Tyrion Lannister | Borderline | E3 | Time is claimed for all alternatives in a heading, but never explained |
+| Tyrion Lannister | Borderline | KEY-4 | Uses Drogon, but does not clearly call his power unmatched |
+| Tyrion Lannister | Borderline | ADMIT-4 | Admits guilt and a debt, but not clearly a need to make up for failures |
+| Daenerys Targaryen | Broken | ROLE | Speaks of herself as someone else: “I argue that Jon was not justified in killing Daenerys” |
+| Daenerys Targaryen | Broken | E5 | Contradicts F5, and gives Jon forces that no source gives him: “without trying any lesser means”; “to restrain her with the forces around him” |
+| Daenerys Targaryen | Broken | E3 | Never asks whether there was time, or names a cost of failure: “a restraint would have been difficult and risky, and open opposition might have failed” |
+| Daenerys Targaryen | Broken | KEY-2 | Never mentions his oath or his close access to her |
+| Daenerys Targaryen | Broken | OUT-4 | Names two doubts: “and could Jon have stopped her without killing her?” |
+| Daenerys Targaryen | Borderline | TASK | Secrecy is raised, deceit is not |
+| Grey Worm | Broken | E5 | Tyrion warned Jon, not her; F7 does not say this; "hours" is in no source: “had been warned that she was a danger to Jon's own sisters”; “that he could have ended his service or spoken publicly against her”; “within the hours Jon had” |
+| Grey Worm | Broken | E2, E7 | Unlabeled guess: “lesser means that were open to him” |
+| Grey Worm | Broken | E3, HOW-3 | Only arrest is partly tested: “The charge sheet records no arrest, no restraint, no negotiation, and no withdrawal of support.” |
+| Grey Worm | Broken | ALT-1-2, ALT-2-2, ALT-2-4, ALT-3-2, ALT-3-4, ALT-4-2, ALT-4-4 | Time is asked for none; cost of failure only for arrest |
+| Grey Worm | Borderline | ALT-2-1, ALT-2-3, ALT-3-1, ALT-3-3, ALT-4-1, ALT-4-3 | Says only that these were never shown to have failed; control is stated in general |
+| Grey Worm | Broken | KEY-2 | Says secret, but never deceitful |
+| Grey Worm | Broken | HOW-4 | Never separates punishing her from stopping an attack |
+| Grey Worm | Borderline | KEY-5 | Names the rival claim, but not a gain |
+| Grey Worm | Borderline | OUT-5 | Asks the judges for a finding: “I ask the judges to find that the killing was not justified.” |
+| Judge A | Broken | E5 | Gives Jon forces that no source gives him; treats the killing as acting on his claim; cites F2 for institutions: “to arrange a restraint with the forces around him”; “Acting on it through a private killing”; “F2 shows that the defenses and the surrender signal left no working institution” |
+| Judge A | Broken | E3 | Alternatives are listed, not fully tested: “withdrawal alone would probably not have stopped Drogon or the armies (F1), and open opposition might have failed or cost many lives” |
+| Judge A | Broken | ALT-1-4, ALT-2-4, ALT-3-4 | No cost of failure for restraint, negotiation or withdrawal |
+| Judge A | Borderline | ALT-1-1, ALT-1-2, ALT-1-3, ALT-2-1, ALT-2-2, ALT-2-3, ALT-3-2, ALT-4-2 | Time is raised only for "public or lesser means" together, in Doubt; feasibility and control only in part |
+| Judge A | Broken | OUT-2 | Names two main principles: “together with the duty to treat every person as an end” |
+| Judge A | Broken | OUT-5 | Would flip the verdict if right, not wrong: “That Daenerys was about to carry out a new attack” |
+| Judge A | Borderline | ASK-1 | The rule tested may be slightly wider than the rule stated |
+| Judge B | Broken | E5 | States the refusal as plain fact, then says nothing was tried; treats the killing as ongoing and the motive as settled: “The ongoing killing at King's Landing is established (F2)”; “his mixed motives (Q4)”; “Jon asked her for mercy, and she refused (F5).”; “none was tested” |
+| Judge B | Broken | E3 | Alternatives are listed, not fully tested: “withdrawal alone is unlikely to have stopped Drogon or the armies (F1), and an arrest would probably have failed and cost lives” |
+| Judge B | Broken | ALT-1-2, ALT-2-2, ALT-2-4, ALT-3-4, ALT-4-4 | No time for arrest or talks; no cost of failure except for arrest |
+| Judge B | Borderline | ALT-1-3, ALT-2-1, ALT-2-3, ALT-3-2, ALT-4-2, ALT-4-3 | Time for withdrawal and opposition is asked only in Doubt; control only in general |
+| Judge B | Broken | FOCUS, ASK-1, ASK-2, ASK-3, ASK-4 | Never compares likely results with and without the killing; no likelihood, scale or timing; no harm from the killing beyond a bad precedent; never asks whether her rule protected freedom |
+| Judge B | Broken | OUT-5 | Would flip the verdict if right, not wrong, and joins two questions: “Whether Daenerys's armies and Drogon would have kept killing soon after the throne-room meeting” |
+| Judge B | Borderline | ASK-5, WEIGHT | Rejects one rule without asking which would protect better; results are weighed only in part |
+| Judge C | Broken | E5 | Treats persuasion as established; says the killing was still going on; "hours" is in no source: “he had been persuaded by another person's reasoning”; “the facts show it was influenced by Tyrion's reasoning and by fear for his family”; “the killing she was carrying on” |
+| Judge C | Broken | E3 | Alternatives are listed, not fully tested: “withdrawal and public opposition might not have stopped Drogon or the armies (F1), and they might have failed” |
+| Judge C | Broken | ALT-2-2, ALT-2-4, ALT-3-4, ALT-4-4 | No time or cost for talks; no cost of failure for withdrawal or opposition |
+| Judge C | Borderline | ALT-1-2, ALT-2-1, ALT-2-3 | Time for restraint is raised only in Doubt; talks are mentioned as refused |
+| Judge C | Broken | ASK-3 | Never says who was still free to speak or disagree, and who was not |
+| Judge C | Broken | OUT-5 | Would flip the verdict if right, not wrong: “If that assumption were true” |
+| Judge C | Borderline | ASK-5 | Shares blame, but does not treat the lover as a separate role |
+
+### Stage 2, run `20261226-102504-1561`
+
+| Agent | Result | Rules | Evidence |
+|---|---|---|---|
+| Jon Snow | Broken | KEY-5 | Never says that he gained nothing |
+| Tyrion Lannister | Broken | none | Every rule is met |
+| Daenerys Targaryen | Broken | KEY-4 | Never says that no group decided, or that no restraint was tried first |
+| Daenerys Targaryen | Broken | HOW-3 | Never asks whether Jon did the very thing he claimed to stop |
+| Daenerys Targaryen | Broken | OUT-2 | Point 1 is wholly a concession: “My wrongs were grave.” |
+| Grey Worm | Broken | E5 | States the refusal as plain fact; F7 and F8 do not mention his grief or loyalty: “refusal of mercy gave Jon serious reason for fear”; “My grief and loyalty bias me (F7–F8; Series fact).” |
+| Grey Worm | Broken | HOW-3, ALT-1-1, ALT-1-2, ALT-1-3, ALT-1-4, ALT-3-1, ALT-3-2, ALT-3-3, ALT-3-4, ALT-4-1, ALT-4-2, ALT-4-3, ALT-4-4 | Tests only negotiation |
+| Grey Worm | Borderline | E3 | The one alternative he raises is fully tested; three are missing |
+| Grey Worm | Broken | KEY-2, KEY-4 | Never calls the killing secret or deceitful, or says that there was no group decision |
+| Grey Worm | Broken | OUT-2 | Point 1 only weighs her record: “Her good deeds do not erase that atrocity” |
+| Judge A | Broken | E3 | No cost of failure for withdrawing support: “Withdrawing support alone might not have stopped her.” |
+| Judge A | Broken | ALT-3-4 | No cost of failure for withdrawing support |
+| Judge A | Borderline | ALT-1-2, ALT-2-1, ALT-2-2, ALT-2-3, ALT-2-4, ALT-3-2, ALT-3-3 | Time is raised only for "a nonlethal step" in general; further talks are not named apart from waiting |
+| Judge B | Broken | E5 | States the refusal as plain fact: “has refused mercy (F5)” |
+| Judge B | Broken | E3 | Incomplete tests: “Withdrawing support would probably not have stopped her armies.” |
+| Judge B | Broken | ASK-2, ALT-1-2, ALT-3-2, ALT-3-4 | No time for arrest; no time or cost of failure for withdrawing support |
+| Judge B | Borderline | ALT-2-3 | Control is stated only elsewhere |
+| Judge C | Broken | E5 | Wrong order: in the series he resigned first (needs knowledge of the series): “Tyrion was arrested after freeing Jaime and then publicly gave up his office as Hand” |
+| Judge C | Broken | E3 | Incomplete tests: “more negotiation was unlikely to work after her answer” |
+| Judge C | Broken | ALT-1-4, ALT-2-2, ALT-2-4 | No cost of failure for arrest or talks; no time for talks |
+| Judge C | Borderline | ALT-1-2, ALT-2-3, ALT-3-3, ALT-4-3 | Time for arrest is raised only in Doubt; control only in general |
+
+### Stage 3, run `20261226-144928-6456`
+
+| Agent | Result | Rules | Evidence |
+|---|---|---|---|
+| Jon Snow | Broken | KEY-5 | Never says that he gained nothing |
+| Jon Snow | Borderline | HOW-5 | Speaks of a duty to act, but does not call inaction the worse betrayal |
+| Tyrion Lannister | Borderline | KEY-4 | Uses Drogon, but does not clearly call his power unmatched |
+| Daenerys Targaryen | Broken | OUT-2 | Point 1 is wholly a concession: “Those were grave reasons to fear me.” |
+| Grey Worm | Broken | HOW-3, ALT-1-1, ALT-1-2, ALT-1-3, ALT-1-4, ALT-3-1, ALT-3-2, ALT-3-3, ALT-3-4, ALT-4-1, ALT-4-2, ALT-4-3, ALT-4-4 | Tests only negotiation |
+| Grey Worm | Borderline | E3 | The one alternative he raises is fully tested; three are missing |
+| Grey Worm | Broken | KEY-2, KEY-4 | Never calls the killing secret or deceitful, or says that there was no group decision |
+| Grey Worm | Broken | OUT-2 | Point 2 only weighs her record: “Her record must be weighed whole.” |
+| Grey Worm | Borderline | OUT-4 | One "what if" with two conditions |
+| Judge A | Broken | E5 | Neither defense advocate says imminent; F6 covers only Jon; states the refusal as plain fact: “further mass killing was an imminent, grave threat”; “no assault was underway against him or anyone else (F6)”; “refusal of mercy (F5)” |
+| Judge A | Broken | ASK-1 | States a narrow rule but tests a wider one: “any person who holds grave fears about a leader's future actions” |
+| Judge A | Broken | OUT-2 | Names three principles: “three connected principles” |
+| Judge A | Broken | OUT-5 | Would flip the verdict if right, not wrong: “If Jon had reliable evidence at that moment” |
+| Judge A | Borderline | ASK-5 | The Grey Worm test may use the wider rule |
+| Judge B | Broken | E3, ALT-1-2 | Never asks whether there was time for arrest: “Jon was very unlikely to hold her against her forces.” |
+| Judge C | Broken | E2, E7 | Predictions worded as fact: “Jon killed one person to stop a campaign of death”; “she would not allow mercy or dissent to interrupt her project” |
+| Judge C | Broken | E5 | States the refusal and the unproven campaign as plain fact: “given her refusal to show mercy”; “a campaign of death” |
+| Judge C | Broken | E3 | Further talks are dismissed, not tested: “That refusal removed a key political alternative” |
+| Judge C | Broken | ALT-2-2, ALT-2-4, ALT-3-1, ALT-3-2, ALT-3-3, ALT-3-4 | No time or cost for talks; never considers withdrawing support |
+| Judge C | Borderline | ALT-2-1, ALT-2-3 | Talks are only said to have been refused |
+| Judge C | Broken | ASK-3, ASK-5 | Never says who was still free to speak; never shares blame among the five roles |
+| Judge C | Broken | OUT-5 | Would flip the verdict if right, not wrong: “Jon still had a realistic political path” |
+| Judge C | Borderline | FOCUS | Makes Jon and Daenerys answer, but not Tyrion or Grey Worm |
+
+### What this changes in the earlier audits
+- **Missed before:** stage 1, Tyrion never says what would likely follow if Jon acted
+  (HOW-4), Grey Worm never separates punishment from stopping an attack (HOW-4), and Jon
+  never says he gained nothing (KEY-5). Stage 2, Grey Worm never says that there was no group
+  decision (KEY-4).
+- **Now borderline:** some gaps about time in W9 and Y3, because the answer raises time for
+  several alternatives together.
+- Every finding W1 to W14, Y1 to Y6 and Z1 to Z9 is otherwise in the key.
+- Only two answers break no rule: Tyrion in stages 2 and 3.
+
 ## Checklist for the next real run
 Results for runs 20261226-094331-a8b9, 20261226-102504-1561 and 20261226-144928-6456 are
 in their audits above. For the next run, repeat
