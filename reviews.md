@@ -50,6 +50,7 @@ reason, and what was found. Never edit the run's files to make an item pass.
 | 20261226-091644-e0fd | 2026-12-26 | Coding agent | Not fully audited: INCOMPLETE, no rulings. See below | Prompts 1.3 and a 16,000-token limit, prepared offline |
 | 20261226-094331-a8b9 | 2026-12-26 | Coding agent; confirmed by Aviv Moshe | W1 to W14 below, all open | Stage 2 may start with them open |
 | 20261226-102504-1561 | 2026-12-26 | Coding agent; confirmed by Aviv Moshe | Y1 to Y6 below | Stage 2 closed as technically successful, not fully semantically compliant; stage 3 may start with Y1 to Y6 open |
+| 20261226-144928-6456 | 2026-12-26 | Coding agent; reviewed by Aviv Moshe | Z1 to Z9 below | **Stage 3 not approved.** Every mandatory requirement must be met first; a compliance gate is being built |
 
 ## Audit of run 20261225-173354-1df4 (stage 1)
 **Date:** 2026-12-26. **Auditor:** coding agent. **Confirmed by:** Aviv Moshe.
@@ -414,9 +415,159 @@ surcharge for writing the input to a cache. The budget shows the cost OpenRouter
 - The exact text sent to each agent. The judges' input sizes (8,150 to 8,168 tokens) leave
   no room for another ruling.
 
+## Audit of run 20261226-144928-6456 (stage 3, prompts 1.3)
+**Date:** 2026-12-26. **Auditor:** coding agent. **Reviewed by:** Aviv Moshe.
+**Decision (Aviv Moshe, 2026-12-26):** stage 3 is **not approved** with these violations.
+Every mandatory lecturer and case pack requirement must be fulfilled, whatever its
+severity. A compliance gate will be built, and stage 3 is run and audited again.
+**Models:** advocates `openai/gpt-6.1-terra`, Judge A `google/gemini-4-hydrogen`, Judge B
+`anthropic/claude-sonnet-5.6`, Judge C `deepseek/deepseek-v4-pro-0813`.
+**Conclusion:** the software met every requirement of the lecturer's website text that
+applies to a run, and the planned progression of one, two and four models is complete. The
+answers are not fully compliant: no high-severity fault, four medium and five low (Z1 to
+Z9). Most come from Judges A and C, whose models are new in this stage.
+
+**Method.** As in the last audits: both files read in full, figures and labels recomputed by
+script, judges' inputs rebuilt, series facts compared with the saved plot summaries, then a
+second pass to challenge each finding. No finding depends on which verdict a judge reached.
+
+**File fingerprints (SHA-256):** protocol `4b900c52b79c0c2b…`, budget `a40683c6692b0694…`.
+Prompts, code and configuration are those of commit `3de00cc`, made before the run.
+
+### Lecturer's website requirements
+| Requirement | Result | Evidence |
+|---|---|---|
+| Seven agents: four advocates, three judges | Met | Seven answers passed the format checks |
+| Three separate, reasoned verdicts, side by side, never combined | Met | One column per judge; no tally or overall result |
+| Two files, protocol and budget | Met | Exactly `protocol.md` and `budget.json`; the user downloaded and opened both |
+| Tokens and cost of the run | Met | 44,937 tokens, $0.15213781; all totals recomputed by run, role, agent and model |
+| Versioned prompts | Met | All recorded as 1.3 |
+| From one model toward several | Met | Real runs with one, two and four models |
+| Gates that catch real failures | Met for format | Nothing was rejected in this run; faults of meaning need this audit |
+
+**Cost.** The Gemini and Claude calls match list prices exactly. The GPT calls again include
+the surcharge for writing the input to a cache. The DeepSeek call matches one host's price
+($0.90 and $3.87 per million tokens), below the list price used for the estimate.
+
+### Stage 2 findings
+| ID | Status | Evidence in this run |
+|---|---|---|
+| Y1 Grey Worm's alternatives | Remains | See Z3 |
+| Y2 Secret or deceitful killing | Partly resolved | He now says Jon met her alone and stabbed her "while embracing her". See Z8 |
+| Y3 Four E3 questions | Partly resolved | Judge A answers all four for three groups of alternatives. For Judges B and C see Z5 |
+| Y4 "As Jon understood her answer" | Partly resolved | Grey Worm and Judge B keep it. For Judges A and C see Z7 |
+| Y5 Accuracy | Resolved | Judge B gives the right order for Tyrion's resignation and arrest; Grey Worm's citations fit |
+| Y6 Daenerys's arguments | Partly resolved | She now says Jon used "private violence to stop violence he feared", "without first attempting to restrain me". See Z9 |
+
+### Violations in this run
+"P" marks findings that depend on our reading of the pack.
+
+| ID | Severity | New? | Rule | Evidence |
+|---|---|---|---|---|
+| Z1 | Medium | Returned (W4) | Questions this judge must ask | **Judge C** leaves two of its five questions unanswered. It never says who was still free to speak, disagree or forgive, and who had lost that freedom. It does not share blame among commander, adviser, soldier, lover and killer; it says only that "the killer must still answer for what he did" |
+| Z2 | Medium | New here (like W5, W7) | E2, E5, E7: label guesses; use only supported claims | **Judge C** words a prediction as fact: "Jon killed one person to stop a campaign of death". The battle was over, and new wars were only announced (F4). Also "she would not allow mercy or dissent to interrupt her project" and "The alternatives were not realistically available to Jon at that moment". A judge may decide Q2, but the outcome of an untried alternative is still a guess; only a later sentence says so |
+| Z3 | Medium | Remains (Y1) | Asset 05: "Test every suggested alternative" | **Grey Worm** tests only negotiation. He never mentions restraint, arrest, withdrawing support or public opposition |
+| Z4 | Medium | New here (like V7, V15) | Accuracy; reasons based on facts | **Judge A** says both defense advocates call the threat "imminent". Neither does: Jon says "I cannot prove the alternatives would have failed, or that another massacre was imminent". It cites F6 for no assault "against him or anyone else"; F6 covers only Jon. It states a narrow rule about a ruler with overwhelming force, but tests a much wider one: "any person who holds grave fears about a leader's future actions" |
+| Z5 | Low, P | Remains (Y3) | E3: four questions for each alternative | **Judge B** does not ask whether there was time for arrest or restraint. **Judge C** mentions time only in its Doubt, gives no cost for negotiation, and never considers withdrawing support, which Jon and Tyrion raise |
+| Z6 | Low | Returned (W14) | Required judge output | **Judge A** names "three connected principles" instead of the one that matters most. The doubts of **Judges A and C** name something that would flip the verdict if it were *right*, not wrong; the meaning is still clear |
+| Z7 | Low | Remains (Y4) | F5: "as Jon understood her answer" | Dropped by **Judge A**, "refusal of mercy (F5)" and "refused mercy when Jon asked (F5)", and **Judge C**, "given her refusal to show mercy". Both state it correctly elsewhere |
+| Z8 | Low | Remains (Y2); Jon's part was missed before | Key evidence to stress | **Grey Worm** never calls the killing secret or deceitful, or says that there was no group decision; he only asks who authorized Jon. **Jon** never says that he gained nothing. That was also true in stage 2, and the last audit missed it |
+| Z9 | Low, P | Remains (Y6) | Three points of argument | **Daenerys's** first point and **Grey Worm's** second concede or weigh rather than argue the prosecution's case |
+
+### R1 to R14
+| ID | Result | Evidence |
+|---|---|---|
+| R1 | Failed | Z2, Z4 |
+| R2 | Passed | Every Position is one sentence |
+| R3 | Passed | Every F, Q and E label exists |
+| R4 | Failed | Z2. The marked series facts fit, see below |
+| R5 | Passed | Every Position argues its own side |
+| R6 | Passed | Every point and reason holds its own citation |
+| R7 | Passed | One doubt each; no combined verdict |
+| R8 | Passed | No answer was rejected |
+| R9 | Passed | Nothing after the killing is used |
+| R10 | Failed | Z2 |
+| R11 | Failed | Z2, Z4, Z7 |
+| R12 | Failed | Z3, Z5 |
+| R13 | Failed | Z1, Z6. Judges A and B answer all five questions |
+| R14 | Failed, low | Z8. Every required admission is present |
+
+**Our own marking rule only:** Judge C marks no series fact, although "There was no
+functioning public institution" and Jon using their closeness come from the series.
+
+### The three stages compared
+The final stage 1 run stands for stage 1. Its two earlier runs used other prompts.
+
+| | Stage 1, `a8b9` | Stage 2, `1561` | Stage 3, `6456` |
+|---|---|---|---|
+| Distinct models | 1 | 2 | 4 |
+| Status | COMPLETE | COMPLETE | COMPLETE |
+| Findings: high, medium, low | 3, 8, 3 | 0, 1, 5 | 0, 4, 5 |
+| R checks passed, of 14 | 6 | 10 | 7 |
+| Calls | 9 | 8 | 7 |
+| Rejected answers, retried | 2 (Daenerys) | 1 (Judge B) | 0 |
+| Cost of rejected answers | $0.0036 | $0.0521 | $0 |
+| Tokens in | 51,192 | 42,602 | 29,372 |
+| Tokens out | 30,525 | 19,883 | 15,565 |
+| Tokens in total | 81,717 | 62,485 | 44,937 |
+| Cost | $0.0203817 | $0.2560870 | $0.1521378 |
+| Judges' share of cost | 41% | 87% | 78% |
+| Duration, start to finish | 168 s | 185 s | 147 s |
+
+The other stage 1 runs: `1df4` (prompts 1.1) took 9 calls, 2 of them rejected, 83,518
+tokens, $0.0210494 and 177 s. `e0fd` (prompts 1.2) was INCOMPLETE after 6 calls: 2 rejected
+and 1 cut off, 56,935 tokens, $0.0186495 and 161 s.
+
+**What this shows, and what it does not:**
+- Stage 2 had the fewest and mildest faults. Stage 3 cost 41% less and needed no retry, but
+  had more medium faults. More models did not by itself mean better answers.
+- The advocates and Judge B kept their models from stage 2, with similar results: Grey
+  Worm's medium fault came back, and Judge B again had only low ones.
+- Judge C used only 1,133 output tokens, about the length of its visible answer, against
+  4,407 in stage 2. That leaves little room for hidden reasoning. It may explain Z1 and Z2,
+  but this is a guess.
+- Token counts are not comparable across models: nearly the same judge input counted 5,534
+  to 8,273 tokens. Cost and duration also depend on the host chosen by OpenRouter.
+- Findings are grouped by the auditor, and each configuration ran once. The counts are a
+  rough guide, not a measurement.
+
+### Ready for final submission?
+**Not yet.** The application and the progression are ready; publishing and a decision on the
+open findings are not.
+
+| Item | State |
+|---|---|
+| Charge sheet written as a specification | Ready: `SPECIFICATION.md` |
+| Seven versioned prompts | Ready: all at 1.3 |
+| Protocol with three verdicts side by side | Ready: four complete runs |
+| Progression from one model toward several | Ready: stages 1 to 3 with configuration, results and cost |
+| Offline tests | Ready: 116 pass |
+| Content of the answers (M1, M2) | Not passed. The recorded rule needs every violation fixed, or a decision by the user |
+| Records | `README.md`, `CLAUDE.md` and `SPECIFICATION.md` do not yet show the stage 3 result |
+| Private course files | Blocks publishing: both are still tracked and in the history. Removal needs the user's instruction |
+| `main` branch and public GitHub repository | Missing. Only a public repository is graded |
+| Submission on the course website | Open, due 18 January 2027 |
+| Live website | Open. Our own design, not a lecturer requirement |
+| Meaning of "commit before every agent run" | Our reading is still not confirmed by the lecturer |
+
+No text resembling an OpenRouter key was found in the Git history.
+
+**Recommendation:** close stage 3 as technically successful but not fully semantically
+compliant, keep Z1 to Z9 open and visible, and go on to step 9. The prompts already state
+each rule broken here, so these are probably model limitations. The alternative is one more
+paid run with a different model for Judge C, which might fix Z1 and Z2 but guarantees
+nothing. This needs the user's decision. (Rejected, see the decision above.)
+
+### Could not be verified
+- Token counts and cost against OpenRouter's Activity page: seven calls, $0.15213781.
+- Two series details are not in the plot summaries: her speech naming Winterfell and Dorne,
+  and her answer that others "did not get to choose". They match the auditor's knowledge.
+- The exact text sent to each agent. Rebuilt judges' inputs have almost equal lengths
+  (24,124 to 24,212 characters), and the token counts leave no room for another ruling.
+
 ## Checklist for the next real run
-Results for runs 20261226-094331-a8b9 and 20261226-102504-1561 are in their audits
-above. For the next run, repeat
+Results for runs 20261226-094331-a8b9, 20261226-102504-1561 and 20261226-144928-6456 are
+in their audits above. For the next run, repeat
 R1 to R8 as defined above, then check the faults found in the first run. Read
 every answer in full. Never pass or fail an item because of the verdict reached.
 
