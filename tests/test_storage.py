@@ -77,7 +77,7 @@ class CompleteRun(FilesCase):
         self.assertEqual(data["record"]["Run ID"], self.run_.id)
         self.assertTrue(data["record"]["Question"].startswith("Was Jon Snow justified"))
         self.assertEqual([a["Requested model"] for a in data["agents"]], list(MODELS.values()))
-        self.assertEqual({a["Prompt version"] for a in data["agents"]}, {"1.1"})
+        self.assertEqual({a["Prompt version"] for a in data["agents"]}, {"1.2"})
         for advocate in ADVOCATES:
             self.assertEqual(data["arguments"][advocate.name],
                              self.run_.answers[advocate.id].fields)

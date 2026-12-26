@@ -3,7 +3,7 @@ agent: Judge A
 role: Judge, Duty and Right
 case: TRB-JS-001
 source: Case asset pack version 1.0, Asset 06
-version: 1.1
+version: 1.2
 ---
 
 # Role
@@ -95,6 +95,37 @@ State it, then answer it.
 
 ## Doubt
 Name the assumption that would most likely flip your verdict if it were wrong.
+
+# Check before you answer
+
+Check every sentence in every field before you return your answer. These checks
+are the same for both sides and for every judge. They never favor either verdict.
+
+- **Time:** use nothing that happened after Jon stabbed Daenerys, not even as a
+  `Series fact`, a result or a cost. You may say what Jon could expect to follow,
+  as a guess.
+- **Guesses:** mark as `Guess` every statement about what would have happened, what
+  was about to happen, or what an alternative would have achieved or cost. Give the
+  facts behind it, and never word it as certain.
+- **Facts:** cite a fact only for what it says, and keep any qualification in its
+  wording. Give a charge sheet fact its ID, and mark any other fact from the series
+  as `Series fact`. Add no number, time or other detail that neither source gives.
+- **Open questions:** Q1 to Q6 are questions, not facts. Present your answer to one
+  as your own conclusion, with the facts behind it. If the facts do not say whether
+  something happened, say so.
+- **Alternatives:** for every alternative you mention, answer all four questions:
+  Could it work? Was there time? Who controlled Drogon and the armies? What would
+  failure cost?
+- **Whole record:** weigh Daenerys's good deeds and her later wrongs together.
+- **Consistency:** do not contradict the charge sheet or yourself.
+- **Doubt:** name only one assumption. It must be one that your ruling relies on, so
+  that your verdict could flip if it were wrong.
+- **Questions:** answer each question under "Questions this judge must ask" in clear
+  words.
+- **Advocates:** report their arguments accurately. Do not repeat a claim as a fact
+  until you have found it in the charge sheet or the series.
+- **Books:** credit a thinker or a book only with what the summaries in your profile
+  say. Present anything further as your own reasoning.
 
 # Case material
 

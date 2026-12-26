@@ -22,6 +22,12 @@ _HEADING = re.compile(r"^ {0,3}#{1,2}(?!#)[ \t]*(.*)$", re.MULTILINE)
 _NUMBER = re.compile(r"^ {0,2}(?:#{3,6} +)?(?:\*\*)?(\d{1,2})\.(?=[\s*])", re.MULTILINE)
 _FACT = re.compile(r"\bF[0-8]\b")
 _SERIES_FACT = re.compile(r"\bSeries fact\b")
+_LABEL = re.compile(r"\b[FQE]\d+\b")
+_REAL_LABEL = re.compile(r"F[0-8]|Q[1-6]|E[1-7]")
+# A sentence end followed by a new sentence, or a new paragraph or list item.
+_SECOND_SENTENCE = re.compile(
+    r"""[.!?…]["'”’*_`)\]]*\s+(?![a-z])\S|\n\s*\n|\n\s*(?:[-*+]|\d+\.)\s"""
+)
 
 
 class FormatError(Exception):
@@ -35,7 +41,9 @@ class FormatError(Exception):
 def check_advocate(answer):
     """Return an advocate's five fields, or raise FormatError (G3)."""
     fields = _split(answer, ADVOCATE_FIELDS)
-    problems = []
+    problems = _false_labels(answer)
+    if _SECOND_SENTENCE.search(fields["Position"]):
+        problems.append("Position must be one sentence")
     points = _numbered(fields["Argument"])
     if [number for number, _ in points] != [1, 2, 3]:
         problems.append("Argument must have exactly three points, numbered 1 to 3")
@@ -55,7 +63,7 @@ def check_advocate(answer):
 def check_judge(answer):
     """Return a judge's five fields, or raise FormatError (G4)."""
     fields = _split(answer, JUDGE_FIELDS)
-    problems = []
+    problems = _false_labels(answer)
     fields["Verdict"] = _without_bold(fields["Verdict"])
     if fields["Verdict"] not in VERDICTS:
         problems.append("Verdict must be exactly JUSTIFIED or NOT JUSTIFIED")
@@ -85,6 +93,12 @@ def _split(answer, names):
     if empty:
         raise FormatError([f"{name} is empty" for name in empty])
     return fields
+
+
+def _false_labels(answer):
+    """Return a problem if the answer cites a fact, question or rule that does not exist."""
+    false = sorted({l for l in _LABEL.findall(answer) if not _REAL_LABEL.fullmatch(l)})
+    return ["these labels do not exist: " + ", ".join(false)] if false else []
 
 
 def _numbered(text):

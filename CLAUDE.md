@@ -1,10 +1,12 @@
 # Tribunal: context for coding agents
 
 ## Status
-- Phase: implementation. Steps 1 to 6 of the plan below are done, up to the API and
-  web page, tested locally with simulated answers. No real model call has been made.
-- Now: step 7, stage 1. `config/stage-1.toml` is ready. Still to do: one small test
-  call, a full real run, and the real-run review checklist.
+- Phase: implementation. Steps 1 to 6 of the plan below are done.
+- Now: step 7, stage 1. The first real run, `20261225-173354-1df4`, completed, but its
+  audit in `reviews.md` found 17 violations of the pack's rules in the answers.
+- Corrections are prepared and tested offline: prompts 1.2, and stricter G3 and G4.
+  Whether they work with the real model is not known yet. Still to do: a new full run,
+  only after the user approves it, and its review.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
@@ -142,6 +144,8 @@ From the course assistant's guidance. These are not lecturer requirements.
 | 2026-12-25 | Stage 1 uses `anthropic/claude-haiku-5.5` for all seven agents | Low cost ($0.10 input, $0.50 output per million tokens on this date) and fairly predictable length |
 | 2026-12-25 | At most 8,000 tokens per answer | A cut-off answer fails its agent; unused tokens cost nothing |
 | 2026-12-25 | $1 spending cap on the OpenRouter key; automatic top-up off | Limits the damage of a mistake or a leaked key |
+| 2026-12-26 | Every violation of a mandatory requirement is fixed and rechecked in a new real run, whatever its severity | The user decided not to lower the acceptance criteria |
+| 2026-12-26 | Prompts 1.2: final checks, worded the same for both sides and all judges. G3 checks for a one-sentence position; G3 and G4 reject labels that do not exist | Corrects the faults found in the first real run without favoring a verdict |
 | 2026-12-25 | No access code: anyone who can open the page can start a run. One run at a time and the key's spending cap stay | The lecturer can run it without sign-in or setup |
 
 ## Open questions
@@ -166,16 +170,18 @@ Each step ends with passing tests, the user's approval and a commit.
 After grading: save online runs, then delete the AWS resources and OpenRouter key.
 
 ## Real-run review checklist
-Work from the files, not from conversation memory. After the first real run:
+Work from the files, not from conversation memory. After every real run:
 1. Read the saved protocol and budget of that run.
-2. Complete every item, R1 to R8, in `reviews.md`, "First real run". They include:
+2. Complete every item, R1 to R14, in `reviews.md`. They include:
    - whether cited facts genuinely support each argument and reason (R1)
    - whether each position is one sentence (R2)
    - whether any answer cites a nonexistent fact, such as F9 (R3)
    - every other known limit of G3 and G4 (R4 to R8)
+   - every fault found in the first real run (R9 to R14)
 3. Record results and evidence in `reviews.md`, including failures.
-4. Fix every violation of the lecturer's requirements and check it in a new run
-   before asking the user to approve step 7.
+4. Fix every violation of the lecturer's requirements, including the pack's rules and
+   whatever its severity, and check it in a new run before asking the user to approve
+   step 7. Never judge a run by which verdicts it reached.
 
 Repeat the checklist for each later stage.
 

@@ -18,7 +18,7 @@ Results of the one-time charge sheet comparison and the manual gates in
   with Unix line endings. Every run checks it.
 
 ## First real run: checks that G3 and G4 cannot make
-**Status: audited, awaiting the user's confirmation.** Details are in the audit below.
+**Status: audited and confirmed; not passed.** Details are in the audit below.
 G3 and G4 check format only, and have been tested only on
 sample answers written for the tests. A person must check every item below in the
 saved protocol and budget of the first full run. This is part of M1 and M2.
@@ -29,8 +29,8 @@ reason, and what was found. Never edit the run's files to make an item pass.
 | ID | Check in the run | Why the gates miss it | Result |
 |---|---|---|---|
 | R1 | Every fact cited in each advocate's three points and each judge's reasons genuinely supports the claim | The gates see only that a label is present | Failed: V5, V6, V7, V8 |
-| R2 | Each advocate's position is one sentence | Sentences are not counted | Failed: V3. Daenerys two sentences, Grey Worm three |
-| R3 | No answer refers to a fact that does not exist, such as F9. Search all seven answers for every `F` label, and do the same for Q and E labels | A false label is ignored when the same point also cites a real one | Passed: only existing F, Q and E labels in all seven answers |
+| R2 | Each advocate's position is one sentence | Sentences were not counted; G3 counts them since 2026-12-26 | Failed: V3. Daenerys two sentences, Grey Worm three |
+| R3 | No answer refers to a fact that does not exist, such as F9. Search all seven answers for every `F` label, and do the same for Q and E labels | A false label was ignored when the same point also cited a real one; G3 and G4 reject it since 2026-12-26 | Passed: only existing F, Q and E labels in all seven answers |
 | R4 | Every series fact is marked `Series fact` and really happens in the series; every guess is marked `Guess`, and predictions list their facts | Unmarked or false statements are not detected; a mention of the words "Series fact" is enough for a judge's reason | Failed: V1, V2, V4; markers D1, D2. Tyrion's series fact about Varys fits the plot summary; the one about Drogon could not be confirmed there |
 | R5 | Each position argues the advocate's own side | The side is not checked | Passed: every position argues its own side |
 | R6 | Each point or reason holds its own citation | Text after the last item counts as part of that item, so a citation there can hide a missing one | Passed: every point and reason holds its own citation |
@@ -42,14 +42,14 @@ reason, and what was found. Never edit the run's files to make an item pass.
 2. Every violation of the lecturer's requirements, including the asset pack's
    rules, is fixed and checked again in a new run.
 3. For R3 and R8, it is decided whether G3 and G4 should change. If so,
-   `SPECIFICATION.md` is updated first.
+   `SPECIFICATION.md` is updated too. (Decided: see C2 below.)
 
 | Run ID | Date | Reviewer | Violations found | Action taken |
 |---|---|---|---|---|
-| 20261225-173354-1df4 | 2026-12-26 | Coding agent; user to confirm | V1 to V17 below | None yet; corrections proposed |
+| 20261225-173354-1df4 | 2026-12-26 | Coding agent; confirmed by Aviv Moshe | V1 to V17 below | Prompts 1.2 and stricter G3 and G4, prepared offline; a new run is needed |
 
 ## Audit of run 20261225-173354-1df4 (stage 1)
-**Date:** 2026-12-26. **Auditor:** coding agent, not yet confirmed by the user.
+**Date:** 2026-12-26. **Auditor:** coding agent. **Confirmed by:** Aviv Moshe.
 **Conclusion:** the software did what the lecturer's website text asks for one run.
 Several answers break the asset pack's rules, so step 7 cannot be approved yet.
 
@@ -102,8 +102,8 @@ mandatory. "P" marks findings that depend on our reading of the pack.
 | V10 | Medium | Doubt names one unclear fact or "what if" | **Tyrion:** whether she would continue, then whether "means no one tested" could have stopped her. **Grey Worm:** whether restraint was possible, "or how close she was to renewed killing". The judges join two conditions with "and", which we accept as one assumption | C1f |
 | V11 | Medium, P | Questions this judge must ask | **Judge C** does not say whether Daenerys still had real power or ruled by terror, or who was still free to speak after King's Landing. **Judge B** does not say whether her rule protected freedom or ruled by fear. Judge A addresses all five | C1g |
 | V12 | Medium | Asset 04: "speaks for herself" | **Daenerys** speaks of herself in the third person throughout: "I do not ask you to excuse Daenerys." Her rejected first attempt used "I" and "me" | C1h |
-| V13 | Low | Key evidence to stress; Task | **Daenerys** never mentions Jon's oath, his close access or his deceit. **Grey Worm** says "in secret" but not that Jon deceived her | None alone |
-| V14 | Low | E4: weigh good deeds and wrongs together | **Grey Worm** never mentions her earlier good deeds (F8) | None alone |
+| V13 | Low | Key evidence to stress; Task | **Daenerys** never mentions Jon's oath, his close access or his deceit. **Grey Worm** says "in secret" but not that Jon deceived her | C1i |
+| V14 | Low | E4: weigh good deeds and wrongs together | **Grey Worm** never mentions her earlier good deeds (F8) | C1j |
 | V15 | Low | Accuracy | F5 says she refused "as Jon understood her answer"; every agent drops this at least once, and all three judges always do. "That night" (**Daenerys**, **Judges B and C**) and "killing thousands" (**Daenerys**, **Judge B**) are not in the charge sheet. **Jon** says "I did not try negotiation after Tyrion's warning (F5)", although F5 records his plea. **Judge A** says Grey Worm "acted on a similar rule" to a private killer, but F3 says he acted on Daenerys's authority. **Judge B** says Tyrion called the death "a small price"; he said the risk was smaller | C1c |
 | V16 | Low | Doubt: the assumption that would flip the verdict *if it were wrong* | **Judges A and C** name an assumption their rulings do not make, "that Daenerys was about to" order killings. It would flip the verdict if it were *right*. The meaning is still clear | C1f |
 | V17 | Low | Must admit: he "badly needs to make up for his own failures" | **Tyrion** admits only guilt that "may push me to defend Jon's act harder". His other five admissions are clear | C1i |
@@ -137,7 +137,8 @@ mandatory. "P" marks findings that depend on our reading of the pack.
   cost). Call times fit the run's start and end.
 
 ### Gaps in our checks
-- G3 does not count sentences in Position, although this rule can be checked in code.
+- G3 did not count sentences in Position, although this rule can be checked in code
+  (corrected, see C2).
 - V1, V2 and V4 to V17 are about meaning. Code cannot judge them reliably, so M1 and M2
   must be done for every real run.
 - By our estimate, about half of the output tokens do not appear as visible text.
@@ -153,33 +154,54 @@ mandatory. "P" marks findings that depend on our reading of the pack.
   example "Kant also denies that necessity by itself gives a right to kill".
 - Whether a prompt change will stop these faults. Only a new run can show it.
 
-### Proposed corrections (not applied)
-**C1. Prompts 1.2.** Add neutral instructions, with the same wording for both sides and
-for all judges. The pack's own wording stays unchanged.
-- **a, all:** nothing after the moment Jon stabs Daenerys may be used, not even as a
-  `Series fact` or a cost.
-- **b, all:** check every sentence, including Position and Closing. Mark each
-  prediction `Guess`, or word it as a possibility.
-- **c, all:** cite a fact only for what it says. Open questions are not evidence.
-- **d, all:** ask all four E3 questions about every alternative relied on.
-- **e, advocates:** Position is exactly one sentence.
-- **f, all:** Doubt names one thing only; for judges, one that their ruling relies on.
-- **g, judges:** answer each of the five questions explicitly.
-- **h, Jon and Daenerys:** speak in the first person.
-- **i, advocates:** make each required admission in clear words.
+### Corrections prepared on 2026-12-26
+The audit was confirmed by the user, who decided not to lower the acceptance criteria:
+**every violation must be fixed and rechecked in a new real run, whatever its severity.**
 
-**C2. G3.** Reject a Position with more than one sentence, with a broken example as a
-test. Update `SPECIFICATION.md` first.
+**C1. Prompts 1.2** add one section, "Check before you answer". Its wording is the same
+for both sides and for all judges, and nothing else changed except the version number.
 
-**C3. New full run**, then repeat this audit, whatever the verdicts are. Keep this run
-unchanged as evidence.
+| Part | Agents | Check | Findings |
+|---|---|---|---|
+| a | All | Nothing after the killing may be used, not even as a series fact or a cost | V1, V4 |
+| b | All | Mark every prediction `Guess`, in every field, with the facts behind it | V2 |
+| c | All | Cite a fact only for what it says; add no detail; an open question is not a fact; do not contradict yourself. Judges report arguments accurately and do not repeat unsupported claims | V5 to V8, V15, D1, D2 |
+| d | All | Answer all four E3 questions for every alternative | V9 |
+| e | Advocates | Position is exactly one sentence | V3 |
+| f | All | Name only one doubt; for judges, one the ruling relies on | V10, V16 |
+| g | Judges | Answer each of the five questions in clear words | V11 |
+| h | Advocates | Speak as "I"; add no titled paragraphs | V12, D3 |
+| i | Advocates | Cover all key evidence and make every admission clearly | V13, V17 |
+| j | All | Weigh good deeds and wrongs together | V14 |
+| k | Judges | Credit thinkers only with what the profile's summaries say | Unverified statements |
 
-**Decision needed.** The rule above says every violation must be fixed before step 7. A
-small model may keep making low-severity slips. Suggested rule: no High or Medium
-finding may remain, and Low findings are recorded.
+**C2. Gates.** G3 rejects a Position with more than one sentence. For R3, G3 and G4 now
+reject any F, Q or E label that does not exist. For R8, no change: both rejections were
+correct. Closings should aim for about 100 words; the limit of 120 is unchanged.
 
-**Optional, not required:** ask for closings of about 100 words, to avoid paid retries;
-list reasoning tokens separately; record the charge sheet checksum in the protocol.
+**Verified offline:** the new G3 rejects this run's Positions by Daenerys and Grey Worm
+and accepts all other answers. The prompts still hold the pack's full wording.
+
+**Not verified:** whether the real model now follows these rules. No finding above is
+closed until a new run is reviewed. This run's files stay unchanged as evidence.
+
+**Left as they are, because no requirement asks for more:** reasoning tokens are
+included in the output tokens but not listed separately, and the exact text sent to each
+agent is not saved, though it can be rebuilt from the commit.
+
+## Checklist for the next real run
+Repeat R1 to R8 as defined above, then check the faults found in the first run. Read
+every answer in full. Never pass or fail an item because of the verdict reached.
+
+| ID | Check in the run | Result |
+|---|---|---|
+| R1 to R8 | As defined under "First real run" | Open |
+| R9 | Nothing after the killing is used as a fact, result or cost (V1, V4) | Open |
+| R10 | Every prediction, in every field, is marked as a guess and lists its facts (V2) | Open |
+| R11 | No claim lacks a source, drops a fact's qualification, settles an open question as fact, misreports an argument or contradicts another claim (V5 to V8, V15). Judges credit thinkers only with their profile's summaries | Open |
+| R12 | Every alternative raised is tested with all four E3 questions, and good and bad deeds are weighed together (V9, V14) | Open |
+| R13 | Each judge answers all five questions, and its doubt is one its ruling relies on (V11, V16) | Open |
+| R14 | Each advocate speaks as "I", covers its key evidence, makes every admission and adds no titled paragraph (V12, V13, V17) | Open |
 
 ## M5: web page
 | Where | Date | Checked by | Result |

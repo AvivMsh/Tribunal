@@ -18,6 +18,7 @@ JUDGE_PROFILE = [
     "Main focus", "The three books behind this judge", "Questions this judge must ask",
     "What matters most", "Limits", "Your ruling",
 ]
+CHECKS = "Check before you answer"
 NOT_THE_THINKERS = "The judges do not pretend to be Kant, Mill, or Arendt."
 
 SECRETS = re.compile(
@@ -46,7 +47,14 @@ def prompt_problems(agent, body):
         problems.append("evidence rules")
     if agent.is_judge and NOT_THE_THINKERS not in body:
         problems.append("FR-16")
+    if not sections.get(CHECKS, "").strip():
+        problems.append("final checks")
     return problems
+
+
+def final_checks(agent):
+    """Return the prompt's own list of checks, which must not differ between sides."""
+    return inputs.load_prompt(agent).body.split(f"# {CHECKS}\n")[1].split("\n# ")[0].strip()
 
 
 class PromptGate(unittest.TestCase):
@@ -61,6 +69,14 @@ class PromptGate(unittest.TestCase):
                 prompt = inputs.load_prompt(agent)
                 self.assertEqual(prompt_problems(agent, prompt.body), [])
 
+    def test_final_checks_are_the_same_for_both_sides_and_all_judges(self):
+        advocates = {final_checks(agent) for agent in ADVOCATES}
+        judges = {final_checks(agent) for agent in JUDGES}
+        self.assertEqual((len(advocates), len(judges)), (1, 1))
+        # All seven share the same start; only the last items depend on the role.
+        shared = [text.split("- **Doubt:**")[0] for text in advocates | judges]
+        self.assertEqual(shared[0], shared[1])
+
     def test_missing_elements_are_caught(self):
         advocate, judge = ADVOCATES[0], JUDGES[0]
         cases = [
@@ -70,6 +86,7 @@ class PromptGate(unittest.TestCase):
             (advocate, r"^- Leave out events.*\n", "evidence rules"),
             (judge, r"^## Limits\n.*\n", "profile"),
             (judge, r"The judges do not pretend.*\n", "FR-16"),
+            (judge, r"^# Check before you answer\n", "final checks"),
         ]
         for agent, removed, problem in cases:
             with self.subTest(removed):
@@ -84,7 +101,7 @@ class PromptGate(unittest.TestCase):
         original = (inputs.PROMPTS / "jon-snow.md").read_text(encoding="utf-8")
         with tempfile.TemporaryDirectory() as folder:
             for old, new in [
-                ("version: 1.1\n", ""),
+                ("version: 1.2\n", ""),
                 ("agent: Jon Snow\n", "agent: Grey Worm\n"),
                 ("---\nagent", "agent"),
             ]:

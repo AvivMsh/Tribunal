@@ -159,7 +159,9 @@ the **Lecturer**. The checks in steps 1, 3 and 5 are **Proposed**.
 | Doubt | The assumption that would most likely flip the verdict if it were wrong |
 
 **Proposed:** advocates number their three points and judges number their reasons,
-so that G3 and G4 can count them. The prompts ask for this from version 1.1.
+so that G3 and G4 can count them. The prompts ask for this from version 1.1. From
+version 1.2 each prompt ends its instructions with a list of checks, worded the same
+for both sides and for all judges.
 
 ### 5.5 Run files
 | File | Mandatory content | Proposed additions |
@@ -208,12 +210,12 @@ deliberately broken example before it is trusted.
 |---|---|---|---|
 | G1 Charge sheet | The charge sheet file was compared once with the pack's wording in 3.1 to 3.4, with the result recorded in `reviews.md`; every run then matches its stored checksum | An altered or missing fact | FR-1 |
 | G2 Isolation | The input built for each of the seven agents matches 5.2, checked before the call is sent | A ruling leaked to another judge | FR-2, FR-3 |
-| G3 Advocate format | All fields are present, there are exactly three numbered points, each cites at least one of F0 to F8, and the closing is within 120 words | A point that cites only a series fact | FR-4, FR-5 |
-| G4 Judge format | The verdict is exactly one allowed value, all fields are present, and there are at least two numbered reasons, each citing F0 to F8 or a marked series fact | "PARTLY JUSTIFIED" | FR-4, FR-5 |
+| G3 Advocate format | All fields are present, the position is one sentence, every F, Q or E label cited exists, there are exactly three numbered points, each cites at least one of F0 to F8, and the closing is within 120 words | A point that cites only a series fact; a two-sentence position; a made-up F9 | FR-4, FR-5 |
+| G4 Judge format | The verdict is exactly one allowed value, all fields are present, every label cited exists, and there are at least two numbered reasons, each citing F0 to F8 or a marked series fact | "PARTLY JUSTIFIED"; a made-up F9 | FR-4, FR-5 |
 | G5 Separate verdicts | The protocol shows one attributed, reasoned ruling per judge, side by side, in only its defined sections | An added "Majority: 2 to 1" section | FR-7, FR-8 |
 | G6 Budget and files | The run wrote exactly two files, every call appears once in the budget, figures match the usage the provider reported, totals by model and role add up, and missing usage is marked as missing | A third output file, an unrecorded retry, or an estimate in place of actual use | FR-8, FR-9, FR-14 |
 | G7 Failure handling | Simulated failures produce the results in FR-14 and FR-15 | An invented or silently missing verdict; a valid ruling retried because of its verdict | FR-14, FR-15 |
-| G8 Repository | Seven versioned prompts exist, each with every required element, and no secrets are tracked | A prompt missing its "Must admit" section; a committed API key | FR-10, FR-17 |
+| G8 Repository | Seven versioned prompts exist, each with every required element and the same final checks for both sides, and no secrets are tracked | A prompt missing its "Must admit" section or its final checks; a committed API key | FR-10, FR-17 |
 | G9 API | Every endpoint works against a fake OpenRouter client | A start without a key, from another website's form, or with an unknown configuration; an unknown file; a second run while one is active | FR-18 |
 
 ### Manual review
@@ -377,3 +379,11 @@ database, streaming, and parallel agent calls.
   retry, and only tokens actually used are paid for.
 - Spending cap: $1 on the OpenRouter key, without a reset, and automatic top-up off.
 - Reasoning settings are not sent, so the model's default applies.
+
+**Changed after the first real run** (2026-12-26). Its audit in `reviews.md` found
+answers that broke the pack's rules:
+- Prompts 1.2 add only the list of final checks. The pack's wording stays unchanged.
+- G3 also requires a one-sentence position. G3 and G4 also reject labels that do not
+  exist. All other faults found are about meaning and stay with M1 and M2.
+- Every violation of a mandatory requirement must be fixed and rechecked in a new real
+  run before a stage is approved, whatever its severity.

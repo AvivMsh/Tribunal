@@ -81,6 +81,43 @@ class AdvocateGate(GateCase):
     def test_unknown_fact_labels_are_not_citations(self):
         self.reject("(F2)", "(F9, F12, Q2, E2)", "point 1 cites no")
 
+    def test_position_with_more_than_one_sentence(self):
+        old = "The killing was justified, because Jon acted to prevent more deaths."
+        for position in (
+            # Both were accepted in the first real run, 20261225-173354-1df4.
+            "The killing was not justified. Jon Snow took the life of a ruler who was not "
+            "attacking him, with no trial, no warning, and no lawful judgment behind him.",
+            "The killing was not justified. Jon Snow was not shown to have been necessary to "
+            "stop an attack that was about to happen. He acted alone (F6).",
+            "**NOT JUSTIFIED.** Jon had no lawful basis.",
+            "Was it justified? Yes, because of F2.",
+            'It was "justified." Jon had no choice.',
+            "It was justified (F2.) `Guess`: more would have died.",
+            "It was justified\n\nJon had no choice",
+            "It was justified because\n- of F2",
+        ):
+            with self.subTest(position):
+                self.reject(old, position, "Position must be one sentence")
+
+    def test_position_with_one_sentence(self):
+        old = "The killing was justified, because Jon acted to prevent more deaths."
+        for position in (
+            "I say the killing was justified as a tragic last resort, because King's Landing "
+            "had burned (F2, F3); more would probably have died (`Guess`, from F4).",
+            "The question \"was it right?\" has one answer: it was not justified (F6).",
+            "**The killing was not justified, because she was\nnot attacking him (F6).**",
+            "The killing was justified",
+        ):
+            with self.subTest(position):
+                self.accept(old, position)
+
+    def test_labels_that_do_not_exist(self):
+        # The same point also cites a real fact, so the label itself must be caught.
+        for label in ("F9", "F12", "Q0", "Q7", "E8"):
+            with self.subTest(label):
+                self.reject("(F2)", f"(F2, {label})", f"do not exist: {label}")
+        self.accept("(F2)", "(F0, F8, Q1, Q6, E1, E7)")
+
     def test_wrong_number_of_points(self):
         third = ARGUMENT[ARGUMENT.index("3. She"):ARGUMENT.index("## Strongest")]
         self.reject(third, "", "exactly three points")
@@ -157,6 +194,9 @@ class JudgeGate(GateCase):
     def test_reason_without_a_fact(self):
         self.reject("`Series fact`: Jon", "`Guess`: Jon", "reason 2 cites no fact")
         self.reject(" (F6)", "", "reason 1 cites no fact")
+
+    def test_labels_that_do_not_exist(self):
+        self.reject("(F6)", "(F6, F9)", "do not exist: F9")
 
     def test_added_majority_section(self):
         self.reject("## Doubt", "## Majority\n2 to 1\n\n## Doubt", "headings")

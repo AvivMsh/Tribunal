@@ -3,8 +3,9 @@
 Seven AI agents examine one hard decision from a well-known story and return
 three separate, reasoned verdicts. The verdicts are never combined.
 
-**Status:** the application works locally with simulated answers. No run with real
-models has been made yet.
+**Status:** the application works. The first real run completed, but its review found
+answers that break the case's rules. Corrected prompts and checks are ready and have
+been tested offline only; a new real run has not been made yet.
 
 ## The case
 TRB-JS-001: was Jon Snow justified in killing Daenerys Targaryen on purpose,
@@ -117,10 +118,17 @@ cost so that stages can be compared. The plan is one model, then two, then four.
 
 | Stage | Model configuration | Run files | Actual cost | What changed |
 |---|---|---|---|---|
-| Not started | | | | |
+| 1 (not approved yet) | One model for all seven agents: `anthropic/claude-haiku-5.5`, prompts 1.1 | [protocol](runs/20261225-173354-1df4/protocol.md), [budget](runs/20261225-173354-1df4/budget.json) | $0.0210494 | First real run. Its [review](reviews.md) led to prompts 1.2 and stricter format checks |
 
 ## Verification
-To be written with the gates: what each one checks and how to run it.
+Nine automated gates, G1 to G9, check the charge sheet, agent isolation, answer formats,
+separate verdicts, budget, failure handling, repository and API. Most also run inside
+the application on every run. Run all their tests, offline and free, with the command
+above.
+
+They check form, not meaning. Five manual gates, M1 to M5, cover evidence, profiles,
+wording, model progression and the web page. [SPECIFICATION.md](SPECIFICATION.md),
+section 7, defines every gate, and [reviews.md](reviews.md) records the results.
 
 ## Limitations
 - The verdicts are model outputs in a fictional exercise, not legal or
