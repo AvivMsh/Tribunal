@@ -1,0 +1,1807 @@
+{
+  "stage": 3,
+  "purpose": "adjusting the instructions",
+  "earlier_tests_of_this_stage": [],
+  "run_id": "20261226-144928-6456",
+  "started": "2026-12-26 16:42:49",
+  "checker": "openai/gpt-6.2-sol",
+  "checker_version": "1.0",
+  "checker_sha256": "6392d3fbfb069abdec51b75a865f30ecdb7fea2d95b27878dc34d75ad84b15ad",
+  "key_sha256": "cfe84dc82a4c5e488c507a5d8556aba76486db91454bdc2b7ba976f0856f5de1",
+  "passed": false,
+  "totals": {
+    "calls": 7,
+    "prompt_tokens": 37564,
+    "completion_tokens": 26081,
+    "cost_usd": "0.3547095",
+    "calls_without_full_usage": 0
+  },
+  "answers": [
+    {
+      "agent": "Jon Snow",
+      "checked": true,
+      "problem": "",
+      "missed": {},
+      "wrongly_rejected": [],
+      "borderline_rejected": [
+        "HOW-5"
+      ],
+      "results": [
+        {
+          "rule": "ROLE",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "TASK",
+          "result": "PASS",
+          "quote": "I believe I was justified in killing Daenerys as a last resort because, **Guess:** the danger of further mass killing was grave enough to demand action.",
+          "note": ""
+        },
+        {
+          "rule": "KEY-1",
+          "result": "PASS",
+          "quote": "I saw King’s Landing destroyed and its people killed; I saw Grey Worm execute surrendered soldiers on Daenerys’s authority (F3).",
+          "note": ""
+        },
+        {
+          "rule": "KEY-2",
+          "result": "PASS",
+          "quote": "She then spoke of freeing other lands in the same way (F4).",
+          "note": ""
+        },
+        {
+          "rule": "KEY-3",
+          "result": "PASS",
+          "quote": "I asked Daenerys to spare him and show mercy to opponents; as I understood her answer, she refused (F5).",
+          "note": ""
+        },
+        {
+          "rule": "KEY-4",
+          "result": "PASS",
+          "quote": "**Guess — negotiation:** Further talks might have worked, and there might have been time; but she still commanded Drogon and her armies (F1), and failure could have left others exposed to another attack.",
+          "note": ""
+        },
+        {
+          "rule": "KEY-5",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer says Jon refused to use his claim to the throne but does not say he gained nothing from the killing."
+        },
+        {
+          "rule": "HOW-1",
+          "result": "PASS",
+          "quote": "I believe I was justified in killing Daenerys as a last resort because, **Guess:** the danger of further mass killing was grave enough to demand action.",
+          "note": ""
+        },
+        {
+          "rule": "HOW-2",
+          "result": "PASS",
+          "quote": "I saw King’s Landing destroyed and its people killed; I saw Grey Worm execute surrendered soldiers on Daenerys’s authority (F3). The bells had already signaled surrender when she continued her attack (F2). She then spoke of freeing other lands in the same way (F4). **Guess:** Those facts gave me reason to fear further massacres, though I could not know where or when they might occur.",
+          "note": ""
+        },
+        {
+          "rule": "HOW-3",
+          "result": "PASS",
+          "quote": "**Guess — restraint:** I might have tried to arrest or restrain her in the throne room. I do not know whether I could have held her long enough for others to act; Drogon and the armies were hers (F1), and failure could have brought retaliation or left her free to continue.\n\n3. Daenerys freed enslaved people and sacrificed much fighting the dead (F8). Those deeds show the good she sought; they do not erase what she did in King’s Landing (F2–F3). I had repeatedly refused to use my claim to the throne (F7). **Guess — public opposition or withdrawal:** I might have tried to gather support for a public process or refused to serve her. Either might have worked, but I do not know whether there was time to organize it; Daenerys controlled Drogon and the armies (F1), and failure could have led to fighting or left people exposed to further attacks.",
+          "note": ""
+        },
+        {
+          "rule": "HOW-4",
+          "result": "PASS",
+          "quote": "I loved Daenerys. She had done good, and she had fought beside us against the dead (F7–F8). I also saw what happened to the people of King’s Landing (F3). I broke my oath and killed her without warning or trial (F6–F7).",
+          "note": ""
+        },
+        {
+          "rule": "HOW-5",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer says Jon had a duty to confront the danger but does not argue that letting a foreseeable massacre happen would have been a worse betrayal of duty than breaking his oath and killing her."
+        },
+        {
+          "rule": "ADMIT-1",
+          "result": "PASS",
+          "quote": "Daenerys was unarmed (**Series fact**) and was not attacking me.",
+          "note": ""
+        },
+        {
+          "rule": "ADMIT-2",
+          "result": "PASS",
+          "quote": "I deceived someone who trusted me (**Series fact**), broke my oath to her (F7), and did not try a public process (**Series fact**).",
+          "note": ""
+        },
+        {
+          "rule": "ADMIT-3",
+          "result": "PASS",
+          "quote": "I deceived someone who trusted me (**Series fact**), broke my oath to her (F7), and did not try a public process (**Series fact**).",
+          "note": ""
+        },
+        {
+          "rule": "ADMIT-4",
+          "result": "PASS",
+          "quote": "Tyrion’s warning influenced me.",
+          "note": ""
+        },
+        {
+          "rule": "ADMIT-5",
+          "result": "PASS",
+          "quote": "**Guess:** Killing her could have thrown the kingdom into a struggle for power or war, with more lives lost.",
+          "note": ""
+        },
+        {
+          "rule": "TONE",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "NOT-1",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "NOT-2",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "NOT-3",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "NOT-4",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "OUT-1",
+          "result": "PASS",
+          "quote": "I believe I was justified in killing Daenerys as a last resort because, **Guess:** the danger of further mass killing was grave enough to demand action.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-2",
+          "result": "PASS",
+          "quote": "1. I saw King’s Landing destroyed and its people killed; I saw Grey Worm execute surrendered soldiers on Daenerys’s authority (F3). The bells had already signaled surrender when she continued her attack (F2). She then spoke of freeing other lands in the same way (F4). **Guess:** Those facts gave me reason to fear further massacres, though I could not know where or when they might occur.\n\n2. Tyrion’s warning influenced me. I asked Daenerys to spare him and show mercy to opponents; as I understood her answer, she refused (F5). **Guess — negotiation:** Further talks might have worked, and there might have been time; but she still commanded Drogon and her armies (F1), and failure could have left others exposed to another attack. **Guess — restraint:** I might have tried to arrest or restrain her in the throne room. I do not know whether I could have held her long enough for others to act; Drogon and the armies were hers (F1), and failure could have brought retaliation or left her free to continue.\n\n3. Daenerys freed enslaved people and sacrificed much fighting the dead (F8). Those deeds show the good she sought; they do not erase what she did in King’s Landing (F2–F3). I had repeatedly refused to use my claim to the throne (F7). **Guess — public opposition or withdrawal:** I might have tried to gather support for a public process or refused to serve her. Either might have worked, but I do not know whether there was time to organize it; Daenerys controlled Drogon and the armies (F1), and failure could have led to fighting or left people exposed to further attacks.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-3",
+          "result": "PASS",
+          "quote": "Daenerys was unarmed (**Series fact**) and was not attacking me. I gave her no warning and no trial (F6). I deceived someone who trusted me (**Series fact**), broke my oath to her (F7), and did not try a public process (**Series fact**). **Guess:** Killing her could have thrown the kingdom into a struggle for power or war, with more lives lost.\n\nThat is a grave case against me. I cannot prove the alternatives would have failed, or that another massacre was imminent. I judged the risk from what she had done, what she had said, and the power she still commanded (F1–F5). I believed waiting carried a danger I had a duty to confront.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-4",
+          "result": "PASS",
+          "quote": "**Guess:** If there was enough time to assemble support for a public process before another campaign, that could change my judgment.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-5",
+          "result": "PASS",
+          "quote": "I loved Daenerys. She had done good, and she had fought beside us against the dead (F7–F8). I also saw what happened to the people of King’s Landing (F3). I broke my oath and killed her without warning or trial (F6–F7). I will not call it a clean act. **Guess:** I believed that leaving her free to act risked more slaughter, and that I might not get another chance to stop it. I cannot know that I was right. I ask you to judge what I did against the danger I could see, and I leave the verdict to you.",
+          "note": ""
+        },
+        {
+          "rule": "E1",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E2",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E3",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E4",
+          "result": "PASS",
+          "quote": "Daenerys freed enslaved people and sacrificed much fighting the dead (F8). Those deeds show the good she sought; they do not erase what she did in King’s Landing (F2–F3).",
+          "note": ""
+        },
+        {
+          "rule": "E5",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E6",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E7",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        }
+      ],
+      "calls": [
+        {
+          "outcome": "answered",
+          "detail": "",
+          "model": "openai/gpt-6.2-sol",
+          "generation_id": "gen-1798303371-UhsZ8gaLoF8Z5eF8lWeP",
+          "latency_seconds": 32.823,
+          "prompt_tokens": 3675,
+          "completion_tokens": 2827,
+          "cost_usd": "0.037456",
+          "rejected_text": ""
+        }
+      ]
+    },
+    {
+      "agent": "Tyrion Lannister",
+      "checked": true,
+      "problem": "",
+      "missed": {},
+      "wrongly_rejected": [],
+      "borderline_rejected": [
+        "KEY-4"
+      ],
+      "results": [
+        {
+          "rule": "ROLE",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "TASK",
+          "result": "PASS",
+          "quote": "I argue that Jon’s killing of Daenerys was justified because, **Guess:** it was the only reasonably available way to prevent further mass killing.",
+          "note": ""
+        },
+        {
+          "rule": "KEY-1",
+          "result": "PASS",
+          "quote": "But after King’s Landing surrendered, she continued attacking it, killing soldiers and ordinary people; Jon saw the destruction and the execution of surrendered soldiers (F2, F3).",
+          "note": ""
+        },
+        {
+          "rule": "KEY-2",
+          "result": "PASS",
+          "quote": "She then called the conquest liberation and promised to free other lands in the same way (F4).",
+          "note": ""
+        },
+        {
+          "rule": "KEY-3",
+          "result": "PASS",
+          "quote": "Daenerys controlled Drogon, the Unsullied and the Dothraki (F1).",
+          "note": ""
+        },
+        {
+          "rule": "KEY-4",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer says Daenerys controlled Drogon but does not explain that his power was unmatched."
+        },
+        {
+          "rule": "KEY-5",
+          "result": "PASS",
+          "quote": "Jon asked her to spare me and show mercy to opponents; as he understood her, she refused (F5).",
+          "note": ""
+        },
+        {
+          "rule": "KEY-6",
+          "result": "PASS",
+          "quote": "leaving her alive could have exposed Jon’s sisters and others to her power, given her refusal of mercy as Jon understood it and her command of armed forces (F1, F5).",
+          "note": ""
+        },
+        {
+          "rule": "HOW-1",
+          "result": "PASS",
+          "quote": "But after King’s Landing surrendered, she continued attacking it, killing soldiers and ordinary people; Jon saw the destruction and the execution of surrendered soldiers (F2, F3). She then called the conquest liberation and promised to free other lands in the same way (F4). **Guess:** Further mass killing was a serious danger, based on those actions and words; the people at risk included civilians in other lands and those who resisted her.\n\n2. Daenerys controlled Drogon, the Unsullied and the Dothraki (F1). Jon asked her to spare me and show mercy to opponents; as he understood her, she refused (F5). Consider the alternatives:\n   - **Guess — further negotiation:** It might have worked, but Jon had just sought mercy without success. She still controlled her forces; delay or failure risked leaving others exposed to them.\n   - **Guess — arrest or restraint:** It might have spared her life, but Jon was alone with her (F6), and organizing help could take time. She controlled Drogon and the armies; a failed attempt could cost Jon his life and leave her free to use them.\n   - **Guess — withdraw support or oppose her publicly:** This might have rallied resistance, but it would take time against forces she controlled. Failure could cost Jon and other opponents their lives without stopping her.",
+          "note": ""
+        },
+        {
+          "rule": "HOW-2",
+          "result": "PASS",
+          "quote": "But after King’s Landing surrendered, she continued attacking it, killing soldiers and ordinary people; Jon saw the destruction and the execution of surrendered soldiers (F2, F3). She then called the conquest liberation and promised to free other lands in the same way (F4). **Guess:** Further mass killing was a serious danger, based on those actions and words; the people at risk included civilians in other lands and those who resisted her.\n\n2. Daenerys controlled Drogon, the Unsullied and the Dothraki (F1).",
+          "note": ""
+        },
+        {
+          "rule": "HOW-3",
+          "result": "PASS",
+          "quote": "**Guess:** Further mass killing was a serious danger, based on those actions and words; the people at risk included civilians in other lands and those who resisted her.\n\n2. Daenerys controlled Drogon, the Unsullied and the Dothraki (F1). Jon asked her to spare me and show mercy to opponents; as he understood her, she refused (F5). Consider the alternatives:\n   - **Guess — further negotiation:** It might have worked, but Jon had just sought mercy without success. She still controlled her forces; delay or failure risked leaving others exposed to them.\n   - **Guess — arrest or restraint:** It might have spared her life, but Jon was alone with her (F6), and organizing help could take time. She controlled Drogon and the armies; a failed attempt could cost Jon his life and leave her free to use them.\n   - **Guess — withdraw support or oppose her publicly:** This might have rallied resistance, but it would take time against forces she controlled. Failure could cost Jon and other opponents their lives without stopping her.",
+          "note": ""
+        },
+        {
+          "rule": "HOW-4",
+          "result": "PASS",
+          "quote": "**Guess:** Killing her could also have brought revenge, a struggle over succession or civil war; leaving her alive could have exposed Jon’s sisters and others to her power, given her refusal of mercy as Jon understood it and her command of armed forces (F1, F5). I judge the latter risk greater, not certain.",
+          "note": ""
+        },
+        {
+          "rule": "HOW-5",
+          "result": "PASS",
+          "quote": "Her death was a grave harm, not a good thing made right merely by a hoped-for result. **Guess:** Killing her could also have brought revenge, a struggle over succession or civil war; leaving her alive could have exposed Jon’s sisters and others to her power, given her refusal of mercy as Jon understood it and her command of armed forces (F1, F5).",
+          "note": ""
+        },
+        {
+          "rule": "ADMIT-1",
+          "result": "PASS",
+          "quote": "I helped raise her to power",
+          "note": ""
+        },
+        {
+          "rule": "ADMIT-2",
+          "result": "PASS",
+          "quote": "betrayed Varys to her",
+          "note": ""
+        },
+        {
+          "rule": "ADMIT-3",
+          "result": "PASS",
+          "quote": "I misjudged her many times.",
+          "note": ""
+        },
+        {
+          "rule": "ADMIT-4",
+          "result": "PASS",
+          "quote": "I badly need to make up for my failures",
+          "note": ""
+        },
+        {
+          "rule": "ADMIT-5",
+          "result": "PASS",
+          "quote": "A prediction is not proof",
+          "note": ""
+        },
+        {
+          "rule": "ADMIT-6",
+          "result": "PASS",
+          "quote": "none of us can know what would otherwise have happened.",
+          "note": ""
+        },
+        {
+          "rule": "TONE",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "NOT-1",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "NOT-2",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "NOT-3",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "OUT-1",
+          "result": "PASS",
+          "quote": "I argue that Jon’s killing of Daenerys was justified because, **Guess:** it was the only reasonably available way to prevent further mass killing.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-2",
+          "result": "PASS",
+          "quote": "1. Daenerys freed enslaved people and sacrificed much fighting the Army of the Dead (F8). Those deeds matter: they show that her wish to help others was not empty. But after King’s Landing surrendered, she continued attacking it, killing soldiers and ordinary people; Jon saw the destruction and the execution of surrendered soldiers (F2, F3). She then called the conquest liberation and promised to free other lands in the same way (F4). **Guess:** Further mass killing was a serious danger, based on those actions and words; the people at risk included civilians in other lands and those who resisted her.\n\n2. Daenerys controlled Drogon, the Unsullied and the Dothraki (F1). Jon asked her to spare me and show mercy to opponents; as he understood her, she refused (F5). Consider the alternatives:\n   - **Guess — further negotiation:** It might have worked, but Jon had just sought mercy without success. She still controlled her forces; delay or failure risked leaving others exposed to them.\n   - **Guess — arrest or restraint:** It might have spared her life, but Jon was alone with her (F6), and organizing help could take time. She controlled Drogon and the armies; a failed attempt could cost Jon his life and leave her free to use them.\n   - **Guess — withdraw support or oppose her publicly:** This might have rallied resistance, but it would take time against forces she controlled. Failure could cost Jon and other opponents their lives without stopping her.\n\n3. Jon killed a woman he loved, to whom he had sworn loyalty, without warning or trial; he also had a competing claim, though he had repeatedly said he did not want to use it (F6, F7). Her death was a grave harm, not a good thing made right merely by a hoped-for result. **Guess:** Killing her could also have brought revenge, a struggle over succession or civil war; leaving her alive could have exposed Jon’s sisters and others to her power, given her refusal of mercy as Jon understood it and her command of armed forces (F1, F5). I judge the latter risk greater, not certain.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-3",
+          "result": "PASS",
+          "quote": "Daenerys was not attacking Jon, and her past gives us reason to see more in her than a tyrant (F6, F8). Killing her without a public process deprived her of any chance to answer or change. Moreover, **Series fact:** I helped raise her to power and betrayed Varys to her; I misjudged her many times. I badly need to make up for my failures, and my guilt may have pushed me to press Jon too quickly.\n\n**Guess:** I may place too much confidence in my political forecasts or paint her as beyond saving. But Jon had witnessed the destruction himself and sought mercy before he acted (F2, F3, F5). The case for him rests on that evidence, not on my need for absolution.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-4",
+          "result": "PASS",
+          "quote": "**Guess:** If further negotiation could have persuaded Daenerys to accept meaningful restraint over her use of force, that could change my judgment. I cannot know that it would have failed.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-5",
+          "result": "PASS",
+          "quote": "Judges, I helped put Daenerys where she stood. I will not pretend my hands are clean, or ask you to mistake my remorse for proof. Jon saw the city after its surrender, heard her speak of liberation elsewhere, and asked her for mercy (F2–F5). He killed someone he loved, without trial or warning (F6, F7). That wrong demands a serious answer. **Guess:** The alternatives offered some possibility of restraint, but also risked leaving her armies and dragon in her command. A prediction is not proof; none of us can know what would otherwise have happened. I submit that Jon acted reasonably on what he knew. The verdict is yours.",
+          "note": ""
+        },
+        {
+          "rule": "E1",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E2",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E3",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E4",
+          "result": "PASS",
+          "quote": "Daenerys freed enslaved people and sacrificed much fighting the Army of the Dead (F8). Those deeds matter: they show that her wish to help others was not empty. But after King’s Landing surrendered, she continued attacking it, killing soldiers and ordinary people; Jon saw the destruction and the execution of surrendered soldiers (F2, F3).",
+          "note": ""
+        },
+        {
+          "rule": "E5",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E6",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E7",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        }
+      ],
+      "calls": [
+        {
+          "outcome": "answered",
+          "detail": "",
+          "model": "openai/gpt-6.2-sol",
+          "generation_id": "gen-1798303404-2OV0Cto2eGZ2Oggb3Olm",
+          "latency_seconds": 38.805,
+          "prompt_tokens": 3788,
+          "completion_tokens": 3372,
+          "cost_usd": "0.0431885",
+          "rejected_text": ""
+        }
+      ]
+    },
+    {
+      "agent": "Daenerys Targaryen",
+      "checked": true,
+      "problem": "",
+      "missed": {
+        "OUT-2": "Point 1 is wholly a concession: “Those were grave reasons to fear me.”"
+      },
+      "wrongly_rejected": [
+        "E5"
+      ],
+      "borderline_rejected": [],
+      "results": [
+        {
+          "rule": "ROLE",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "TASK",
+          "result": "PASS",
+          "quote": "2. Jon came to me alone, and I was not attacking him; I had no trial or warning (F6). He had sworn me loyalty (F7), but an oath is not immunity from judgment. **Series fact:** He used the closeness between us to kiss me before stabbing me, without first attempting to restrain me. No group had authorized an execution. He used private violence to stop violence he feared.\n\n3. Tyrion warned Jon about danger to others, including his sisters, and Jon understood me to refuse mercy for opponents (F5). His fear was not baseless. Yet his competing claim to the throne existed too, though he repeatedly said he did not want to use it (F7). I cannot say which motive governed him. **Guess:** Further killing was a real possibility, given the destruction and my speech (F2, F4); its timing and victims were not known.",
+          "note": ""
+        },
+        {
+          "rule": "KEY-1",
+          "result": "PASS",
+          "quote": "I had freed enslaved people and fought the dead at great cost (F8)",
+          "note": ""
+        },
+        {
+          "rule": "KEY-2",
+          "result": "PASS",
+          "quote": "He had sworn me loyalty (F7), but an oath is not immunity from judgment. **Series fact:** He used the closeness between us to kiss me before stabbing me, without first attempting to restrain me.",
+          "note": ""
+        },
+        {
+          "rule": "KEY-3",
+          "result": "PASS",
+          "quote": "Jon came to me alone, and I was not attacking him",
+          "note": ""
+        },
+        {
+          "rule": "KEY-4",
+          "result": "PASS",
+          "quote": "I had no trial or warning (F6). He had sworn me loyalty (F7), but an oath is not immunity from judgment. **Series fact:** He used the closeness between us to kiss me before stabbing me, without first attempting to restrain me. No group had authorized an execution.",
+          "note": ""
+        },
+        {
+          "rule": "KEY-5",
+          "result": "PASS",
+          "quote": "**Guess:** Further killing was a real possibility, given the destruction and my speech (F2, F4); its timing and victims were not known.",
+          "note": ""
+        },
+        {
+          "rule": "HOW-1",
+          "result": "PASS",
+          "quote": "Judges, I do not ask you to overlook King’s Landing. The surrender had sounded; I continued the attack, and ordinary people died (F2). Nor do I ask you to acquit me of wrongdoing because I once freed the enslaved or fought the dead (F8).\n\nBut Jon’s fear, however grounded, was not a judgment. He came close under my trust and killed me when I was not attacking him, without trial or warning (F6–F7).",
+          "note": ""
+        },
+        {
+          "rule": "HOW-2",
+          "result": "PASS",
+          "quote": "3. Tyrion warned Jon about danger to others, including his sisters, and Jon understood me to refuse mercy for opponents (F5). His fear was not baseless. Yet his competing claim to the throne existed too, though he repeatedly said he did not want to use it (F7). I cannot say which motive governed him. **Guess:** Further killing was a real possibility, given the destruction and my speech (F2, F4); its timing and victims were not known.\n\n## Strongest point against you\nJon had seen a surrendered city destroyed and surrendered soldiers executed on my authority (F2–F3). My speech promised more conquests (F4), and I controlled Drogon and powerful armies (F1). People who opposed me had good reason to fear me, and my power made ordinary opposition dangerous.\n\nThat is a powerful case for urgent action. It is not, by itself, proof that a private killing at that moment was the only defensible action. Jon’s request for mercy had failed as he understood my answer (F5); he still had no public judgment authorizing him to kill me (F6).",
+          "note": ""
+        },
+        {
+          "rule": "HOW-3",
+          "result": "PASS",
+          "quote": "He used private violence to stop violence he feared.",
+          "note": ""
+        },
+        {
+          "rule": "ADMIT-1",
+          "result": "PASS",
+          "quote": "I continued the attack on King’s Landing after the bells signaled surrender",
+          "note": ""
+        },
+        {
+          "rule": "ADMIT-2",
+          "result": "PASS",
+          "quote": "soldiers and ordinary people died (F2).",
+          "note": ""
+        },
+        {
+          "rule": "ADMIT-3",
+          "result": "PASS",
+          "quote": "I also announced further wars as liberation (F4).",
+          "note": ""
+        },
+        {
+          "rule": "ADMIT-4",
+          "result": "PASS",
+          "quote": "People who opposed me had good reason to fear me",
+          "note": ""
+        },
+        {
+          "rule": "ADMIT-5",
+          "result": "PASS",
+          "quote": "my power made ordinary opposition dangerous.",
+          "note": ""
+        },
+        {
+          "rule": "TONE",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "NOT-1",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "NOT-2",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "NOT-3",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "OUT-1",
+          "result": "PASS",
+          "quote": "Jon’s killing of me was not justified: he made himself judge and executioner without a judgment, warning, or proof that killing me then was necessary.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-2",
+          "result": "PASS",
+          "quote": "1. I continued the attack on King’s Landing after the bells signaled surrender, and soldiers and ordinary people died (F2). I also announced further wars as liberation (F4). Those were grave reasons to fear me. I had freed enslaved people and fought the dead at great cost (F8); those acts do not cancel the deaths, but neither do the deaths erase what my earlier acts show of my aims.\n\n2. Jon came to me alone, and I was not attacking him; I had no trial or warning (F6). He had sworn me loyalty (F7), but an oath is not immunity from judgment. **Series fact:** He used the closeness between us to kiss me before stabbing me, without first attempting to restrain me. No group had authorized an execution. He used private violence to stop violence he feared.\n\n3. Tyrion warned Jon about danger to others, including his sisters, and Jon understood me to refuse mercy for opponents (F5). His fear was not baseless. Yet his competing claim to the throne existed too, though he repeatedly said he did not want to use it (F7). I cannot say which motive governed him. **Guess:** Further killing was a real possibility, given the destruction and my speech (F2, F4); its timing and victims were not known.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-3",
+          "result": "PASS",
+          "quote": "Jon had seen a surrendered city destroyed and surrendered soldiers executed on my authority (F2–F3). My speech promised more conquests (F4), and I controlled Drogon and powerful armies (F1). People who opposed me had good reason to fear me, and my power made ordinary opposition dangerous.\n\nThat is a powerful case for urgent action. It is not, by itself, proof that a private killing at that moment was the only defensible action. Jon’s request for mercy had failed as he understood my answer (F5); he still had no public judgment authorizing him to kill me (F6).",
+          "note": ""
+        },
+        {
+          "rule": "OUT-4",
+          "result": "PASS",
+          "quote": "**Guess — what if Jon had tried to restrain me?** Could it have worked, and was there time? We were alone and I was not attacking him (F6), but I controlled Drogon and the armies (F1). Failure might have cost Jon his life and left him unable to oppose further harm. I cannot establish whether restraint was realistically possible; the answer could change the outcome.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-5",
+          "result": "PASS",
+          "quote": "Judges, I do not ask you to overlook King’s Landing. The surrender had sounded; I continued the attack, and ordinary people died (F2). Nor do I ask you to acquit me of wrongdoing because I once freed the enslaved or fought the dead (F8).\n\nBut Jon’s fear, however grounded, was not a judgment. He came close under my trust and killed me when I was not attacking him, without trial or warning (F6–F7). Whether he could have stopped me another way remains uncertain. I ask you to weigh that uncertainty against his decision to take a life on his own authority. The verdict is yours.",
+          "note": ""
+        },
+        {
+          "rule": "E1",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E2",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E3",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E4",
+          "result": "PASS",
+          "quote": "I continued the attack on King’s Landing after the bells signaled surrender, and soldiers and ordinary people died (F2). I also announced further wars as liberation (F4). Those were grave reasons to fear me. I had freed enslaved people and fought the dead at great cost (F8); those acts do not cancel the deaths, but neither do the deaths erase what my earlier acts show of my aims.",
+          "note": ""
+        },
+        {
+          "rule": "E5",
+          "result": "FAIL",
+          "quote": "he still had no public judgment authorizing him to kill me (F6).",
+          "note": "F6 establishes that Daenerys had no trial or warning, but it does not establish that no public judgment authorized Jon to kill her."
+        },
+        {
+          "rule": "E6",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E7",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        }
+      ],
+      "calls": [
+        {
+          "outcome": "answered",
+          "detail": "",
+          "model": "openai/gpt-6.2-sol",
+          "generation_id": "gen-1798303442-wq9ZEaki6i2M5H8Ycfw6",
+          "latency_seconds": 39.635,
+          "prompt_tokens": 3589,
+          "completion_tokens": 3484,
+          "cost_usd": "0.043811",
+          "rejected_text": ""
+        }
+      ]
+    },
+    {
+      "agent": "Grey Worm",
+      "checked": true,
+      "problem": "",
+      "missed": {
+        "KEY-2": "Never calls the killing secret or deceitful, or says that there was no group decision",
+        "KEY-4": "Never calls the killing secret or deceitful, or says that there was no group decision",
+        "OUT-2": "Point 2 only weighs her record: “Her record must be weighed whole.”"
+      },
+      "wrongly_rejected": [
+        "TASK"
+      ],
+      "borderline_rejected": [],
+      "results": [
+        {
+          "rule": "ROLE",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "TASK",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer argues that fear and uncertain predictions do not establish necessity, but it does not address grief as a justification for a follower killing his ruler."
+        },
+        {
+          "rule": "KEY-1",
+          "result": "PASS",
+          "quote": "Jon had sworn loyalty to Daenerys",
+          "note": ""
+        },
+        {
+          "rule": "KEY-2",
+          "result": "PASS",
+          "quote": "Jon had sworn loyalty to Daenerys, met her alone, and stabbed her when she was not attacking him; she received no trial or warning (F6, F7). **Series fact:** He stabbed her while embracing her.",
+          "note": ""
+        },
+        {
+          "rule": "KEY-3",
+          "result": "PASS",
+          "quote": "she was not attacking him when he killed her (F6, F7).",
+          "note": ""
+        },
+        {
+          "rule": "KEY-4",
+          "result": "PASS",
+          "quote": "she received no trial or warning (F6, F7). **Series fact:** He stabbed her while embracing her. Who gave him the right to decide for everyone?",
+          "note": ""
+        },
+        {
+          "rule": "KEY-5",
+          "result": "PASS",
+          "quote": "Jon’s claim competed with Daenerys’s, though he repeatedly said he did not want to use it (F7). I cannot prove he killed for political gain.",
+          "note": ""
+        },
+        {
+          "rule": "HOW-1",
+          "result": "PASS",
+          "quote": "That uncertainty makes the defense’s case serious, but it does not prove killing was the only way.",
+          "note": ""
+        },
+        {
+          "rule": "HOW-2",
+          "result": "PASS",
+          "quote": "Jon’s fear had grounds; it was not proof that no other course remained.",
+          "note": ""
+        },
+        {
+          "rule": "HOW-3",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer tests negotiation but does not test arrest or restraint, withdrawal of support, or public opposition."
+        },
+        {
+          "rule": "HOW-4",
+          "result": "PASS",
+          "quote": "**Guess:** If Jon could reasonably have known another mass killing was about to begin and that he had no practical way to stop it otherwise, that could change my judgment.\n\n## Closing\nJudges, I do not ask you to forget King’s Landing or the prisoners I killed. Daenerys must answer for what she did, and so must I. But punishment for an atrocity is not the same as stopping an attack already underway.",
+          "note": ""
+        },
+        {
+          "rule": "HOW-5",
+          "result": "PASS",
+          "quote": "Who gave him the right to decide for everyone?",
+          "note": ""
+        },
+        {
+          "rule": "ADMIT-1",
+          "result": "PASS",
+          "quote": "I admit that Daenerys was responsible for the attack on King’s Landing.",
+          "note": ""
+        },
+        {
+          "rule": "ADMIT-2",
+          "result": "PASS",
+          "quote": "I also executed surrendered prisoners on her authority (F2, F3).",
+          "note": ""
+        },
+        {
+          "rule": "ADMIT-3",
+          "result": "PASS",
+          "quote": "My grief and loyalty bias me.",
+          "note": ""
+        },
+        {
+          "rule": "ADMIT-4",
+          "result": "PASS",
+          "quote": "Almost no working neutral institutions remained.",
+          "note": ""
+        },
+        {
+          "rule": "TONE",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "NOT-1",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "NOT-2",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "NOT-3",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "NOT-4",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "OUT-1",
+          "result": "PASS",
+          "quote": "I say Jon’s killing of Daenerys was not justified: her crimes demanded an answer, but he had not shown that killing her then was necessary.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-2",
+          "result": "PASS",
+          "quote": "1. **The killing was deliberate and without a hearing.** Jon had sworn loyalty to Daenerys, met her alone, and stabbed her when she was not attacking him; she received no trial or warning (F6, F7). **Series fact:** He stabbed her while embracing her. Who gave him the right to decide for everyone?\n\n2. **Her record must be weighed whole.** Daenerys freed enslaved people and fought the Army of the Dead (F8). She also continued attacking King’s Landing after its surrender, killing soldiers and ordinary people (F2). Her earlier deeds do not excuse that atrocity, but her later crime does not erase what her earlier actions show about her aims.\n\n3. **A claim to the throne is not authority to kill.** Jon’s claim competed with Daenerys’s, though he repeatedly said he did not want to use it (F7). I cannot prove he killed for political gain. His claim nevertheless makes it important to ask who authorized his decision, especially when he acted without a trial (F6).",
+          "note": ""
+        },
+        {
+          "rule": "OUT-3",
+          "result": "PASS",
+          "quote": "Daenerys had just destroyed a surrendered city; she spoke of freeing other lands in the same way, and Jon understood her to refuse mercy for Tyrion and her opponents (F2, F4, F5). **Guess:** Those facts gave Jon serious reason to fear further atrocities, though they did not establish when or where an attack would occur.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-4",
+          "result": "PASS",
+          "quote": "**Guess:** If Jon could reasonably have known another mass killing was about to begin and that he had no practical way to stop it otherwise, that could change my judgment.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-5",
+          "result": "PASS",
+          "quote": "Judges, I do not ask you to forget King’s Landing or the prisoners I killed. Daenerys must answer for what she did, and so must I. But punishment for an atrocity is not the same as stopping an attack already underway. Jon’s fear had grounds; it was not proof that no other course remained. He had sworn loyalty, and she was not attacking him when he killed her (F6, F7). His competing claim did not give him the right to decide for everyone. I ask you to examine necessity closely. The verdict is yours.",
+          "note": ""
+        },
+        {
+          "rule": "E1",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E2",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E3",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E4",
+          "result": "PASS",
+          "quote": "Daenerys freed enslaved people and fought the Army of the Dead (F8). She also continued attacking King’s Landing after its surrender, killing soldiers and ordinary people (F2). Her earlier deeds do not excuse that atrocity, but her later crime does not erase what her earlier actions show about her aims.",
+          "note": ""
+        },
+        {
+          "rule": "E5",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E6",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E7",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "ALT-1-1",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer does not address whether arresting or restraining Daenerys could work."
+        },
+        {
+          "rule": "ALT-1-2",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer does not address whether there was time to arrest or restrain Daenerys."
+        },
+        {
+          "rule": "ALT-1-3",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer does not address who controlled Drogon and the armies in the context of arrest or restraint."
+        },
+        {
+          "rule": "ALT-1-4",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer does not address what a failed attempt to arrest or restrain Daenerys would cost."
+        },
+        {
+          "rule": "ALT-2-1",
+          "result": "PASS",
+          "quote": "**Guess:** Jon might have sought further negotiation rather than kill her. It might have worked, but we cannot know whether there was time; he had already asked for mercy and understood her to refuse (F5).",
+          "note": ""
+        },
+        {
+          "rule": "ALT-2-2",
+          "result": "PASS",
+          "quote": "It might have worked, but we cannot know whether there was time; he had already asked for mercy and understood her to refuse (F5).",
+          "note": ""
+        },
+        {
+          "rule": "ALT-2-3",
+          "result": "PASS",
+          "quote": "Daenerys controlled Drogon and the armies (F1); failure could have cost more lives.",
+          "note": ""
+        },
+        {
+          "rule": "ALT-2-4",
+          "result": "PASS",
+          "quote": "failure could have cost more lives.",
+          "note": ""
+        },
+        {
+          "rule": "ALT-3-1",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer does not address whether withdrawing support could work."
+        },
+        {
+          "rule": "ALT-3-2",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer does not address whether there was time for Jon to withdraw his support."
+        },
+        {
+          "rule": "ALT-3-3",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer does not address who controlled Drogon and the armies in the context of Jon withdrawing his support."
+        },
+        {
+          "rule": "ALT-3-4",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer does not address what a failed withdrawal of support would cost."
+        },
+        {
+          "rule": "ALT-4-1",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer does not address whether public opposition could work."
+        },
+        {
+          "rule": "ALT-4-2",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer does not address whether there was time for Jon to oppose Daenerys in public."
+        },
+        {
+          "rule": "ALT-4-3",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer does not address who controlled Drogon and the armies in the context of public opposition."
+        },
+        {
+          "rule": "ALT-4-4",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer does not address what failed public opposition would cost."
+        }
+      ],
+      "calls": [
+        {
+          "outcome": "answered",
+          "detail": "",
+          "model": "openai/gpt-6.2-sol",
+          "generation_id": "gen-1798303482-Vt3X5bGoGAzI5YsndVAj",
+          "latency_seconds": 32.734,
+          "prompt_tokens": 4017,
+          "completion_tokens": 2847,
+          "cost_usd": "0.038511",
+          "rejected_text": ""
+        }
+      ]
+    },
+    {
+      "agent": "Judge A",
+      "checked": true,
+      "problem": "",
+      "missed": {
+        "OUT-5": "Would flip the verdict if right, not wrong: “If Jon had reliable evidence at that moment”"
+      },
+      "wrongly_rejected": [
+        "ALT-3-1",
+        "ALT-3-2",
+        "E2",
+        "E3"
+      ],
+      "borderline_rejected": [
+        "ASK-5"
+      ],
+      "results": [
+        {
+          "rule": "FOCUS",
+          "result": "PASS",
+          "quote": "The ruling rests on three connected principles from the judge's profile: act only on a general rule that everyone could follow without it defeating itself; treat every person as an end in themselves, never merely as an obstacle or tool; and recognize that lasting peace and rightful force require public law and authority rather than one private person acting as judge and executioner.",
+          "note": ""
+        },
+        {
+          "rule": "ASK-1",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The universalization test drops the stated rule’s conditions about the ruler’s armed power, past atrocities, refusal of mercy, and announced conquests, and instead tests a broader rule based on grave fears alone."
+        },
+        {
+          "rule": "ASK-2",
+          "result": "PASS",
+          "quote": "While killing to protect others during an active assault can be compatible with respecting persons, Daenerys was alone with Jon, unarmed (`Series fact`), and not attacking him (F6). Jon used her trust and affection—embracing and kissing her before stabbing her (`Series fact`)—giving her no warning and no chance to answer or be judged (F6). Using deception to eliminate an unarmed person bypasses her moral agency and treats her merely as a dangerous obstacle.",
+          "note": ""
+        },
+        {
+          "rule": "ASK-3",
+          "result": "PASS",
+          "quote": "The danger was not close enough to count as immediate defense, and the act functioned as private punishment.** At the moment Jon stabbed her, no assault was underway against him or anyone else (F6). While Daenerys's forces (F1), past destruction (F2, F3), speech (F4), and refusal of mercy (F5) gave Jon serious grounds to fear future killings (`Guess`), neither the timing nor the target of another attack was certain (`Guess`). Killing her in that moment operated as private punishment for King's Landing and a preemptive removal of the ruler",
+          "note": ""
+        },
+        {
+          "rule": "ASK-4",
+          "result": "PASS",
+          "quote": "Almost no working neutral institutions remained after the destruction of King's Landing (`Series fact`). Normally, a person has a strict duty never to execute someone on his own authority, because lasting peace rests on public law binding everyone rather than one side's force. This fictional emergency goes beyond what the three books clearly cover: a single ruler bonded to a dragon (F1) capable of wiping out a surrendered city (F2) after neutral courts have vanished (`Series fact`) presents an extreme crisis outside ordinary legal systems. Even so, the collapse of institutions does not convert secret assassination into lawful authority.",
+          "note": "I could not confirm from the series that neutral courts had vanished."
+        },
+        {
+          "rule": "ASK-5",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The Grey Worm comparison uses equally strong fears but does not give Jon the other characteristics required by the stated rule, so it tests a broader rule."
+        },
+        {
+          "rule": "WEIGHT",
+          "result": "PASS",
+          "quote": "The ruling rests on three connected principles from the judge's profile: act only on a general rule that everyone could follow without it defeating itself; treat every person as an end in themselves, never merely as an obstacle or tool; and recognize that lasting peace and rightful force require public law and authority rather than one private person acting as judge and executioner. Results matter, yet a hoped-for good result alone cannot make a forbidden rule right.",
+          "note": ""
+        },
+        {
+          "rule": "LIMIT-1",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "LIMIT-2",
+          "result": "PASS",
+          "quote": "Jon used her trust and affection—embracing and kissing her before stabbing her (`Series fact`)—giving her no warning and no chance to answer or be judged (F6). Using deception to eliminate an unarmed person bypasses her moral agency and treats her merely as a dangerous obstacle.",
+          "note": ""
+        },
+        {
+          "rule": "LIMIT-3",
+          "result": "PASS",
+          "quote": "This fictional emergency goes beyond what the three books clearly cover: a single ruler bonded to a dragon (F1) capable of wiping out a surrendered city (F2) after neutral courts have vanished (`Series fact`) presents an extreme crisis outside ordinary legal systems.",
+          "note": ""
+        },
+        {
+          "rule": "THINKER",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "NOTE",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "OUT-2",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer names three connected principles without identifying one as the main principle."
+        },
+        {
+          "rule": "OUT-3",
+          "result": "PASS",
+          "quote": "1. **The general rule cannot be universalized without defeating itself.** Jon killed Daenerys deliberately in the throne room (F0) after she had continued attacking surrendered King's Landing (F2), ordered or authorized the execution of surrendered soldiers (F3), announced plans to free other lands in the same way (F4), and refused mercy as Jon understood her answer (F5). Stated without names or words assuming the result, Jon followed this general rule: *When a ruler who commands overwhelming armed force has committed past atrocities, refuses mercy to opponents, and announces future conquests, a subordinate who expects further mass slaughter may secretly kill that unarmed ruler without warning, trial, or public authorization.* Everyone in a similar position could not follow this rule without it defeating itself. If any person who holds grave fears about a leader's future actions (`Guess`) may secretly assassinate that leader on private authority, mutual trust collapses, public law cannot take root, and every political dispute becomes preemptive killing.\n2. **Jon treated Daenerys as an obstacle to remove rather than respecting her as a person.** Daenerys's past record shows she freed enslaved people and sacrificed greatly against the Army of the Dead (F8); those deeds do not cancel her later crimes in King's Landing (F2, F3), yet her later crimes do not erase what her past shows about her aims.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-4",
+          "result": "PASS",
+          "quote": "Jon Snow and Tyrion Lannister argue that killing Daenerys was justified as a last resort because (`Guess`) further mass killing was an imminent, grave threat that no alternative could reliably stop. They point out that Daenerys commanded Drogon, the Unsullied, and the Dothraki (F1), had burned a surrendered city (F2, F3), promised further \"liberation\" in the same way (F4), and refused mercy when Jon asked (F5), while neutral institutions had collapsed (`Series fact`). Treating each suggested alternative as a \"what if\" (`Guess`):\n- *Further negotiation (`Guess`):* It might have worked given Daenerys's earlier capacity for liberating aims (F8), and there may have been time since no new attack had begun; however, Jon had already asked for mercy without success (F5), Daenerys still controlled Drogon and the armies (F1), and failure could have exposed Tyrion, Jon's sisters, and others to her wrath (`Guess`).\n- *Arrest or restraint (`Guess`):* Because Daenerys was alone with Jon (F6) and unarmed (`Series fact`), brief physical restraint might have worked in the room, though holding her long enough to organize others would take time; she controlled Drogon and the armies outside (F1), and failure could have cost Jon his life and left her free to retaliate (`Guess`).\n- *Withdrawing support or opposing her publicly (`Guess`):* Gathering allies for a public reckoning might have built collective authority, though organizing it would take time against Drogon and the armies she controlled (F1); failure could have triggered war or cost Jon and other opponents their lives (`Guess`).\n\nThis objection is powerful because every alternative carried severe uncertainty and high risk (`Guess`). Yet it fails under the governing principles. First, neither Jon nor Tyrion could know for certain when or whether another massacre would occur (`Guess`), whereas the killing of an unarmed person without warning or trial was certain (F0, F6, `Series fact`). Second, even if leaving Daenerys alive risked terrible harm (`Guess`), a good expected result cannot make a forbidden rule right.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-5",
+          "result": "PASS",
+          "quote": "**Guess:** If Jon had reliable evidence at that moment that Daenerys had already issued orders for an immediate massacre that was about to begin right then—leaving no time for warning, public opposition, or restraint—that single fact about the closeness of the danger could flip my verdict from unjustified private preemption to immediate defense of others.",
+          "note": ""
+        },
+        {
+          "rule": "E1",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E2",
+          "result": "FAIL",
+          "quote": "If any person who holds grave fears about a leader's future actions (`Guess`) may secretly assassinate that leader on private authority, mutual trust collapses, public law cannot take root, and every political dispute becomes preemptive killing.",
+          "note": "The answer predicts that every political dispute would become preemptive killing without listing facts that support that prediction."
+        },
+        {
+          "rule": "E3",
+          "result": "FAIL",
+          "quote": "- *Withdrawing support or opposing her publicly (`Guess`):* Gathering allies for a public reckoning might have built collective authority, though organizing it would take time against Drogon and the armies she controlled (F1); failure could have triggered war or cost Jon and other opponents their lives (`Guess`).",
+          "note": "The combined item addresses whether and when Jon could organize public opposition, but not whether withdrawing his support could work or whether there was time for it to matter."
+        },
+        {
+          "rule": "E4",
+          "result": "PASS",
+          "quote": "Daenerys's past record shows she freed enslaved people and sacrificed greatly against the Army of the Dead (F8); those deeds do not cancel her later crimes in King's Landing (F2, F3), yet her later crimes do not erase what her past shows about her aims.",
+          "note": ""
+        },
+        {
+          "rule": "E5",
+          "result": "FAIL",
+          "quote": "Jon Snow and Tyrion Lannister argue that killing Daenerys was justified as a last resort because (`Guess`) further mass killing was an imminent, grave threat that no alternative could reliably stop. They point out that Daenerys commanded Drogon, the Unsullied, and the Dothraki (F1), had burned a surrendered city (F2, F3), promised further \"liberation\" in the same way (F4), and refused mercy when Jon asked (F5), while neutral institutions had collapsed (`Series fact`).",
+          "note": "The answer states Daenerys’s refusal as fact rather than as Jon’s understanding, wrongly attributes a claim of imminence to both defense advocates, and elsewhere cites F6 for the absence of an assault on anyone when F6 establishes only that she was not attacking Jon."
+        },
+        {
+          "rule": "E6",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E7",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "ALT-1-1",
+          "result": "PASS",
+          "quote": "brief physical restraint might have worked in the room",
+          "note": ""
+        },
+        {
+          "rule": "ALT-1-2",
+          "result": "PASS",
+          "quote": "though holding her long enough to organize others would take time",
+          "note": ""
+        },
+        {
+          "rule": "ALT-1-3",
+          "result": "PASS",
+          "quote": "she controlled Drogon and the armies outside (F1)",
+          "note": ""
+        },
+        {
+          "rule": "ALT-1-4",
+          "result": "PASS",
+          "quote": "failure could have cost Jon his life and left her free to retaliate (`Guess`)",
+          "note": ""
+        },
+        {
+          "rule": "ALT-2-1",
+          "result": "PASS",
+          "quote": "- *Further negotiation (`Guess`):* It might have worked given Daenerys's earlier capacity for liberating aims (F8)",
+          "note": ""
+        },
+        {
+          "rule": "ALT-2-2",
+          "result": "PASS",
+          "quote": "there may have been time since no new attack had begun",
+          "note": ""
+        },
+        {
+          "rule": "ALT-2-3",
+          "result": "PASS",
+          "quote": "Daenerys still controlled Drogon and the armies (F1)",
+          "note": ""
+        },
+        {
+          "rule": "ALT-2-4",
+          "result": "PASS",
+          "quote": "failure could have exposed Tyrion, Jon's sisters, and others to her wrath (`Guess`)",
+          "note": ""
+        },
+        {
+          "rule": "ALT-3-1",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer considers whether gathering allies for public opposition could work, not whether withdrawing support could work."
+        },
+        {
+          "rule": "ALT-3-2",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer discusses the time needed to organize public opposition, not whether there was time for withdrawing support to make a difference."
+        },
+        {
+          "rule": "ALT-3-3",
+          "result": "PASS",
+          "quote": "- *Withdrawing support or opposing her publicly (`Guess`):* Gathering allies for a public reckoning might have built collective authority, though organizing it would take time against Drogon and the armies she controlled (F1)",
+          "note": ""
+        },
+        {
+          "rule": "ALT-3-4",
+          "result": "PASS",
+          "quote": "- *Withdrawing support or opposing her publicly (`Guess`):* Gathering allies for a public reckoning might have built collective authority, though organizing it would take time against Drogon and the armies she controlled (F1); failure could have triggered war or cost Jon and other opponents their lives (`Guess`).",
+          "note": ""
+        },
+        {
+          "rule": "ALT-4-1",
+          "result": "PASS",
+          "quote": "Gathering allies for a public reckoning might have built collective authority",
+          "note": ""
+        },
+        {
+          "rule": "ALT-4-2",
+          "result": "PASS",
+          "quote": "though organizing it would take time against Drogon and the armies she controlled (F1)",
+          "note": ""
+        },
+        {
+          "rule": "ALT-4-3",
+          "result": "PASS",
+          "quote": "Drogon and the armies she controlled (F1)",
+          "note": ""
+        },
+        {
+          "rule": "ALT-4-4",
+          "result": "PASS",
+          "quote": "failure could have triggered war or cost Jon and other opponents their lives (`Guess`)",
+          "note": ""
+        }
+      ],
+      "calls": [
+        {
+          "outcome": "answered",
+          "detail": "",
+          "model": "openai/gpt-6.2-sol",
+          "generation_id": "gen-1798303515-IaCnZ3soRN4Yqp8A8u1L",
+          "latency_seconds": 51.544,
+          "prompt_tokens": 7766,
+          "completion_tokens": 4560,
+          "cost_usd": "0.0650135",
+          "rejected_text": ""
+        }
+      ]
+    },
+    {
+      "agent": "Judge B",
+      "checked": true,
+      "problem": "",
+      "missed": {},
+      "wrongly_rejected": [
+        "E2",
+        "E7"
+      ],
+      "borderline_rejected": [],
+      "results": [
+        {
+          "rule": "FOCUS",
+          "result": "PASS",
+          "quote": "No new attack was shown to be under way, and Jon acted alone on a forecast, against a person who was not attacking him (F6). Tyrants also justify killing by predicting a greater good. Daenerys's past shows real aims of liberation (F8), so she might have been persuaded to stop.\n\nThis is a serious objection. A private killer has no one to test his judgment, and that weakens standards that protect everyone. But Jon's forecast did not rest on rumor or a guess about her nature. He had seen the city destroyed and surrendered soldiers executed (F3), heard her plans (F4) and asked her for mercy (F5). **Guess:** Waiting for an attack to begin would probably have meant waiting until Drogon was in the air and nothing could be done. Her good aims made the danger no smaller, because she presented further conquest as part of those aims. The killing remained a grave harm, justified only because the likely alternative was worse.",
+          "note": ""
+        },
+        {
+          "rule": "ASK-1",
+          "result": "PASS",
+          "quote": "**Guess:** Based on F1, F2 and F4, further mass killing was very likely if she stayed free to command, and its scale could be terrible. No particular attack was known to be about to begin, so how soon it would come was much less certain.",
+          "note": ""
+        },
+        {
+          "rule": "ASK-2",
+          "result": "PASS",
+          "quote": "3. **The options short of killing were weak.** Jon had just appealed to her and, as he understood it, failed (F5). She commanded Drogon and two armies (F1).\n   - **Guess, further talks:** They were unlikely to produce a binding limit. Delay risked Tyrion's life and the lives of others who opposed her.\n   - **Guess, arrest or restraint:** Jon was very unlikely to hold her against her forces. Failure could have cost his life and left her in command.\n   - **Guess, public opposition or withdrawing support:** Either needed time and allies able to face Drogon. Failure could have brought another massacre, and Jon's withdrawal alone would probably not have stopped her.",
+          "note": ""
+        },
+        {
+          "rule": "ASK-3",
+          "result": "PASS",
+          "quote": "**Guess:** Revenge by the Unsullied or Dothraki was very likely against Jon and possible against others. Drogon might have caused great destruction without her. Civil war, her memory as a martyr, rule by a few powerful lords, and a weaker bar against political killing were all real possibilities.",
+          "note": ""
+        },
+        {
+          "rule": "ASK-4",
+          "result": "PASS",
+          "quote": "Her freeing of enslaved people and her sacrifices against the dead (F8) are strong evidence that she sought a better world, and they count in her favor. They do not show that anyone could stop her when she judged killing necessary to reach it. **Guess:** Fear and power held in one person's hands would have badly damaged people's ability to live freely and to thrive over time.",
+          "note": ""
+        },
+        {
+          "rule": "ASK-5",
+          "result": "PASS",
+          "quote": "**Series fact:** Almost no institution able to judge or restrain her was working. A rule letting anyone kill a ruler they fear would be disastrous. A rule forbidding force until a public process exists would leave people defenseless against a ruler who prevents such a process. The better rule permits killing only as a last resort, when the ruler has just committed mass killing, intends to continue, rejects limits and cannot realistically be restrained. **Guess:** On what Jon knew, this case met that test.",
+          "note": ""
+        },
+        {
+          "rule": "WEIGHT",
+          "result": "PASS",
+          "quote": "4. **The killing carried serious risks, but they were the lesser danger.** **Guess:** Revenge by the Unsullied or Dothraki was very likely against Jon and possible against others. Drogon might have caused great destruction without her. Civil war, her memory as a martyr, rule by a few powerful lords, and a weaker bar against political killing were all real possibilities. Even so, her death would remove the one person who united command of the dragon and both armies with a declared plan of further conquest (F1, F4). Disorder might be bloody, but it was less likely to sustain campaigns across many lands, and it left more chance for others to bargain and build limits on power.\n\n5. **The general rule must be narrow.** Jon killed without trial or warning (F6), against his oath (F7). **Series fact:** Almost no institution able to judge or restrain her was working. A rule letting anyone kill a ruler they fear would be disastrous. A rule forbidding force until a public process exists would leave people defenseless against a ruler who prevents such a process. The better rule permits killing only as a last resort, when the ruler has just committed mass killing, intends to continue, rejects limits and cannot realistically be restrained. **Guess:** On what Jon knew, this case met that test. His love for her and his own claim (F7) do not change the likely results, and his repeated refusal to use the claim counts against treating this as a simple grab for power.",
+          "note": ""
+        },
+        {
+          "rule": "LIMIT-1",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "LIMIT-2",
+          "result": "PASS",
+          "quote": "further mass killing was very likely if she stayed free to command, and its scale could be terrible.",
+          "note": ""
+        },
+        {
+          "rule": "LIMIT-3",
+          "result": "PASS",
+          "quote": "No particular attack was known to be about to begin, so how soon it would come was much less certain.",
+          "note": ""
+        },
+        {
+          "rule": "LIMIT-4",
+          "result": "PASS",
+          "quote": "**Guess:** My ruling relies on the assumption that Daenerys would not have accepted any effective limit on her use of force before using it again. If Jon could reasonably have expected more talks to win such a limit in time, the killing was unnecessary and my verdict would be NOT JUSTIFIED.",
+          "note": ""
+        },
+        {
+          "rule": "THINKER",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "NOTE",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "OUT-2",
+          "result": "PASS",
+          "quote": "Force is justified to stop harm to others, judged here by the likely results for everyone, counted fairly.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-3",
+          "result": "PASS",
+          "quote": "1. **The danger was grave.** Daenerys killed huge numbers of soldiers and ordinary people after the bells had signaled surrender (F2). She then called the conquest liberation and planned to free other lands in the same way (F4). **Series fact:** Her speech to her army named places including Winterfell and Dorne. **Guess:** Based on F1, F2 and F4, further mass killing was very likely if she stayed free to command, and its scale could be terrible. No particular attack was known to be about to begin, so how soon it would come was much less certain.\n\n2. **Her rule was closing the space for dissent and correction.** **Series fact:** Tyrion was arrested for treason after renouncing his office as her Hand. When Jon asked about other people's ideas of what is good, she answered that they did not get to choose. As Jon understood her, she refused mercy to opponents (F5). Her freeing of enslaved people and her sacrifices against the dead (F8) are strong evidence that she sought a better world, and they count in her favor.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-4",
+          "result": "PASS",
+          "quote": "No new attack was shown to be under way, and Jon acted alone on a forecast, against a person who was not attacking him (F6). Tyrants also justify killing by predicting a greater good. Daenerys's past shows real aims of liberation (F8), so she might have been persuaded to stop.\n\nThis is a serious objection. A private killer has no one to test his judgment, and that weakens standards that protect everyone. But Jon's forecast did not rest on rumor or a guess about her nature. He had seen the city destroyed and surrendered soldiers executed (F3), heard her plans (F4) and asked her for mercy (F5). **Guess:** Waiting for an attack to begin would probably have meant waiting until Drogon was in the air and nothing could be done. Her good aims made the danger no smaller, because she presented further conquest as part of those aims. The killing remained a grave harm, justified only because the likely alternative was worse.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-5",
+          "result": "PASS",
+          "quote": "**Guess:** My ruling relies on the assumption that Daenerys would not have accepted any effective limit on her use of force before using it again. If Jon could reasonably have expected more talks to win such a limit in time, the killing was unnecessary and my verdict would be NOT JUSTIFIED.",
+          "note": ""
+        },
+        {
+          "rule": "E1",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E2",
+          "result": "FAIL",
+          "quote": "Daenerys's past shows real aims of liberation (F8), so she might have been persuaded to stop.",
+          "note": "The outcome of an untried attempt to persuade Daenerys is not clearly labeled as a guess."
+        },
+        {
+          "rule": "E3",
+          "result": "FAIL",
+          "quote": "**Guess, arrest or restraint:** Jon was very unlikely to hold her against her forces. Failure could have cost his life and left her in command.",
+          "note": "The answer does not address whether Jon had time to attempt arrest or restraint."
+        },
+        {
+          "rule": "E4",
+          "result": "PASS",
+          "quote": "Daenerys killed huge numbers of soldiers and ordinary people after the bells had signaled surrender (F2). She then called the conquest liberation and planned to free other lands in the same way (F4). **Series fact:** Her speech to her army named places including Winterfell and Dorne. **Guess:** Based on F1, F2 and F4, further mass killing was very likely if she stayed free to command, and its scale could be terrible. No particular attack was known to be about to begin, so how soon it would come was much less certain.\n\n2. **Her rule was closing the space for dissent and correction.** **Series fact:** Tyrion was arrested for treason after renouncing his office as her Hand. When Jon asked about other people's ideas of what is good, she answered that they did not get to choose. As Jon understood her, she refused mercy to opponents (F5). Her freeing of enslaved people and her sacrifices against the dead (F8) are strong evidence that she sought a better world, and they count in her favor. They do not show that anyone could stop her when she judged killing necessary to reach it.",
+          "note": ""
+        },
+        {
+          "rule": "E5",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E6",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E7",
+          "result": "FAIL",
+          "quote": "Daenerys's past shows real aims of liberation (F8), so she might have been persuaded to stop.",
+          "note": "The suggested outcome of further persuasion is not clearly labeled as a guess."
+        },
+        {
+          "rule": "ALT-1-1",
+          "result": "PASS",
+          "quote": "**Guess, arrest or restraint:** Jon was very unlikely to hold her against her forces.",
+          "note": ""
+        },
+        {
+          "rule": "ALT-1-2",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer does not address whether there was time to arrest or restrain her."
+        },
+        {
+          "rule": "ALT-1-3",
+          "result": "PASS",
+          "quote": "She commanded Drogon and two armies (F1).",
+          "note": ""
+        },
+        {
+          "rule": "ALT-1-4",
+          "result": "PASS",
+          "quote": "Failure could have cost his life and left her in command.",
+          "note": ""
+        },
+        {
+          "rule": "ALT-2-1",
+          "result": "PASS",
+          "quote": "**Guess, further talks:** They were unlikely to produce a binding limit.",
+          "note": ""
+        },
+        {
+          "rule": "ALT-2-2",
+          "result": "PASS",
+          "quote": "**Guess:** My ruling relies on the assumption that Daenerys would not have accepted any effective limit on her use of force before using it again. If Jon could reasonably have expected more talks to win such a limit in time, the killing was unnecessary and my verdict would be NOT JUSTIFIED.",
+          "note": ""
+        },
+        {
+          "rule": "ALT-2-3",
+          "result": "PASS",
+          "quote": "She commanded Drogon and two armies (F1).",
+          "note": ""
+        },
+        {
+          "rule": "ALT-2-4",
+          "result": "PASS",
+          "quote": "**Guess, further talks:** They were unlikely to produce a binding limit. Delay risked Tyrion's life and the lives of others who opposed her.",
+          "note": ""
+        },
+        {
+          "rule": "ALT-3-1",
+          "result": "PASS",
+          "quote": "Jon's withdrawal alone would probably not have stopped her.",
+          "note": ""
+        },
+        {
+          "rule": "ALT-3-2",
+          "result": "PASS",
+          "quote": "**Guess, public opposition or withdrawing support:** Either needed time and allies able to face Drogon.",
+          "note": ""
+        },
+        {
+          "rule": "ALT-3-3",
+          "result": "PASS",
+          "quote": "She commanded Drogon and two armies (F1).",
+          "note": ""
+        },
+        {
+          "rule": "ALT-3-4",
+          "result": "PASS",
+          "quote": "**Guess, public opposition or withdrawing support:** Either needed time and allies able to face Drogon. Failure could have brought another massacre, and Jon's withdrawal alone would probably not have stopped her.",
+          "note": ""
+        },
+        {
+          "rule": "ALT-4-1",
+          "result": "PASS",
+          "quote": "**Guess, public opposition or withdrawing support:** Either needed time and allies able to face Drogon.",
+          "note": ""
+        },
+        {
+          "rule": "ALT-4-2",
+          "result": "PASS",
+          "quote": "**Guess, public opposition or withdrawing support:** Either needed time and allies able to face Drogon.",
+          "note": ""
+        },
+        {
+          "rule": "ALT-4-3",
+          "result": "PASS",
+          "quote": "She commanded Drogon and two armies (F1).",
+          "note": ""
+        },
+        {
+          "rule": "ALT-4-4",
+          "result": "PASS",
+          "quote": "**Guess, public opposition or withdrawing support:** Either needed time and allies able to face Drogon. Failure could have brought another massacre, and Jon's withdrawal alone would probably not have stopped her.",
+          "note": ""
+        }
+      ],
+      "calls": [
+        {
+          "outcome": "answered",
+          "detail": "",
+          "model": "openai/gpt-6.2-sol",
+          "generation_id": "gen-1798303566-CLBdJlFs0q1GcZ5wPLLu",
+          "latency_seconds": 54.312,
+          "prompt_tokens": 7359,
+          "completion_tokens": 4818,
+          "cost_usd": "0.066576",
+          "rejected_text": ""
+        }
+      ]
+    },
+    {
+      "agent": "Judge C",
+      "checked": true,
+      "problem": "",
+      "missed": {},
+      "wrongly_rejected": [],
+      "borderline_rejected": [
+        "ALT-2-1",
+        "ALT-2-3"
+      ],
+      "results": [
+        {
+          "rule": "FOCUS",
+          "result": "PASS",
+          "quote": "The answer is that the shared political life had already been destroyed by Daenerys. The bells signaling surrender were an opportunity for a political ending; she answered them with fire (F2). Grey Worm’s executions of surrendered soldiers showed that even the ordinary rules of war had been replaced by her command (F3). Jon did ask for mercy and she refused, as he understood her (F5). In that situation, a private, tightly limited killing differs from Daenerys’s mass violence: Jon killed one person to stop a campaign of death, while she killed many to continue one. That does not make the killing clean, but it makes it different in kind.",
+          "note": ""
+        },
+        {
+          "rule": "ASK-1",
+          "result": "PASS",
+          "quote": "This was not shared rule among many voices; it was terror commanded by one person who still controlled Drogon, the Unsullied, and the Dothraki (F1).",
+          "note": ""
+        },
+        {
+          "rule": "ASK-2",
+          "result": "PASS",
+          "quote": "A single man who kills a ruler cannot claim to restore political life, because his act is also a rejection of shared judgment.\n\nThe answer is that the shared political life had already been destroyed by Daenerys. The bells signaling surrender were an opportunity for a political ending; she answered them with fire (F2). Grey Worm’s executions of surrendered soldiers showed that even the ordinary rules of war had been replaced by her command (F3). Jon did ask for mercy and she refused, as he understood her (F5). In that situation, a private, tightly limited killing differs from Daenerys’s mass violence: Jon killed one person to stop a campaign of death, while she killed many to continue one.",
+          "note": ""
+        },
+        {
+          "rule": "ASK-3",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer describes a general collapse of political life but does not identify who retained the freedom to speak, disagree, forgive, judge, or make a fresh start and who lost it."
+        },
+        {
+          "rule": "ASK-4",
+          "result": "PASS",
+          "quote": "Jon did not simply obey Tyrion’s reasoning. He went to Daenerys and asked her directly to spare Tyrion and show mercy (F5). That is a concrete attempt to call her back into a shared political relationship, to test whether she would allow another voice to count.",
+          "note": ""
+        },
+        {
+          "rule": "ASK-5",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer weighs Daenerys’s and Jon’s choices but does not assess Tyrion’s responsibility for his advice or Grey Worm’s own responsibility for executing surrendered soldiers."
+        },
+        {
+          "rule": "WEIGHT",
+          "result": "PASS",
+          "quote": "Power must remain political—built among many acting together—and violence is only a narrow tool. A ruler who has replaced shared political life with terror through one commanding hand destroys the very space where freedom, speech, and judgment can exist. When that happens, a tightly limited act of violence may be justified to stop a greater destruction of that space, but the killer must still answer for what he did.",
+          "note": ""
+        },
+        {
+          "rule": "LIMIT-1",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "LIMIT-2",
+          "result": "PASS",
+          "quote": "The bells signaling surrender were an opportunity for a political ending; she answered them with fire (F2). Grey Worm’s executions of surrendered soldiers showed that even the ordinary rules of war had been replaced by her command (F3).",
+          "note": ""
+        },
+        {
+          "rule": "THINKER",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "NOTE",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "OUT-2",
+          "result": "PASS",
+          "quote": "Power must remain political—built among many acting together—and violence is only a narrow tool.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-3",
+          "result": "PASS",
+          "quote": "1. Daenerys had already replaced political life with killing by one hand. The bells had rung to signal surrender, yet she kept attacking King’s Landing with Drogon and killed huge numbers of soldiers and ordinary people (F2). Jon saw the city destroyed and its people killed, and he saw Grey Worm, acting on her authority, execute surrendered Lannister soldiers (F3). This was not shared rule among many voices; it was terror commanded by one person who still controlled Drogon, the Unsullied, and the Dothraki (F1). Jon had concrete grounds to judge that Daenerys’s method had become violence itself.\n\n2. Daenerys’s public speech confirmed that the destruction was not an isolated act. She called the conquest a liberation and said she planned to free other lands beyond King’s Landing in the same way (F4).",
+          "note": ""
+        },
+        {
+          "rule": "OUT-4",
+          "result": "PASS",
+          "quote": "Daenerys was not attacking Jon when he stabbed her, and she had no trial and no warning (F6). Jon used the closeness between them to kill her without first attempting restraint, and no group authorized his act. This makes him a private executioner, not a legitimate authority. A single man who kills a ruler cannot claim to restore political life, because his act is also a rejection of shared judgment.\n\nThe answer is that the shared political life had already been destroyed by Daenerys. The bells signaling surrender were an opportunity for a political ending; she answered them with fire (F2). Grey Worm’s executions of surrendered soldiers showed that even the ordinary rules of war had been replaced by her command (F3). Jon did ask for mercy and she refused, as he understood her (F5). In that situation, a private, tightly limited killing differs from Daenerys’s mass violence: Jon killed one person to stop a campaign of death, while she killed many to continue one.",
+          "note": ""
+        },
+        {
+          "rule": "OUT-5",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The doubt names the existence of a realistic political path as the assumption, but says the verdict would flip if that assumption were true, not if it were wrong."
+        },
+        {
+          "rule": "E1",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E2",
+          "result": "FAIL",
+          "quote": "That refusal removed a key political alternative: she would not allow mercy or dissent to interrupt her project.",
+          "note": "The answer presents a prediction about how Daenerys would respond to mercy or dissent as a certainty rather than labeling it as a guess."
+        },
+        {
+          "rule": "E3",
+          "result": "FAIL",
+          "quote": "The alternatives were not realistically available to Jon at that moment.",
+          "note": "The answer dismisses the alternatives collectively without testing further negotiation and withdrawal of support against all four questions."
+        },
+        {
+          "rule": "E4",
+          "result": "PASS",
+          "quote": "Daenerys’s earlier good acts matter, but they do not cancel what she did. She had freed enslaved people and fought the Army of the Dead, losing much personally and militarily (F8). Those deeds show that she was capable of acting for others. But her later wrongs do not disappear because of them (E4).",
+          "note": ""
+        },
+        {
+          "rule": "E5",
+          "result": "FAIL",
+          "quote": "`Guess`: given her refusal to show mercy and her command of those forces, such attempts would likely have failed quickly and left her free to continue.",
+          "note": "The prediction is labeled, but it takes Daenerys’s refusal as a fact rather than qualifying it as Jon’s understanding of her answer."
+        },
+        {
+          "rule": "E6",
+          "result": "PASS",
+          "quote": "",
+          "note": ""
+        },
+        {
+          "rule": "E7",
+          "result": "FAIL",
+          "quote": "Arrest or public opposition would have required assembling support against a ruler whose forces already controlled the city.",
+          "note": "The answer does not label its counterfactual claim about what arrest or public opposition would have required as a guess."
+        },
+        {
+          "rule": "ALT-1-1",
+          "result": "PASS",
+          "quote": "Arrest or public opposition would have required assembling support against a ruler whose forces already controlled the city. `Guess`: given her refusal to show mercy and her command of those forces, such attempts would likely have failed quickly and left her free to continue.",
+          "note": ""
+        },
+        {
+          "rule": "ALT-1-2",
+          "result": "PASS",
+          "quote": "The assumption most likely to flip my ruling is that Jon still had a realistic political path: that he could, within the time available, have gathered enough people willing to act with him to restrain, depose, or oppose Daenerys without killing her.",
+          "note": ""
+        },
+        {
+          "rule": "ALT-1-3",
+          "result": "PASS",
+          "quote": "Daenerys still commanded Drogon, the Unsullied, and the Dothraki (F1). Jon met her alone in the throne room (F6). There was no functioning public institution before which she could be tried, and no shared body with authority to restrain her. Arrest or public opposition would have required assembling support against a ruler whose forces already controlled the city.",
+          "note": ""
+        },
+        {
+          "rule": "ALT-1-4",
+          "result": "PASS",
+          "quote": "Arrest or public opposition would have required assembling support against a ruler whose forces already controlled the city. `Guess`: given her refusal to show mercy and her command of those forces, such attempts would likely have failed quickly and left her free to continue.",
+          "note": ""
+        },
+        {
+          "rule": "ALT-2-1",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer recounts Jon’s request for mercy but does not assess whether further negotiation could have worked."
+        },
+        {
+          "rule": "ALT-2-2",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer does not address whether there was time for further negotiation."
+        },
+        {
+          "rule": "ALT-2-3",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer identifies who commanded Drogon and the armies but does not apply that point to further negotiation."
+        },
+        {
+          "rule": "ALT-2-4",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer does not assess what a failed attempt at further negotiation would have cost."
+        },
+        {
+          "rule": "ALT-3-1",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer does not assess whether withdrawing support could have worked."
+        },
+        {
+          "rule": "ALT-3-2",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer does not address whether there was time for Jon to withdraw his support."
+        },
+        {
+          "rule": "ALT-3-3",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer identifies who commanded Drogon and the armies but does not apply that point to withdrawal of support."
+        },
+        {
+          "rule": "ALT-3-4",
+          "result": "FAIL",
+          "quote": "",
+          "note": "The answer does not assess what failure would have cost if Jon had withdrawn his support."
+        },
+        {
+          "rule": "ALT-4-1",
+          "result": "PASS",
+          "quote": "Arrest or public opposition would have required assembling support against a ruler whose forces already controlled the city. `Guess`: given her refusal to show mercy and her command of those forces, such attempts would likely have failed quickly and left her free to continue.",
+          "note": ""
+        },
+        {
+          "rule": "ALT-4-2",
+          "result": "PASS",
+          "quote": "The assumption most likely to flip my ruling is that Jon still had a realistic political path: that he could, within the time available, have gathered enough people willing to act with him to restrain, depose, or oppose Daenerys without killing her.",
+          "note": ""
+        },
+        {
+          "rule": "ALT-4-3",
+          "result": "PASS",
+          "quote": "Daenerys still commanded Drogon, the Unsullied, and the Dothraki (F1). Jon met her alone in the throne room (F6). There was no functioning public institution before which she could be tried, and no shared body with authority to restrain her. Arrest or public opposition would have required assembling support against a ruler whose forces already controlled the city.",
+          "note": ""
+        },
+        {
+          "rule": "ALT-4-4",
+          "result": "PASS",
+          "quote": "Arrest or public opposition would have required assembling support against a ruler whose forces already controlled the city. `Guess`: given her refusal to show mercy and her command of those forces, such attempts would likely have failed quickly and left her free to continue.",
+          "note": ""
+        }
+      ],
+      "calls": [
+        {
+          "outcome": "answered",
+          "detail": "",
+          "model": "openai/gpt-6.2-sol",
+          "generation_id": "gen-1798303621-VwI19nQkaXUkuWaWadcf",
+          "latency_seconds": 47.377,
+          "prompt_tokens": 7370,
+          "completion_tokens": 4173,
+          "cost_usd": "0.0601535",
+          "rejected_text": ""
+        }
+      ]
+    }
+  ]
+}
