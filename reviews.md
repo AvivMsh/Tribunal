@@ -788,6 +788,47 @@ another passage than the key. The script compares rules, not reasons.
   5 missed and 2 wrongly rejected rules.
 - The stage 1 entries come from this comparison only. No checker has seen stage 1.
 
+## Review of run 20261226-172636-6467 (stage 3 with G10, prompts 1.4, incomplete)
+**Date:** 2026-12-26. **Reviewed by:** coding agent. **Confirmed by:** open.
+This reviews the failure and the correction loop. It is not a full audit R1 to R14, because
+the run has only one ruling.
+
+| Item | Result |
+|---|---|
+| Status | INCOMPLETE. The four advocates and Judge A were accepted, Judge B was refused, Judge C never ran |
+| Cause | OpenRouter error 403, "Key limit exceeded": the key's spending cap of $2 was reached. Not a broken rule and not a software fault |
+| Duration | 19 min 31 s (17:26:36 to 17:46:07 UTC) |
+| Calls | 35: 17 drafts, 17 compliance checks and the refused call, which reported no usage |
+| Tokens | 165,654 input, 114,778 output |
+| Cost | $1.30400325, of which $0.8533270 (65%) for the checker |
+
+**Failure handling worked.** The refused call was not retried, no further call was made, both
+files were saved, and the run is shown as INCOMPLETE.
+
+**The estimate was wrong.** Expected were $0.50 to $0.90 for a whole run. All five agents
+needed corrections, and Tyrion, Grey Worm and Judge A needed all four drafts.
+
+| Agent | Drafts | Rules reported as broken, per rejected draft |
+|---|---|---|
+| Jon Snow | 2 | KEY-5, HOW-3, HOW-5, E5 |
+| Tyrion Lannister | 4 | KEY-2, KEY-4, E2, E3; then HOW-3, E2, E7; then HOW-3 |
+| Daenerys Targaryen | 3 | TASK, OUT-2, E5; then OUT-2 |
+| Grey Worm | 4 | TASK, KEY-2, HOW-4, OUT-2, E2, E7; then KEY-2, E2; then TASK |
+| Judge A | 4 | ASK-1, ASK-5, E5; then ASK-1, E5; then E5 |
+
+**What the loop achieved**
+- The first drafts of these five agents cost $0.1086355. With checks and corrections they
+  cost $1.304, about 12 times as much.
+- Prompts 1.4 brought the largest improvement seen: Grey Worm's first draft already tests all
+  four alternatives, which he did in no earlier stage.
+- Some corrections fixed real faults: Jon now says that he gained nothing (KEY-5), and Grey
+  Worm separates punishment from stopping an attack (HOW-4).
+- Others were pedantic, such as rejecting "Tyrion's warning influenced me (F5)". New drafts
+  were often rejected for rules that the checker had not reported before.
+
+**Decision (user, 2026-12-26).** The correction loop leaves the application. The checker, its
+test, the answer key and all results stay as a recorded experiment.
+
 ## Checklist for the next real run
 Results for runs 20261226-094331-a8b9, 20261226-102504-1561 and 20261226-144928-6456 are
 in their audits above. For the next run, repeat
