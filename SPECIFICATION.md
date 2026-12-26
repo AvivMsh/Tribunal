@@ -484,3 +484,9 @@ because hidden reasoning used up its length limit:
   the pack, but no known method makes a model follow all of them every time.
 - One final run, and at most one more if a fault must be fixed. No run is judged or repeated
   because of its verdicts.
+
+**Decided after the final stage 3 run** (2026-12-26):
+- Stage 3 is closed under this rule with run `20261226-180428-f5c1`. It broke no lecturer
+  requirement or automated gate, and no ruling mainly relies on an invented or false fact.
+- Its answers still break pack rules (X1 to X10 in `reviews.md`). They are published as known
+  limits of the models. No further paid run is planned.

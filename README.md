@@ -3,11 +3,20 @@
 Seven AI agents examine one hard decision from a well-known story and return
 three separate, reasoned verdicts. The verdicts are never combined.
 
-**Status:** the application works. Stage 1, with one model, and stage 2, with two, are
-technically successful but not fully compliant: their [reviews](reviews.md) list answers
-that still break the case's rules. Stage 3, with four models, is **not approved yet**:
-its first run had such faults too, and its second stopped at the spending cap. One final run
-is planned.
+**Status:** the application works, and all three stages, with one, two and four models, have
+complete real runs. The software met every requirement in those runs. The models did not
+follow every content rule of the case; see [Limitations](#limitations).
+
+## Where to find what
+| Course requirement | Where |
+|---|---|
+| Charge sheet written as a specification | [SPECIFICATION.md](SPECIFICATION.md); the sheet the agents receive is in [charge_sheet/](charge_sheet/trb-js-001.md) |
+| Seven versioned agent prompts | [prompts/](#agent-prompts) |
+| Protocol with three separate verdicts | [Final protocol](runs/20261226-180428-f5c1/protocol.md) |
+| Budget of tokens and cost | [Final budget](runs/20261226-180428-f5c1/budget.json) |
+| Progression from one model toward several | [Model progression](#model-progression) |
+| Verification gates and their results | [Verification](#verification) and [reviews.md](reviews.md) |
+| Context file for coding agents | [CLAUDE.md](CLAUDE.md) |
 
 ## The case
 TRB-JS-001: was Jon Snow justified in killing Daenerys Targaryen on purpose,
@@ -116,8 +125,8 @@ The page needs no sign-in: anyone who can open it can start a run, one at a time
 Never write the key in a file of this project.
 
 **Models.** Each file in `config/` names one OpenRouter model for each agent and a length
-limit. Any of the three stages can be run. The application is not tied to a provider: any text model on OpenRouter that
-accepts a length limit can be used. Weaker models may fail the format checks; the run is
+limit. Any of the three stages can be run. The application is not tied to a provider: any
+text model on OpenRouter that accepts a length limit can be used. Weaker models may fail the format checks; the run is
 then shown as INCOMPLETE.
 
 ## Model progression
@@ -133,6 +142,11 @@ cost so that stages can be compared. The plan is one model, then two, then four.
 | 2 | Two models: `openai/gpt-6.1-terra` for the advocates, `anthropic/claude-sonnet-5.6` for the judges, prompts 1.3 | [protocol](runs/20261226-102504-1561/protocol.md), [budget](runs/20261226-102504-1561/budget.json) | $0.256087 | Complete. The software passed; the [review](reviews.md) found 6 faults in the answers (Y1 to Y6), none of high severity, which stay open |
 | 3 (first run, not approved) | Four models: `openai/gpt-6.1-terra` for the advocates, `google/gemini-4-hydrogen` for Judge A, `anthropic/claude-sonnet-5.6` for Judge B, `deepseek/deepseek-v4-pro-0813` for Judge C, prompts 1.3 | [protocol](runs/20261226-144928-6456/protocol.md), [budget](runs/20261226-144928-6456/budget.json) | $0.15213781 | Complete. The software passed; the [review](reviews.md) found 9 faults in the answers (Z1 to Z9), none of high severity. Led to prompts 1.4 and an automated compliance check |
 | 3 (second run, incomplete) | Same models, prompts 1.4, with a checker model (`openai/gpt-6.2-sol`) and corrections | [protocol](runs/20261226-172636-6467/protocol.md), [budget](runs/20261226-172636-6467/budget.json) | $1.30400325 | Stopped at the API key's spending cap after 35 calls, with two rulings missing. 65% of the cost was the checker, so it was [removed](SPECIFICATION.md) from the application |
+| 3 (final run) | Same four models as the first run, prompts 1.4, no checker | [protocol](runs/20261226-180428-f5c1/protocol.md), [budget](runs/20261226-180428-f5c1/budget.json) | $0.20084111 | Complete, no retries. The software passed; the [review](reviews.md) found 10 faults in the answers (X1 to X10), none of high severity, published as known limits |
+
+More models did not by themselves give better answers. Stage 1 had faults of high severity;
+stages 2 and 3 had none. Each configuration ran only once or a few times, so this is an
+observation, not a measurement.
 
 ## Verification
 Nine automated gates, G1 to G9, check the charge sheet, agent isolation, answer formats,
@@ -142,10 +156,23 @@ above.
 
 They check form, not meaning. Five manual gates, M1 to M5, cover evidence, profiles,
 wording, model progression and the web page. A tenth, automated gate for meaning was tried
-and removed; section 8.6 of the specification reports what it achieved and cost. [SPECIFICATION.md](SPECIFICATION.md),
-section 7, defines every gate, and [reviews.md](reviews.md) records the results.
+and removed; section 8.6 of the specification reports what it achieved and cost.
+[SPECIFICATION.md](SPECIFICATION.md), section 7, defines every gate, and [reviews.md](reviews.md) records the results.
 
 ## Limitations
+- **Models do not follow every rule.** The prompts state all the case's rules, and code
+  enforces the format, but not the meaning. In the final run the audit found, among others:
+  - Judge C did not share blame among all the people its profile names, stated some guesses
+    as fact and used one remark about events after the killing.
+  - Judge A tested a wider rule than the one it stated, and credited an argument to the
+    wrong advocates.
+  - Judge B's rule asks more than its own test of the alternatives shows.
+  - Daenerys claimed that Jon saw something he did not. No judge relied on it.
+
+  The full list, X1 to X10, is in [reviews.md](reviews.md), with those of earlier runs.
+- The audits were done by a coding agent and confirmed by the project's author. They can
+  miss faults too.
+- The same configuration can give different answers, and different verdicts, each time.
 - The verdicts are model outputs in a fictional exercise, not legal or
   philosophical authority.
 

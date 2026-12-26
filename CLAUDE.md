@@ -1,19 +1,15 @@
 # Tribunal: context for coding agents
 
 ## Status
-- Phase: implementation. Steps 1 to 6 of the plan below are done.
-- Step 7, stage 1, is closed: technically successful, but not fully semantically
-  compliant. In run `20261226-094331-a8b9` (prompts 1.3) the software passed; the audit
-  in `reviews.md` leaves W1 to W14 open.
-- Step 8, stage 2, is closed the same way: run `20261226-102504-1561` leaves Y1 to Y6 open.
-- Step 8, stage 3, is **open**. Run `20261226-144928-6456` left Z1 to Z9. Run
-  `20261226-172636-6467`, with the compliance gate G10, stopped at the spending cap.
-- G10 is removed from the application and kept as an experiment (`SPECIFICATION.md`, section
-  8.6). Prompts stay at 1.4, and all three stages can run.
-- Now: one final stage 3 run, approved on 2026-12-26 with the key's cap at $3 and started by
-  the user. Then audit it in full and apply the closing rule (`SPECIFICATION.md`, section
-  11). No other paid call is approved.
-- After that: steps 9 and 10. Add no features.
+- Phase: step 9, final documents and publishing. Steps 1 to 8 are done.
+- All three stages are closed: technically successful, but not fully semantically
+  compliant. Open findings are in `reviews.md`: stage 1, run `20261226-094331-a8b9`, W1 to
+  W14; stage 2, run `20261226-102504-1561`, Y1 to Y6; stage 3, run `20261226-180428-f5c1`,
+  X1 to X10.
+- No further paid runs. Add no features. Prompts stay at 1.4.
+- Next, each on the user's explicit instruction: remove the private files from Git history,
+  create `main` and the public repository, then step 10. Rewriting history changes every
+  commit hash, so update the hashes cited in the documents afterwards.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
@@ -154,6 +150,7 @@ From the course assistant's guidance. These are not lecturer requirements.
 | 2026-12-26 | Stage 1 is recorded as technically successful but not fully semantically compliant. Stage 2 may start with W1 to W14 open | Three prompt versions did not stop these faults; stage 2 tests whether other models do. Relaxes the next rule for this step only |
 | 2026-12-26 | Stage 2 is recorded as technically successful but not fully semantically compliant. Stage 3 may start with Y1 to Y6 open | None undermines a ruling's main reasons. Relaxes the fix-every-violation rule for this step only |
 | 2026-12-26 | Stage 3 is not approved with Z1 to Z9. It closes only with a COMPLETE run, passing gates and an audit without violations | The user requires every lecturer and pack requirement to be met |
+| 2026-12-26 | Stage 3 is closed with run `20261226-180428-f5c1`; X1 to X10 are published as known model limits. No further paid runs | The run meets the closing rule below |
 | 2026-12-26 | G10 and its correction loop leave the application; checker, tests, key and results stay as an experiment | Reached the cap at $1.304 without completing a run; 65% of that was the checker |
 | 2026-12-26 | New closing rule for stage 3: COMPLETE, G1 to G9 pass, full audit. Must be fixed: a broken lecturer requirement or gate, or an invented or false fact that a ruling mainly relies on. Other faults are published as known model limits. One final run, at most one more | Replaces "an audit without violations" and "every violation is fixed". No method makes a model follow every rule every time |
 | 2026-12-26 | All three stages can be run again | Lets the lecturer repeat the progression. Replaces the record-only decision |
