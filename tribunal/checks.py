@@ -1,7 +1,7 @@
 """Checks the format of each agent's answer.
 
-The checks never depend on which verdict a judge reached. Whether the facts are
-accurate and the reasoning is sound is for the manual review.
+The checks never depend on which verdict a judge reached. Meaning is checked by the
+compliance gate (compliance.py) and the manual review.
 """
 
 import re
@@ -74,6 +74,8 @@ def check_judge(answer):
     for number, text in reasons:
         if not (_FACT.search(text) or _SERIES_FACT.search(text)):
             problems.append(f"reason {number} cites no fact (F0 to F8 or a Series fact)")
+    if OUR_TAGS.search(answer):
+        problems.append("the answer contains our input tags")
     if problems:
         raise FormatError(problems)
     return fields

@@ -5,8 +5,9 @@ three separate, reasoned verdicts. The verdicts are never combined.
 
 **Status:** the application works. Stage 1, with one model, and stage 2, with two, are
 technically successful but not fully compliant: their [reviews](reviews.md) list answers
-that still break the case's rules. Stage 3, with four models, is
-prepared but has not been run yet.
+that still break the case's rules. They stay as records. Stage 3, with four models, has run
+once and is **not approved** for the same reason. A new compliance gate now checks the
+meaning of every answer. It is tested offline only, not yet with real models.
 
 ## The case
 TRB-JS-001: was Jon Snow justified in killing Daenerys Targaryen on purpose,
@@ -48,7 +49,11 @@ the charge sheet and the four arguments, and none for another judge's ruling.
 1. Each advocate runs separately on the same charge sheet.
 2. Each judge runs separately on the charge sheet, all four arguments and the
    verdict format. No judge sees another judge's ruling.
-3. The run produces two files:
+3. Every answer is checked before it is accepted: its format by code, then its meaning by a
+   separate checker model, against the asset pack's rules for that agent. The checker only
+   reports broken rules. The agent that wrote the answer corrects it, up to three times.
+   The checker is a gate, not an eighth panel member, and has no say in a verdict.
+4. The run produces two files:
    - **Protocol:** the three reasoned verdicts, side by side and never combined
    - **Budget:** the run's actual token use and cost, by model and role
 
@@ -112,8 +117,9 @@ $env:OPENROUTER_API_KEY = Read-Host -MaskInput "OpenRouter key"
 The page needs no sign-in: anyone who can open it can start a run, one at a time.
 Never write the key in a file of this project.
 
-**Models.** Each file in `config/` names one OpenRouter model for each agent and a length
-limit. The application is not tied to a provider: any text model on OpenRouter that
+**Models.** Each file in `config/` names one OpenRouter model for each agent, one for the
+compliance check, and a length limit. The files for stages 1 and 2 name no checker: they
+are records and cannot start a run. The application is not tied to a provider: any text model on OpenRouter that
 accepts a length limit can be used. Weaker models may fail the format checks; the run is
 then shown as INCOMPLETE.
 
@@ -128,6 +134,7 @@ cost so that stages can be compared. The plan is one model, then two, then four.
 | 1 (incomplete run) | Same model, prompts 1.2 | [protocol](runs/20261226-091644-e0fd/protocol.md), [budget](runs/20261226-091644-e0fd/budget.json) | $0.0186495 | Grey Worm's answer reached the 8,000-token limit, so no judge ran. Led to prompts 1.3 and a limit of 16,000 |
 | 1 (final run) | Same model, prompts 1.3 | [protocol](runs/20261226-094331-a8b9/protocol.md), [budget](runs/20261226-094331-a8b9/budget.json) | $0.0203817 | Complete, no cut-off. The software passed; the [review](reviews.md) found 14 faults in the answers (W1 to W14), which stay open |
 | 2 | Two models: `openai/gpt-6.1-terra` for the advocates, `anthropic/claude-sonnet-5.6` for the judges, prompts 1.3 | [protocol](runs/20261226-102504-1561/protocol.md), [budget](runs/20261226-102504-1561/budget.json) | $0.256087 | Complete. The software passed; the [review](reviews.md) found 6 faults in the answers (Y1 to Y6), none of high severity, which stay open |
+| 3 (first run, not approved) | Four models: `openai/gpt-6.1-terra` for the advocates, `google/gemini-4-hydrogen` for Judge A, `anthropic/claude-sonnet-5.6` for Judge B, `deepseek/deepseek-v4-pro-0813` for Judge C, prompts 1.3 | [protocol](runs/20261226-144928-6456/protocol.md), [budget](runs/20261226-144928-6456/budget.json) | $0.15213781 | Complete. The software passed; the [review](reviews.md) found 9 faults in the answers (Z1 to Z9), none of high severity. Led to prompts 1.4 and the compliance gate |
 
 ## Verification
 Nine automated gates, G1 to G9, check the charge sheet, agent isolation, answer formats,
@@ -135,7 +142,9 @@ separate verdicts, budget, failure handling, repository and API. Most also run i
 the application on every run. Run all their tests, offline and free, with the command
 above.
 
-They check form, not meaning. Five manual gates, M1 to M5, cover evidence, profiles,
+They check form, not meaning. A tenth gate, G10, checks meaning with a model. Code makes
+sure that it covers every rule and quotes real passages, but the model can still be wrong.
+That is why five manual gates, M1 to M5, still cover evidence, profiles,
 wording, model progression and the web page. [SPECIFICATION.md](SPECIFICATION.md),
 section 7, defines every gate, and [reviews.md](reviews.md) records the results.
 

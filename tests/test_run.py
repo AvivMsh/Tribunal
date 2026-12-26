@@ -18,6 +18,7 @@ from tribunal.run import COMPLETE, INCOMPLETE, run_agents, start_run
 AGENTS = ADVOCATES + JUDGES
 IDS = [agent.id for agent in AGENTS]
 MODELS = {id: f"maker/{id}" for id in IDS}
+CHECKER = "maker/checker"
 USAGE = Usage(100, 20, 120, Decimal("0.001"))
 
 BUSY = Reply("rate limited", RETRY, detail="429: busy")
@@ -29,14 +30,39 @@ def answered(text):
     return Reply("answered", text=text, usage=USAGE)
 
 
-class FakeClient:
-    """Plays scripted replies per agent, then valid answers."""
+def report(text, failing=()):
+    """Answer a checker's input: every rule passes, except those named."""
+    answer = re.search(r"<answer>\n(.*)\n</answer>", text, re.DOTALL)[1]
+    quote = next(line for line in reversed(answer.split("\n")) if len(line.split()) > 2)
+    results = []
+    for rule, kind in re.findall(r"^- (\S+) \[(show|keep)\]", text, re.MULTILINE):
+        failed = rule in failing
+        needed = failed == (kind == "keep")
+        results.append({"rule": rule, "result": "FAIL" if failed else "PASS",
+                        "quote": quote if needed else "",
+                        "note": "CHECKER NOTE" if failed else ""})
+    return json.dumps({"results": results}, ensure_ascii=False)
 
-    def __init__(self, script=None):
+
+class FakeClient:
+    """Plays scripted replies per agent, then valid answers that meet every rule.
+
+    `checks` holds, per agent, the rules that each check reports as broken, or a Reply.
+    """
+
+    def __init__(self, script=None, checks=None):
         self.script = {id: list(replies) for id, replies in (script or {}).items()}
+        self.checks = {id: list(replies) for id, replies in (checks or {}).items()}
         self.inputs = []  # (agent id, model, text)
+        self.checked = []  # the same, for calls to the checker
 
     def call(self, model, text):
+        checked = re.search(r"^Check one answer from (.+?) \(", text, re.MULTILINE)
+        if checked:
+            id = next(a.id for a in AGENTS if a.name == checked[1])
+            self.checked.append((id, model, text))
+            planned = self.checks[id].pop(0) if self.checks.get(id) else ()
+            return planned if isinstance(planned, Reply) else answered(report(text, planned))
         name = re.search(r"^You are ([^,.]*?)(?:,| of the Tribunal)", text, re.MULTILINE)[1]
         agent = next(a for a in AGENTS if a.name == name)
         self.inputs.append((agent.id, model, text))
@@ -59,14 +85,16 @@ class RunCase(unittest.TestCase):
             storage, "_read_files",
             lambda folder: (files[folder / "protocol.md"], files[folder / "budget.json"])))
 
-    def play(self, script=None):
-        self.client = FakeClient(script)
+    def play(self, script=None, checks=None):
+        self.client = FakeClient(script, checks)
         self.waits = []
-        run = start_run(MODELS, "test", self.runs)
+        run = start_run(MODELS, CHECKER, "test", self.runs)
         run_agents(run, self.client, sleep=self.waits.append)
         # Holds for every run: each call is recorded once, in order.
-        self.assertEqual([(c.agent.id, c.requested_model) for c in run.calls],
-                         [(id, model) for id, model, _ in self.client.inputs])
+        for checking, made in ((False, self.client.inputs), (True, self.client.checked)):
+            self.assertEqual(
+                [(c.agent.id, c.requested_model) for c in run.calls if c.checking == checking],
+                [(id, model) for id, model, _ in made])
         # Every agent has an answer or a stated problem, never both or neither.
         self.assertEqual(sorted([*run.answers, *run.problems]), sorted(IDS))
         self.assertEqual(run.status, INCOMPLETE if run.problems else COMPLETE)
@@ -102,12 +130,13 @@ class NormalRun(RunCase):
 
         def call(model, text):
             reply = FakeClient.call(client, model, text)
-            events.append(("call", client.inputs[-1][0]))
+            if "# Required output\n\nReturn only this JSON" not in text:
+                events.append(("call", client.inputs[-1][0]))
             return reply
 
         client.call = call
         with mock.patch.object(run_module, "build_input", build):
-            run_agents(start_run(MODELS, "test", self.runs), client)
+            run_agents(start_run(MODELS, CHECKER, "test", self.runs), client)
         judges = [event for event in events if event[1].startswith("judge")]
         self.assertEqual([kind for kind, _ in judges], ["build"] * 3 + ["call"] * 3)
 
@@ -126,18 +155,20 @@ class DifferentProviders(RunCase):
 
         def post(url, headers, body, timeout):
             request = json.loads(body)
+            answers = len(fake.inputs)
             text = fake.call(request["model"], request["messages"][0]["content"]).text
             choice = {"finish_reason": "stop", "message": {"content": text}}
             # The answering model often has a longer name than the requested one.
             response = {"id": "gen-1", "model": request["model"] + "-20261201",
                         "choices": [choice], "usage": {"prompt_tokens": 9, "completion_tokens": 5,
                                                        "total_tokens": 14, "cost": 0.001}}
-            change = odd.pop(fake.inputs[-1][0], None)
+            asked = len(fake.inputs) > answers  # not a call to the checker
+            change = odd.pop(fake.inputs[-1][0], None) if asked else None
             if change:
                 change(response, choice)
             return 200, json.dumps(response).encode()
 
-        run = start_run(self.MODELS, "test", self.runs)
+        run = start_run(self.MODELS, "z-ai/glm-5.4", "test", self.runs)
         run_agents(run, OpenRouterClient("test-key-not-real", 1000, post=post), lambda s: None)
         return run
 
@@ -163,7 +194,7 @@ class DifferentProviders(RunCase):
         self.assertEqual(run.calls[0].reply.model, "anthropic/claude-haiku-5.5-20261201")
         protocol, budget = storage.read_run(run.folder)
         self.assertNotIn("majority", json.dumps(protocol).lower())
-        self.assertEqual(set(budget["totals"]["by_model"]), set(self.MODELS.values()))
+        self.assertEqual(set(budget["totals"]["by_model"]), {*self.MODELS.values(), "z-ai/glm-5.4"})
         self.assertEqual(budget["totals"]["run"]["calls_not_reporting"]["cost_usd"], 1)
 
     def test_all_tokens_spent_on_hidden_reasoning(self):
@@ -190,7 +221,7 @@ class Retries(RunCase):
     def test_invalid_format_is_retried_and_its_cost_kept(self):
         run = self.play({"judge-b": [answered("The killing was justified.")]})
         self.assertEqual(run.status, COMPLETE)
-        attempts = [c for c in run.calls if c.agent.id == "judge-b"]
+        attempts = [c for c in run.calls if c.agent.id == "judge-b" and not c.checking]
         self.assertEqual([c.outcome for c in attempts], ["invalid format", "answered"])
         self.assertEqual(attempts[0].reply.usage, USAGE)
         self.assertEqual(self.waits, [])
@@ -246,12 +277,15 @@ class BeforeAnyCall(RunCase):
     def test_bad_configuration(self):
         for models in ({}, MODELS | {"judge-a": ""}, MODELS | {"judge-d": "maker/x"}):
             with self.assertRaisesRegex(ValueError, "one model for each"):
-                start_run(models, "test", self.runs)
+                start_run(models, CHECKER, "test", self.runs)
+        for checker in (None, ""):
+            with self.assertRaisesRegex(ValueError, "compliance check"):
+                start_run(MODELS, checker, "test", self.runs)
 
     def test_changed_charge_sheet(self):
         with mock.patch.object(run_module, "load_charge_sheet", side_effect=InputError("changed")):
             with self.assertRaises(InputError):
-                start_run(MODELS, "test", self.runs)
+                start_run(MODELS, CHECKER, "test", self.runs)
 
 
 if __name__ == "__main__":

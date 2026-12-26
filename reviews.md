@@ -565,6 +565,51 @@ nothing. This needs the user's decision. (Rejected, see the decision above.)
 - The exact text sent to each agent. Rebuilt judges' inputs have almost equal lengths
   (24,124 to 24,212 characters), and the token counts leave no room for another ruling.
 
+## G10: compliance gate, offline results
+**Date:** 2026-12-26. **Checked by:** coding agent. **Confirmed by:** open.
+Everything here used simulated answers. **No real model has acted as the checker yet**, so
+nothing below shows that it recognizes a violation.
+
+**Rules compared with the asset pack.** A script compared every paragraph of the seven
+profiles, the required output, the note to the judges and the evidence rules in the Word
+document with the rules that the application derives.
+- Every paragraph that demands something is covered in the pack's wording.
+- Left out on purpose: Background, Values, Blind spots, the books table, "Your ruling"
+  (repeats the output format) and the verdict's two values (G4).
+- Nothing was found in the rules that is not in the prompts or the charge sheet. The
+  checker's instructions add readings of these rules; `SPECIFICATION.md`, section 8.6, lists
+  the three that needed a decision.
+
+| Agent | Rules |
+|---|---|
+| Jon Snow | 34 |
+| Tyrion Lannister | 35 |
+| Daenerys Targaryen | 31 |
+| Grey Worm | 49 |
+| Judge A | 39 |
+| Judge B | 40 |
+| Judge C | 38 |
+
+**Where each stage 3 violation is now checked**
+
+| ID | Rules |
+|---|---|
+| Z1 | Judge C: ASK-3, ASK-5 |
+| Z2 | E2, E5, E7 |
+| Z3 | Grey Worm: HOW-3, ALT-1 to ALT-4 |
+| Z4 | Judge A: E5, ASK-1 |
+| Z5 | Judges B and C: ALT-1 to ALT-4 |
+| Z6 | OUT-2 (main principle), OUT-5 (doubt) |
+| Z7 | E5, with the reading of F5 |
+| Z8 | Grey Worm: KEY-2, KEY-4. Jon: KEY-5 |
+| Z9 | OUT-2 (three points) |
+
+**Broken on purpose, and caught:** a skipped, repeated, unknown or reordered rule; an
+invented, shortened or one-word quote; a missing quote or note; a report that is not JSON; a
+checker that fails or has no credit; another judge's ruling offered to the checker; an
+answer that tries to add tags; an answer that stays wrong through four drafts; a protocol
+that shows an accepted answer with a failed or missing check.
+
 ## Checklist for the next real run
 Results for runs 20261226-094331-a8b9, 20261226-102504-1561 and 20261226-144928-6456 are
 in their audits above. For the next run, repeat

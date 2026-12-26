@@ -101,7 +101,7 @@ class PromptGate(unittest.TestCase):
         original = (inputs.PROMPTS / "jon-snow.md").read_text(encoding="utf-8")
         with tempfile.TemporaryDirectory() as folder:
             for old, new in [
-                ("version: 1.3\n", ""),
+                ("version: 1.4\n", ""),
                 ("agent: Jon Snow\n", "agent: Grey Worm\n"),
                 ("---\nagent", "agent"),
             ]:
@@ -140,7 +140,7 @@ class SecretsGate(unittest.TestCase):
 class ModelNeutral(unittest.TestCase):
     def test_only_the_configuration_names_a_model_or_provider(self):
         names = re.compile(r"claude|haiku|sonnet|\bopus|anthropic|openai|\bgpt|gemini|deepseek", re.I)
-        files = [p for folder in ("tribunal", "prompts", "web")
+        files = [p for folder in ("tribunal", "prompts", "gate", "web")
                  for p in (ROOT / folder).iterdir() if p.is_file()]
         self.assertGreater(len(files), 15)
         for path in files:

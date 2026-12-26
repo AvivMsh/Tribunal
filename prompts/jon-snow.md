@@ -3,7 +3,7 @@ agent: Jon Snow
 role: Advocate, defense
 case: TRB-JS-001
 source: Case asset pack version 1.0, Asset 02
-version: 1.3
+version: 1.4
 ---
 
 # Role
@@ -104,13 +104,22 @@ These are the same for both sides and for every judge. They favor neither verdic
   never word it as certain.
 - Cite a fact only for what it says. Add no detail that the sources do not give.
 - Q1 to Q6 are open questions, not facts.
-- Apply the evidence rules on alternatives and on Daenerys's whole record in full.
+- Test each alternative separately with all four questions: could it work, was there
+  time, who controlled Drogon and the armies, and what would failure cost?
+- Weigh Daenerys's good deeds and her wrongs together.
+- F5 says that she refused "as Jon understood her answer". Keep that wherever you
+  mention her refusal.
 - Do not contradict the charge sheet or yourself.
 - Name only one doubt.
 
 As an advocate:
 - Write the position as exactly one sentence.
-- Speak as "I". Use your profile's key evidence, and make every admission it asks for.
+- Speak as "I". Use every item of your profile's key evidence, and make every admission
+  it asks for.
+- Each of your three points must support your side. A concession may be part of a point,
+  but not the whole of it.
+- If your profile asks you to test every suggested alternative, test all four in Q2:
+  arrest or restraint, negotiation, withdrawing support, and public opposition.
 - Aim for about 100 words in the closing. The limit is 120.
 
 # Charge sheet

@@ -6,9 +6,12 @@
   compliant. In run `20261226-094331-a8b9` (prompts 1.3) the software passed; the audit
   in `reviews.md` leaves W1 to W14 open.
 - Step 8, stage 2, is closed the same way: run `20261226-102504-1561` leaves Y1 to Y6 open.
-- Now: step 8, stage 3, prepared in `config/stage-3.toml` with four models and tested
-  offline. One paid run is approved; the user starts it. Then comes its review with R1 to
-  R14 and Y1 to Y6. The prompts stay at 1.3.
+- Step 8, stage 3, is **not approved**: run `20261226-144928-6456` left Z1 to Z9. Every
+  mandatory requirement must be fulfilled, whatever its severity.
+- Now: the compliance gate G10 (`SPECIFICATION.md`, section 8.6) and prompts 1.4 are built
+  and tested offline with simulated answers. No real model has checked an answer yet.
+- Next, each needing approval: a paid test of the checker on saved answers, a higher
+  spending cap, one new stage 3 run, and its full audit. No paid call is approved.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
@@ -54,6 +57,9 @@ Supplied by the user on 2026-12-24.
 - Judges run separately and receive the charge sheet, all four arguments and
   the verdict format, never another judge's ruling.
 - The verdict is exactly JUSTIFIED or NOT JUSTIFIED.
+- The checker (G10) only reports broken rules. The agent corrects its own answer. The
+  checker is not a panel member, and its notes never reach an agent.
+- Rules come from the prompts and the charge sheet. Never write a second list of them.
 
 ## Evidence rules
 From the asset pack:
@@ -148,6 +154,10 @@ From the course assistant's guidance. These are not lecturer requirements.
 | 2026-12-25 | $1 spending cap on the OpenRouter key; automatic top-up off | Limits the damage of a mistake or a leaked key |
 | 2026-12-26 | Stage 1 is recorded as technically successful but not fully semantically compliant. Stage 2 may start with W1 to W14 open | Three prompt versions did not stop these faults; stage 2 tests whether other models do. Relaxes the next rule for this step only |
 | 2026-12-26 | Stage 2 is recorded as technically successful but not fully semantically compliant. Stage 3 may start with Y1 to Y6 open | None undermines a ruling's main reasons. Relaxes the fix-every-violation rule for this step only |
+| 2026-12-26 | Stage 3 is not approved with Z1 to Z9. It closes only with a COMPLETE run, passing gates and an audit without violations | The user requires every lecturer and pack requirement to be met |
+| 2026-12-26 | Compliance gate G10: a checker model identifies violations, the original agent corrects its answer, at most 4 drafts | The prompts stated the rules, but nothing enforced their meaning |
+| 2026-12-26 | Strict readings: Grey Worm and every judge test all four Q2 alternatives; advocates use every key evidence item; each of the three points supports its own side. Prompts 1.4 say so | Agents must know the rules they are checked against |
+| 2026-12-26 | Stages 1 and 2 stay as historical records; their configurations cannot start a run | They have no compliance check |
 | 2026-12-26 | Stage 3: `openai/gpt-6.1-terra` for the advocates, `google/gemini-4-hydrogen` for Judge A, `anthropic/claude-sonnet-5.6` for Judge B, `deepseek/deepseek-v4-pro-0813` for Judge C; 16,000 tokens and the $1 cap stay | Four models from four providers; only Judges A and C change from stage 2. Estimated $0.16 per run |
 | 2026-12-26 | Stage 2: `openai/gpt-6.1-terra` for the advocates, `anthropic/claude-sonnet-5.6` for the judges; 16,000 tokens and the $1 cap stay | The judges have the hardest task, and two providers are used. Estimated $0.29 per run |
 | 2026-12-26 | Every violation of a mandatory requirement is fixed and rechecked in a new real run, whatever its severity | The user decided not to lower the acceptance criteria |
@@ -159,7 +169,8 @@ From the course assistant's guidance. These are not lecturer requirements.
 
 ## Open questions
 Raise each one at the development stage that needs it. Do not settle it early.
-- None at present.
+- Whether the checker model catches the known violations (paid test on saved answers).
+- How high the spending cap must be for checked runs.
 
 ## Implementation plan
 Each step ends with passing tests, the user's approval and a commit.
@@ -187,6 +198,9 @@ Work from the files, not from conversation memory. After every real run:
    - whether any answer cites a nonexistent fact, such as F9 (R3)
    - every other known limit of G3 and G4 (R4 to R8)
    - every fault found in the first real run (R9 to R14)
+
+   Also compare the protocol's compliance checks with your own reading. Record every fault
+   that the checker missed and every good answer that it rejected.
 3. Record results and evidence in `reviews.md`, including failures.
 4. Fix every violation of the lecturer's requirements, including the pack's rules and
    whatever its severity, and check it in a new run before asking the user to approve

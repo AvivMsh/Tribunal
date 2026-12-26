@@ -48,7 +48,9 @@ JUDGES = (
 )
 
 _SLOT = re.compile(r"\{\{(\w+)\}\}")
-OUR_TAGS = re.compile(r"<\s*/?\s*(?:argument|charge_sheet)\b", re.IGNORECASE)
+OUR_TAGS = re.compile(
+    r"<\s*/?\s*(?:argument|charge_sheet|answer|draft|broken_rules)\b", re.IGNORECASE
+)
 _SHEET_BLOCK = re.compile(r"<charge_sheet>\n(.*?)\n</charge_sheet>", re.DOTALL)
 _ARGUMENT_BLOCK = re.compile(
     r'<argument advocate="([^"]*)" side="([^"]*)">\n(.*?)\n</argument>', re.DOTALL
@@ -119,17 +121,20 @@ def check_isolation(agent, text, prompt, charge_sheet, arguments):
 
     It reads the finished text instead of trusting how it was built.
     """
+    check_blocks(agent, text, charge_sheet, arguments)
+    if _without_material(text) != _without_material(prompt.body):
+        raise InputError(f"{agent.id}: the input holds text from outside the prompt.")
+
+
+def check_blocks(agent, text, charge_sheet, arguments):
+    """Stop unless a text holds the charge sheet once and only the allowed arguments."""
     if _SHEET_BLOCK.findall(text) != [charge_sheet]:
         raise InputError(f"{agent.id}: the input must hold the charge sheet once, unchanged.")
-
     expected = []
     if agent.is_judge:
         expected = [(a.name, a.side, arguments.get(a.id)) for a in ADVOCATES]
     if _ARGUMENT_BLOCK.findall(text) != expected:
         raise InputError(f"{agent.id}: the input holds the wrong arguments.")
-
-    if _without_material(text) != _without_material(prompt.body):
-        raise InputError(f"{agent.id}: the input holds text from outside the prompt.")
 
 
 def _without_material(text):

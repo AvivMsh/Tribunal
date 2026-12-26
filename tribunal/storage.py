@@ -13,6 +13,7 @@ import time
 from decimal import Decimal
 
 from tribunal.checks import ADVOCATE_FIELDS, JUDGE_FIELDS, VERDICTS
+from tribunal.compliance import FAIL, PASS
 from tribunal.inputs import ADVOCATES, CASE_ID, JUDGES, ROOT
 
 RUNS = ROOT / "runs"
@@ -25,6 +26,15 @@ RECORD = ("Run ID", "Case", "Status", "Configuration", "Started (UTC)", "Finishe
 AGENT_COLUMNS = ("Agent", "Role", "Requested model", "Answering model", "Prompt version",
                  "Result")
 REJECTED_COLUMNS = ("Agent", "Attempt", "Why it was rejected", "Rejected text, not used")
+CHECKER_FIELDS = ("Requested model", "Answering model", "Instructions version",
+                  "Correction request version")
+CHECK_COLUMNS = ("Agent", "Attempt", "Rule", "Requirement", "Result", "Passage",
+                 "Checker's note")
+CHECKS_NOTE = (
+    "A checker model compared every answer with the case pack's rules for its author. It is "
+    "a gate, not a member of the panel. It reports broken rules only, has no view on the "
+    "verdict and can be wrong. Each agent corrected its own answer."
+)
 RULINGS_NOTE = "Each judge ruled separately. The rulings are never combined."
 REJECTED_NOTE = (
     "These answers failed a check or were cut off, and are kept only for review. They are "
@@ -112,7 +122,7 @@ def protocol_data(run):
     """Return everything the protocol shows."""
     agents = []
     for agent in ADVOCATES + JUDGES:
-        models = [call.reply.model for call in run.calls if call.agent == agent]
+        models = [c.reply.model for c in run.calls if c.agent == agent and not c.checking]
         result = VALID if agent.id in run.answers else run.problems.get(agent.id, PENDING)
         agents.append(dict(zip(AGENT_COLUMNS, (
             agent.name, agent.role, run.models[agent.id],
@@ -137,7 +147,25 @@ def protocol_data(run):
                 call.reply.text.strip(),
             )))
             for call in run.calls
-            if call.outcome != "answered" and call.reply.text.strip()
+            if call.outcome != "answered" and call.reply.text.strip() and not call.checking
+        ],
+        "checks": _checks_data(run),
+    }
+
+
+def _checks_data(run):
+    models = [call.reply.model for call in run.calls if call.checking]
+    return {
+        "checker": dict(zip(CHECKER_FIELDS, (
+            run.checker, (models[-1] if models else None) or "not reported",
+            run.gate.version, run.gate.correction_version,
+        ))),
+        "results": [
+            dict(zip(CHECK_COLUMNS, (
+                check.agent.name, str(check.attempt), r.rule.id,
+                f"{r.rule.source}: {r.rule.text}", PASS if r.passed else FAIL, r.quote, r.note,
+            )))
+            for check in run.checks for r in check.results
         ],
     }
 
@@ -166,6 +194,11 @@ def render_protocol(data):
     if data["rejected"]:
         parts += [_REJECTED_HEADING, REJECTED_NOTE,
                   _table(REJECTED_COLUMNS, (row.values() for row in data["rejected"]))]
+    checks = data["checks"]
+    if checks:  # runs made before this gate existed have none
+        parts += [_CHECKS_HEADING, CHECKS_NOTE,
+                  _table(("Checker", "Record"), checks["checker"].items()),
+                  "### Results", _table(CHECK_COLUMNS, (r.values() for r in checks["results"]))]
     return "\n\n".join(parts) + "\n"
 
 
@@ -214,6 +247,15 @@ def read_protocol(text):
         note, _, table = body.partition("\n\n")
         _expect(note, REJECTED_NOTE)
         rejected = _read_table(table, REJECTED_COLUMNS)
+    checks = None
+    if (body := take(_CHECKS_HEADING, optional=True)) is not None:
+        note, _, table = body.partition("\n\n")
+        _expect(note, CHECKS_NOTE)
+        rows = _read_table(table, ("Checker", "Record"))
+        if tuple(row["Checker"] for row in rows) != CHECKER_FIELDS:
+            raise StorageError("The protocol's record of the checker is not valid.")
+        checks = {"checker": {row["Checker"]: row["Record"] for row in rows},
+                  "results": _read_table(take("### Results"), CHECK_COLUMNS)}
     if sections:
         raise StorageError(f"The protocol has an undefined section: {sections[0][0]!r}.")
 
@@ -221,13 +263,24 @@ def read_protocol(text):
     for row in agents:
         if (row["Result"] == VALID) != (answered[row["Agent"]] is not None):
             raise StorageError(f"The protocol contradicts itself about {row['Agent']}.")
+        if checks and answered[row["Agent"]]:
+            _expect_passed(row["Agent"], checks["results"])
     if record["Status"] == COMPLETE and not all(answered.values()):
         raise StorageError("The protocol is marked COMPLETE but an answer is missing.")
     return {"record": record, "agents": agents, "arguments": arguments,
-            "rulings": rulings, "rejected": rejected}
+            "rulings": rulings, "rejected": rejected, "checks": checks}
+
+
+def _expect_passed(name, results):
+    """Stop unless the last check of an accepted answer found no broken rule (G10)."""
+    own = [row for row in results if row["Agent"] == name]
+    last = [row["Result"] for row in own if row["Attempt"] == own[-1]["Attempt"]]
+    if not last or set(last) != {PASS}:
+        raise StorageError(f"The answer of {name} was accepted without passing its check.")
 
 
 _REJECTED_HEADING = "## Rejected answers (not valid, not used)"
+_CHECKS_HEADING = "## Compliance checks"
 _RULING_COLUMNS = ("Field",) + tuple(
     f"{judge.name}: {judge.role.removeprefix('Judge, ')}" for judge in JUDGES
 )
@@ -329,8 +382,11 @@ def read_budget(text):
 
 def _call_entry(number, call):
     reply, usage = call.reply, call.reply.usage
+    name, role = call.agent.name, "judge" if call.agent.is_judge else "advocate"
+    if call.checking:  # so that the panel's own use and cost stay separate
+        name, role = f"Compliance check of {name}", "compliance check"
     return dict(zip(_CALL_KEYS, (
-        number, call.agent.name, "judge" if call.agent.is_judge else "advocate",
+        number, name, role,
         call.attempt, call.requested_model, reply.model, reply.generation_id,
         call.outcome, call.detail, reply.latency,
         usage.prompt_tokens, usage.completion_tokens, usage.total_tokens,

@@ -51,7 +51,8 @@ function showModels() {
   const chosen = configurations.find((c) => c.id === $("configuration").value);
   $("models").hidden = !chosen;
   if (chosen) {
-    $("models").lastElementChild.replaceChildren(table(["Agent", "Model"], Object.entries(chosen.models)));
+    $("models").lastElementChild.replaceChildren(table(["Agent", "Model"], [
+      ...Object.entries(chosen.models), ["Compliance check (not a panel member)", chosen.checker || "none"]]));
   }
 }
 
@@ -59,15 +60,19 @@ async function loadConfigurations() {
   const data = await api("configs");
   configurations = data.configurations;
   $("configuration").replaceChildren(...configurations.map((c) => {
-    const option = el("option", c.title);
+    // Without a compliance check a configuration is a record of an earlier stage.
+    const option = el("option", c.title + (c.checker ? "" : " (record only)"));
     option.value = c.id;
+    option.disabled = !c.checker;
     return option;
   }));
+  const ready = configurations.find((c) => c.checker);
+  if (ready) $("configuration").value = ready.id;
   showModels();
 
   const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
   let problem = "";
-  if (!configurations.length) problem = "No model configuration exists yet.";
+  if (!ready) problem = "No model configuration can be run yet.";
   else if (!data.key_set) problem = "No OpenRouter API key is set on the server.";
   else if (location.protocol !== "https:" && !local) problem = "Open this page over HTTPS to start a run.";
   $("start-button").disabled = Boolean(problem);
@@ -155,7 +160,7 @@ function downloads(id) {
 function showRun({ id, running, protocol, budget }) {
   const open = new Set([...document.querySelectorAll("#run-content details[open] > summary")]
     .map((summary) => summary.textContent));
-  const { record, agents, rejected } = protocol;
+  const { record, agents, rejected, checks } = protocol;
   const done = agents.filter((agent) => agent.Result === "valid answer").length;
   let status = `${record.Status}: ${done} of 7 agents gave a valid answer.`;
   if (running) status = `RUNNING: ${done} of 7 agents have answered.`;
@@ -182,6 +187,12 @@ function showRun({ id, running, protocol, budget }) {
       el("p", "Kept only for review. These are not arguments or rulings of this Tribunal, and any verdict inside them does not count."),
       table(Object.keys(rejected[0]), rejected.map((row) => Object.values(row))),
     ], "rejected"));
+  }
+  if (checks && checks.results.length) {
+    parts.push(folded("Compliance checks", [
+      el("p", "A checker model compared every answer with the case pack's rules for its author. It is a gate, not a member of the panel, has no view on the verdict and can be wrong."),
+      table(Object.keys(checks.results[0]), checks.results.map((row) => Object.values(row))),
+    ]));
   }
   $("run-content").replaceChildren(...parts);
   for (const details of document.querySelectorAll("#run-content details")) {
