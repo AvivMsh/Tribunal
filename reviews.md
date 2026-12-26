@@ -47,7 +47,8 @@ reason, and what was found. Never edit the run's files to make an item pass.
 | Run ID | Date | Reviewer | Violations found | Action taken |
 |---|---|---|---|---|
 | 20261225-173354-1df4 | 2026-12-26 | Coding agent; confirmed by Aviv Moshe | V1 to V17 below | Prompts 1.2 and stricter G3 and G4 |
-| 20261226-091644-e0fd | 2026-12-26 | Coding agent | Not fully audited: INCOMPLETE, no rulings. See below | Prompts 1.3 and a 16,000-token limit, prepared offline; a new run is needed |
+| 20261226-091644-e0fd | 2026-12-26 | Coding agent | Not fully audited: INCOMPLETE, no rulings. See below | Prompts 1.3 and a 16,000-token limit, prepared offline |
+| 20261226-094331-a8b9 | 2026-12-26 | Coding agent; confirmed by Aviv Moshe | W1 to W14 below, all open | Stage 2 may start with them open |
 
 ## Audit of run 20261225-173354-1df4 (stage 1)
 **Date:** 2026-12-26. **Auditor:** coding agent. **Confirmed by:** Aviv Moshe.
@@ -206,8 +207,106 @@ agent is not saved, though it can be rebuilt from the commit.
   of C1 are all still covered, here or by the evidence rules in the same prompt. The
   limit is now 16,000 tokens.
 
+## Audit of run 20261226-094331-a8b9 (stage 1, prompts 1.3)
+**Date:** 2026-12-26. **Auditor:** coding agent. **Confirmed by:** Aviv Moshe.
+**Conclusion:** the software met every requirement of the lecturer's website text that
+applies to one run. Several answers still break the asset pack's rules, so M1 and M2 did
+not pass and stage 1 cannot be approved under the rule recorded on 2026-12-26.
+**Decision (Aviv Moshe, 2026-12-26):** stage 1 is recorded as technically successful but
+not fully semantically compliant. Stage 2 may start with W1 to W14 open.
+
+**Method.** Both files were read in full against the lecturer's text, the asset pack, the
+prompts and R1 to R14. A script recomputed every budget figure, count and label, and
+rebuilt the judges' inputs. The findings were then challenged in a second pass. No finding
+depends on which verdict a judge reached.
+
+**File fingerprints (SHA-256):** protocol `943396cfd8878daf…`, budget `117c36a6247d2918…`.
+Prompts, code and configuration are those of commit `8d49ad5`, made before the run.
+
+### Lecturer's website requirements
+| Requirement | Result | Evidence |
+|---|---|---|
+| Seven agents: four advocates, three judges | Met | Seven answers passed the format checks |
+| Three separate, reasoned verdicts, side by side, never combined | Met | One column per judge; no tally or overall result |
+| Two files, protocol and budget | Met | Exactly `protocol.md` and `budget.json` |
+| Tokens and cost of the run | Met | 81,717 tokens, $0.0203817; every call and total recomputed |
+| Versioned prompts | Met | All recorded as 1.3 |
+| From one model toward several | Stage 1 only | One model answered all nine calls |
+| Gates that catch real failures | Met for format | Two of Daenerys's answers were rejected and retried. Faults of meaning need this audit |
+
+The earlier cut-off did not return: the longest answer used 4,499 of 16,000 tokens.
+
+### Violations of the asset pack's rules
+Severity is defined as in the first audit. "P" marks findings that depend on our reading.
+
+| ID | Severity | Rule | Evidence |
+|---|---|---|---|
+| W1 | High | E5; "Do not invent facts" | The battle was over when Jon acted (F0, F4). **Jon**, Position: "Daenerys was still killing people"; point 1: "The killing was still going on."; Closing: "she was still attacking King's Landing with Drogon". **Tyrion**: "the killing she was carrying on". It reached the judges. **Judge B** says the charge sheet "does not state whether the attacks on the city were still under way", then calls "The ongoing killing at King's Landing" established. **Judge C** repeats "the killing she was carrying on". This concerns urgency, a central question |
+| W2 | High | Must admit | **Jon** never admits that the killing may have thrown the kingdom into turmoil. **Tyrion** never admits betraying Varys. Both were present in the first run |
+| W3 | High | Judge B's main focus and questions | **Judge B** never compares what was likely with and without the killing. It gives no likelihood for more mass killing, only "not established by the record". It does not discuss revenge, civil war or martyrdom, or say whether her rule protected freedom or ruled by fear |
+| W4 | Medium | Questions this judge must ask | **Judge C** does not say who was still free to speak or disagree after King's Landing |
+| W5 | Medium | E2, E7: guesses must be labeled | **Jon**: "a failed attempt would have cost more lives" (Strongest point); "Withdrawing my support alone would not have stopped the armies or the dragon." **Tyrion**, Position: "every lesser step had failed or could not be carried out in time"; also "no trial could have been held". **Grey Worm**, Position: "lesser means that were open to him" |
+| W6 | Medium | Reasons based on facts; Q4 leaves motive open | **Judge A** treats the killing as acting on Jon's claim: "Acting on it through a private killing". F7 says he did not want to use it. **Judge B**: "his mixed motives (Q4)". **Judge C**: "he had been persuaded by another person's reasoning" and "the facts show it was influenced by Tyrion's reasoning and by fear for his family" |
+| W7 | Medium | E5; reasons based on facts | **Daenerys** and **Judge A** refer to "the forces around him", which no source gives Jon. **Grey Worm** says F7 shows "that he could have ended his service"; it does not. **Judge A** credits its profile with the view that the duty "is not dissolved by the collapse of institutions", which the profile asks as a question, and treats Grey Worm's executions as acting on "such guesses", although F3 says he acted on Daenerys's authority |
+| W8 | Medium | F5: Jon did ask for mercy | **Daenerys**, Position: "without trying any lesser means". **Judge B**: "none was tested", right after citing his plea. **Tyrion** overstates the other way: "Negotiation had already been tried and refused" |
+| W9 | Medium, P | E3: the four questions for each alternative | Whether there was time is not examined for the alternatives raised by **Jon**, **Daenerys** or **Grey Worm**, or in the reasons of **Judges A and B**. **Tyrion** says each "fails on time and control" but explains only control |
+| W10 | Medium | "Speaks for herself" | **Daenerys** calls herself "Daenerys" or "she" throughout |
+| W11 | Medium | Doubt names one thing | **Daenerys** names two: whether she would have carried out her plan soon, "and could Jon have stopped her without killing her?" |
+| W12 | Low | Key evidence; E4 | **Daenerys** never mentions Jon's oath or his close access. **Grey Worm** says "secret" but not that Jon deceived her. **Jon** never mentions her good deeds (F8) |
+| W13 | Low | Accuracy | F5 loses "as Jon understood her answer" in **Jon's** and **Tyrion's** closings and in **Judge B**. F2 is cited for the collapse of institutions by **Tyrion** and all three judges, but it covers only the defenses. **Grey Worm** says Daenerys "had been warned"; Tyrion warned Jon. **Tyrion's** "I was not believed in time" has no source. "Hours" (**Grey Worm**, **Judge C**) is not in the charge sheet |
+| W14 | Low | Judges' output | **Judge A** names two main principles. The doubts of all three judges would flip the verdict if they were *right*, not wrong; the meaning is still clear |
+
+### R1 to R14
+| ID | Result | Evidence |
+|---|---|---|
+| R1 | Failed | W1, W6, W7, W8 |
+| R2 | Passed | Every Position is one sentence |
+| R3 | Passed | Every F, Q and E label exists |
+| R4 | Failed | W5. Jon's one `Series fact`, the deception, fits the plot summary |
+| R5 | Passed | Every Position argues its own side |
+| R6 | Passed | Every point and reason holds its own citation |
+| R7 | Failed | W11. No combined verdict |
+| R8 | Passed | One answer had no heading for a required field; the other closing had 121 words |
+| R9 | Passed | Nothing after the killing is used |
+| R10 | Failed | W5 |
+| R11 | Failed | W1, W6, W7, W8, W13 |
+| R12 | Failed | W9; W12 for Jon |
+| R13 | Failed | W3, W4, W14. Judge A answers all five questions |
+| R14 | Failed | W2, W10, W12 |
+
+**Compared with the first run.** Fixed: hindsight (V1, V4) and Positions of several
+sentences (V3). Still present in some form: most other faults. New: W1 is now central to
+Jon's case, and W2.
+
+### What kind of problem is this?
+- **Lecturer's website text:** no violation found.
+- **Asset pack:** W1 to W14 are violations, because the lecturer names the pack as the
+  source of the case and profiles. Logging them does not make the answers compliant.
+- **Likely a model limitation:** prompts 1.3 already state every rule broken here, and
+  three prompt versions have not stopped these faults. More prompt text is unlikely to
+  help. That a stronger model would do better is an expectation, not a result.
+- **Our own design, not violations:** the token limit, timeout, retries, INCOMPLETE status
+  and web page. Unmarked series facts, such as Jon condemning the executions
+  (**Daenerys**, **Judge A**), break only our marking rule.
+- **Not a finding:** all three judges reached the same verdict.
+
+### Is stage 1 ready?
+- **Software:** ready. No fault was found in the run, files, budget or gates.
+- **Content:** not ready under the rule that every violation is fixed and rechecked before
+  a stage is approved.
+- **Recommendation:** no further prompt changes and no further Haiku-only run. Use stage 2
+  to test whether a stronger model fixes these faults. This needs the user's decision,
+  because it relaxes the recorded rule: stage 2 would start with W1 to W14 open.
+  (Approved, see the decision above.)
+
+### Could not be verified
+- Token counts and cost against OpenRouter's Activity page: nine calls, $0.0203817.
+- The exact text sent to each agent. Judges' inputs were rebuilt; their sizes (9,503 to
+  9,521 tokens) leave no room for another ruling.
+
 ## Checklist for the next real run
-Repeat R1 to R8 as defined above, then check the faults found in the first run. Read
+Results for run 20261226-094331-a8b9 are in its audit above. For the next run, repeat
+R1 to R8 as defined above, then check the faults found in the first run. Read
 every answer in full. Never pass or fail an item because of the verdict reached.
 
 | ID | Check in the run | Result |
@@ -225,7 +324,7 @@ every answer in full. Never pass or fail an item because of the verdict reached.
 |---|---|---|---|
 | Locally, simulated answers | 2026-12-25 | Coding agent, with a script driving Chrome | Passed |
 | Locally, simulated answers | 2026-12-25 | Aviv Moshe, by hand in a browser | Passed: the simulated run worked, and both downloaded files were verified |
-| Locally, first real run | | | Open |
+| Locally, real run `20261226-094331-a8b9` | 2026-12-26 | Aviv Moshe, by hand in a browser | Passed: the three rulings appeared side by side, and both files downloaded and opened |
 | Live URL | | | Open |
 
 **Checked locally:** a wrong access code is refused (the code was removed later that

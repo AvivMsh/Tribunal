@@ -380,8 +380,9 @@ database, streaming, and parallel agent calls.
 
 **Resolved before stage 1** (approved 2026-12-25):
 - Model for all seven agents: `anthropic/claude-haiku-5.5`, in `config/stage-1.toml`.
-- Length limit: 8,000 tokens per answer, raised to 16,000 on 2026-12-26. A cut-off answer fails its agent without a
-  retry, and only tokens actually used are paid for.
+- Length limit: 8,000 tokens per answer, raised to 16,000 on 2026-12-26. A
+  cut-off answer fails its agent without a retry, and only tokens actually used are paid
+  for.
 - Spending cap: $1 on the OpenRouter key, without a reset, and automatic top-up off.
 - Reasoning settings are not sent, so the model's default applies.
 
@@ -398,3 +399,10 @@ because hidden reasoning used up its length limit:
 - The limit, set per configuration, is 16,000 tokens. It includes hidden reasoning.
 - Prompts 1.3 replace the checks of 1.2 with shorter reminders that do not repeat the
   evidence rules in full.
+
+**Decided after the third real run** (2026-12-26):
+- Stage 1 is technically successful but not fully semantically compliant. Its open
+  findings, W1 to W14, are in `reviews.md`.
+- Stage 2 may start with these findings open. This relaxes the rule above, that every
+  violation is fixed before a stage is approved, for this step only. The findings still
+  count as violations, and stage 2 is reviewed against the same checklist.

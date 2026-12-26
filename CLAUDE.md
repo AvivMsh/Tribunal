@@ -2,13 +2,11 @@
 
 ## Status
 - Phase: implementation. Steps 1 to 6 of the plan below are done.
-- Now: step 7, stage 1. The first real run, `20261225-173354-1df4`, completed, but its
-  audit in `reviews.md` found 17 violations of the pack's rules in the answers.
-- The second real run, `20261226-091644-e0fd` (prompts 1.2), ended INCOMPLETE: hidden
-  reasoning used up Grey Worm's 8,000 tokens, so no judge ran.
-- Prepared and tested offline: prompts 1.3 (shorter) and a limit of 16,000 tokens.
-  Whether they work with a real model is not known yet. Still to do: a new full run,
-  only after the user approves it, and its review.
+- Step 7, stage 1, is closed: technically successful, but not fully semantically
+  compliant. In run `20261226-094331-a8b9` (prompts 1.3) the software passed; the audit
+  in `reviews.md` leaves W1 to W14 open.
+- Now: step 8, planning stage 2. Its models need the user's approval, and so does its
+  paid run. The prompts stay at 1.3.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
@@ -146,6 +144,7 @@ From the course assistant's guidance. These are not lecturer requirements.
 | 2026-12-25 | Stage 1 uses `anthropic/claude-haiku-5.5` for all seven agents | Low cost ($0.10 input, $0.50 output per million tokens on this date) and fairly predictable length |
 | 2026-12-25 | At most 8,000 tokens per answer | A cut-off answer fails its agent; unused tokens cost nothing |
 | 2026-12-25 | $1 spending cap on the OpenRouter key; automatic top-up off | Limits the damage of a mistake or a leaked key |
+| 2026-12-26 | Stage 1 is recorded as technically successful but not fully semantically compliant. Stage 2 may start with W1 to W14 open | Three prompt versions did not stop these faults; stage 2 tests whether other models do. Relaxes the next rule for this step only |
 | 2026-12-26 | Every violation of a mandatory requirement is fixed and rechecked in a new real run, whatever its severity | The user decided not to lower the acceptance criteria |
 | 2026-12-26 | Prompts 1.3 (shorter reminders) and 16,000 tokens per answer | The longer checks of 1.2 probably caused more hidden reasoning, which counts toward the limit |
 | 2026-12-26 | The application, prompts and gates stay independent of model and provider. Only `config/` names models | It must work with Claude, GPT, Gemini, DeepSeek and others |
@@ -167,7 +166,8 @@ Each step ends with passing tests, the user's approval and a commit.
 5. Runs and files: a complete offline run (G5, G6).
 6. API and web page, tested locally (G9, M5).
 7. Stage 1: one real test call, a full run with one model, manual review. Not
-   approved until the real-run review checklist below is complete.
+   approved until the real-run review checklist below is complete. (Closed 2026-12-26
+   with open findings, see Approved decisions.)
 8. Stages 2 and 3, each after the user's approval.
 9. Final documents, private files removed from history, `main`, public repository.
 10. Deploy, repeat M5 on the live URL, add the URL to `README.md`, submit.
