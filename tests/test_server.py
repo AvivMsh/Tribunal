@@ -2,9 +2,11 @@
 
 import json
 import logging
+import re
 import tempfile
 import threading
 import time
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -12,10 +14,24 @@ from tests.test_checks import RULING
 from tests.test_run import CUT_OFF, IDS, MODELS, FakeClient, answered
 from tribunal import storage
 from tribunal.inputs import ADVOCATES, JUDGES
-from tribunal.server import Config, ConfigError, create_app, load_configs
+from tribunal.server import ConfigError, Settings, create_app, load_settings
 
 KEY = "test-key-not-real"
-CONFIG = Config("stage-x", "Stage X", 500, MODELS)
+SETTINGS = Settings("maker/free", 500)
+
+
+def entry(id, price="0.000001", **changes):
+    """One entry of OpenRouter's model list that the application can use."""
+    return {
+        "id": id, "name": id, "context_length": 100000,
+        "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]},
+        "pricing": {"prompt": price, "completion": price},
+        "top_provider": {"max_completion_tokens": 50000},
+        "supported_parameters": ["max_tokens"], "endpoints": ["/api/v1/chat/completions"],
+    } | changes
+
+
+LIST = [entry(model) for model in MODELS.values()] + [entry("maker/free", "0"), entry("openrouter/auto")]
 
 
 class ApiCase(unittest.TestCase):
@@ -31,7 +47,7 @@ class ApiCase(unittest.TestCase):
         logging.disable(logging.CRITICAL)
         self.addCleanup(logging.disable, logging.NOTSET)
 
-    def make_app(self, key=KEY):
+    def make_app(self, key=KEY, fetch=lambda: LIST):
         def make_client(api_key, max_tokens):
             client = FakeClient(self.script)
             real_call = client.call
@@ -44,11 +60,11 @@ class ApiCase(unittest.TestCase):
             self.clients.append((api_key, max_tokens, client))
             return client
 
-        app = create_app({"stage-x": CONFIG}, key, self.runs, make_client, lambda s: None)
+        app = create_app(SETTINGS, key, self.runs, make_client, lambda s: None, fetch)
         return app.test_client()
 
     def start(self, api=None, **changes):
-        body = {"configuration": "stage-x"} | changes
+        body = {"models": MODELS} | changes
         return (api or self.api).post("/api/runs", json=body)
 
     def finish(self, run_id):
@@ -69,27 +85,56 @@ class ApiCase(unittest.TestCase):
 class Starting(ApiCase):
     def test_only_a_json_request_can_start_a_run(self):
         # Another website can send these through a visitor's browser, but not JSON.
-        body = json.dumps({"configuration": "stage-x"})
-        for request in ({"data": {"configuration": "stage-x"}}, {"data": body},
+        body = json.dumps({"models": MODELS})
+        for request in ({"data": {"models": "maker/free"}}, {"data": body},
                         {"data": body, "content_type": "text/plain"}, {"json": []},
-                        {"query_string": {"configuration": "stage-x"}}):
+                        {"query_string": {"models": body}}):
             with self.subTest(request):
                 self.assertEqual(self.api.post("/api/runs", **request).status_code, 400)
-        self.assertEqual(self.api.get("/api/runs?configuration=stage-x").json, {"runs": []})
+        self.assertEqual(self.api.get("/api/runs?models=maker/free").json, {"runs": []})
         self.assert_no_run()
 
     def test_no_run_can_start_without_a_key(self):
         for missing in (None, "", "  "):
             api = self.make_app(key=missing)
-            self.assertFalse(api.get("/api/configs").json["key_set"])
+            self.assertFalse(api.get("/api/models").json["key_set"])
             self.assertEqual(self.start(api).status_code, 503)
         self.assert_no_run()
 
-    def test_unknown_configuration(self):
-        for name in (None, "", "stage-9", "../stage-x", ["stage-x"]):
+    def test_wrong_choice_of_models(self):
+        cases = {
+            "none": None, "text": "maker/free", "list": list(MODELS.values()), "empty": {},
+            "missing agent": {k: v for k, v in MODELS.items() if k != "judge-c"},
+            "eighth agent": MODELS | {"judge-d": "maker/free"},
+            "not in the list": MODELS | {"judge-a": "maker/unknown"},
+            "router": MODELS | {"judge-a": "openrouter/auto"},
+            "no model": MODELS | {"judge-a": ""},
+            "not text": MODELS | {"judge-a": ["maker/free"]},
+        }
+        for name, models in cases.items():
             with self.subTest(name):
-                self.assertEqual(self.start(configuration=name).status_code, 400)
+                self.assertEqual(self.start(models=models).status_code, 400)
         self.assert_no_run()
+
+    def test_no_run_can_start_without_the_model_list(self):
+        def fail():
+            raise OSError("no connection")
+
+        api = self.make_app(fetch=fail)
+        self.assertEqual(api.get("/api/models").json["models"], [])
+        self.assertEqual(self.start(api).status_code, 503)
+        self.assert_no_run()
+
+    def test_each_agent_uses_the_model_chosen_for_it(self):
+        one = dict.fromkeys(reversed(IDS), "maker/free")
+        for models, label in ((MODELS, "7 models, chosen on the page"),
+                              (one, "1 model, chosen on the page")):
+            with self.subTest(label):
+                data = self.finish(self.start(models=models).json["id"])
+                self.assertEqual(data["protocol"]["record"]["Status"], "COMPLETE")
+                self.assertEqual(data["protocol"]["record"]["Configuration"], label)
+                self.assertEqual([(id, model) for id, model, _ in self.clients[-1][2].inputs],
+                                 [(id, models[id]) for id in IDS])
 
     def test_oversized_request(self):
         self.assertIn(self.start(extra="x" * 5000).status_code, (400, 413))
@@ -122,7 +167,8 @@ class Results(ApiCase):
 
         data = self.finish(run_id)
         self.assertEqual(data["protocol"]["record"]["Status"], "COMPLETE")
-        self.assertEqual(data["protocol"]["record"]["Configuration"], "stage-x")
+        self.assertEqual(data["protocol"]["record"]["Configuration"],
+                         "7 models, chosen on the page")
         self.assertEqual(list(data["protocol"]["rulings"]), ["Judge A", "Judge B", "Judge C"])
         self.assertEqual(list(data["protocol"]["rulings"]["Judge A"])[0], "Verdict")
         self.assertEqual(data["budget"]["totals"]["run"]["calls"], 7)
@@ -190,17 +236,27 @@ class Results(ApiCase):
 
 
 class PageAndSettings(ApiCase):
-    def test_configurations_show_models_but_no_secrets(self):
-        response = self.api.get("/api/configs")
-        self.assertEqual(list(response.json), ["key_set", "configurations"])
-        self.assertTrue(response.json["key_set"])
-        config = response.json["configurations"][0]
-        self.assertEqual((config["id"], len(config["models"])), ("stage-x", 7))
-        self.assertEqual(config["models"]["Jon Snow"], "maker/jon-snow")
+    def test_models_are_listed_with_prices_but_no_secrets(self):
+        response = self.api.get("/api/models")
+        data = response.json
+        self.assertEqual(sorted(data), ["agents", "default", "key_set", "models"])
+        self.assertEqual((data["key_set"], data["default"]), (True, "maker/free"))
+        self.assertEqual([agent["id"] for agent in data["agents"]], IDS)
+        self.assertEqual(len(data["models"]), 8)
+        self.assertEqual(data["models"][0], {"id": "maker/free", "name": "maker/free", "free": True,
+                                             "input_price": "0.00", "output_price": "0.00"})
+        self.assertEqual(data["models"][1]["input_price"], "1.00")
         self.assertNotIn(KEY, response.text)
 
+    def test_page_offers_no_presets_and_names_both_downloads(self):
+        web = storage.ROOT / "tribunal" / "web"
+        text = "".join((web / name).read_text(encoding="utf-8") for name in ("index.html", "app.js"))
+        self.assertIsNone(re.search(r"stage[- ][123]", text, re.IGNORECASE))
+        for words in ('["Download Protocol", "protocol.md"]', '["Download Budget", "budget.json"]'):
+            self.assertIn(words, text)
+
     def test_page_files_are_served_and_nothing_is_cacheable(self):
-        for path in ("/", "/app.js", "/style.css", "/api/configs", "/api/runs", "/api/none"):
+        for path in ("/", "/app.js", "/style.css", "/api/models", "/api/runs", "/api/none"):
             with self.subTest(path):
                 response = self.api.get(path)
                 self.assertEqual(response.status_code, 404 if path == "/api/none" else 200)
@@ -215,75 +271,43 @@ class PageAndSettings(ApiCase):
             self.assertNotIn(name, script)
 
 
-class Configurations(unittest.TestCase):
+class SettingsFile(unittest.TestCase):
     def load(self, text):
         with tempfile.TemporaryDirectory() as folder:
-            (Path(folder) / "stage-1.toml").write_text(text, encoding="utf-8")
-            return load_configs(Path(folder))
-
-    @staticmethod
-    def toml(models, limit="4000"):
-        lines = [f"{json.dumps(id)} = {json.dumps(model)}" for id, model in models.items()]
-        return "\n".join(['title = "Stage 1"', f"max_tokens = {limit}", "[models]", *lines])
+            path = Path(folder) / "models.toml"
+            path.write_text(text, encoding="utf-8")
+            return load_settings(path)
 
     def test_valid_file(self):
-        config = self.load(self.toml(MODELS))["stage-1"]
-        self.assertEqual((config.id, config.title, config.max_tokens), ("stage-1", "Stage 1", 4000))
-        self.assertEqual(list(config.models), IDS)
+        self.assertEqual(self.load('default = "maker/free"\nmax_tokens = 500'), SETTINGS)
+        self.assertEqual(load_settings().max_tokens, 16000)
 
     def test_invalid_files(self):
-        cases = {
-            "missing agent": self.toml({k: v for k, v in MODELS.items() if k != "judge-c"}),
-            "eighth agent": self.toml(MODELS | {"judge-d": "maker/x"}),
-            "automatic routing": self.toml(MODELS | {"judge-a": "openrouter/auto"}),
-            "no model": self.toml(MODELS | {"judge-a": ""}),
-            "no limit": self.toml(MODELS, "0"),
-            "not TOML": "title =",
-            "empty": "",
-        }
-        for name, text in cases.items():
-            with self.subTest(name), self.assertRaisesRegex(ConfigError, "stage-1.toml"):
+        for text in ("", "default =", "max_tokens = 500", 'default = "a/b"', 'default = 1\nmax_tokens = 5',
+                     'default = "a/b"\nmax_tokens = 0', 'default = "a/b"\nmax_tokens = true'):
+            with self.subTest(text), self.assertRaisesRegex(ConfigError, "models.toml"):
                 self.load(text)
 
-    def test_stage_1_uses_one_model_for_all_seven_agents(self):
-        stage = load_configs()["stage-1"]
-        self.assertEqual(len(stage.models), 7)
-        self.assertEqual(len(set(stage.models.values())), 1)
 
-    def test_stage_2_uses_one_model_for_advocates_and_another_for_judges(self):
-        stages = load_configs()
-        models = stages["stage-2"].models
-        self.assertEqual(len(models), 7)
-        advocates = {models[agent.id] for agent in ADVOCATES}
-        judges = {models[agent.id] for agent in JUDGES}
-        self.assertEqual((len(advocates), len(judges), len(advocates | judges)), (1, 1, 2))
-        self.assertEqual(stages["stage-2"].max_tokens, stages["stage-1"].max_tokens)
+class RecordedStages(unittest.TestCase):
+    """M4: the stage files are records of the runs that closed each stage."""
 
-    def test_stage_3_uses_one_model_for_advocates_and_a_different_one_for_each_judge(self):
-        stages = load_configs()
-        models = stages["stage-3"].models
-        self.assertEqual(len(models), 7)
-        advocates = {models[agent.id] for agent in ADVOCATES}
-        judges = {models[agent.id] for agent in JUDGES}
-        self.assertEqual((len(advocates), len(judges), len(advocates | judges)), (1, 3, 4))
-        self.assertEqual(stages["stage-3"].max_tokens, stages["stage-1"].max_tokens)
+    RUNS = {"stage-1": ("20261226-094331-a8b9", 1, 1, 1), "stage-2": ("20261226-102504-1561", 1, 1, 2),
+            "stage-3": ("20261226-180428-f5c1", 1, 3, 4)}  # models: advocates, judges, all
 
-    def test_every_stage_can_run_with_seven_calls_to_its_own_models(self):
-        configs = load_configs()
-        self.assertEqual(sorted(configs), ["stage-1", "stage-2", "stage-3"])
-        for id, config in configs.items():
-            with self.subTest(id), tempfile.TemporaryDirectory() as folder:
-                client = FakeClient()
-                api = create_app(configs, KEY, Path(folder), lambda *_: client,
-                                 lambda s: None).test_client()
-                run_id = api.post("/api/runs", json={"configuration": id}).json["id"]
-                deadline = time.monotonic() + 20
-                while (run := api.get(f"/api/runs/{run_id}").json)["running"]:
-                    self.assertLess(time.monotonic(), deadline)
-                    time.sleep(0.02)
-                self.assertEqual(run["protocol"]["record"]["Status"], "COMPLETE")
-                self.assertEqual([model for _, model, _ in client.inputs],
-                                 list(config.models.values()))
+    def test_stage_files_match_the_recorded_runs(self):
+        for stage, (run_id, *counts) in self.RUNS.items():
+            with self.subTest(stage):
+                text = (storage.ROOT / "docs" / "stages" / f"{stage}.toml").read_text(encoding="utf-8")
+                models = tomllib.loads(text)["models"]
+                advocates = {models[agent.id] for agent in ADVOCATES}
+                judges = {models[agent.id] for agent in JUDGES}
+                self.assertEqual([len(advocates), len(judges), len(advocates | judges)], counts)
+                protocol, budget = storage.read_run(storage.RUNS / run_id)
+                self.assertEqual(protocol["record"]["Status"], "COMPLETE")
+                used = {(call["agent"], call["requested_model"]) for call in budget["calls"]}
+                names = {agent.id: agent.name for agent in ADVOCATES + JUDGES}
+                self.assertEqual(used, {(names[id], model) for id, model in models.items()})
 
 
 del ApiCase  # only its subclasses are tests

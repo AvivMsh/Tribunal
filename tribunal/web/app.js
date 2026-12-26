@@ -3,7 +3,7 @@
 // Model text only ever goes through textContent, so it is never run as HTML.
 const $ = (id) => document.getElementById(id);
 const POLL = 2000;
-let configurations = [];
+let agents = []; // the panel: id, name and role
 let shown = null; // the id of the run on the page
 let timer = null;
 
@@ -47,27 +47,48 @@ const figure = (value) => (value === null ? "not reported" : value);
 
 // --- Start a run -----------------------------------------------------------
 
-function showModels() {
-  const chosen = configurations.find((c) => c.id === $("configuration").value);
-  $("models").hidden = !chosen;
-  if (chosen) {
-    $("models").lastElementChild.replaceChildren(table(["Agent", "Model"], Object.entries(chosen.models)));
-  }
+const priceOf = (model) => (model.free ? "Free" : `$${model.input_price} in / $${model.output_price} out`);
+
+// The price of the selected model stands under its menu, where a long name cannot hide it.
+function select(menu, id) {
+  menu.value = id;
+  menu.nextElementSibling.textContent = menu.selectedOptions[0]?.dataset.price || "";
 }
 
-async function loadConfigurations() {
-  const data = await api("configs");
-  configurations = data.configurations;
-  $("configuration").replaceChildren(...configurations.map((c) => {
-    const option = el("option", c.title);
-    option.value = c.id;
-    return option;
+function fillMenu(menu, models, chosen) {
+  const group = (label, free) => {
+    const node = el("optgroup");
+    node.label = label;
+    node.append(...models.filter((model) => model.free === free).map((model) => {
+      const option = el("option", `${model.name.replace(/ *\(free\)$/, "")} – ${priceOf(model)}`);
+      option.dataset.price = priceOf(model);
+      option.value = model.id;
+      option.title = model.id;
+      return option;
+    }));
+    return node;
+  };
+  menu.replaceChildren(group("Free models", true), group("Paid models", false));
+  menu.onchange = () => select(menu, menu.value);
+  select(menu, chosen);
+}
+
+async function loadModels() {
+  const data = await api("models");
+  agents = data.agents;
+  const first = data.default || (data.models.length ? data.models[0].id : "");
+  fillMenu($("all-models"), data.models, first);
+  $("agents").replaceChildren(...agents.map((agent) => {
+    const menu = el("select");
+    menu.id = "model-" + agent.id;
+    const label = el("label", [`${agent.name} (${agent.role})`, menu, el("small")]);
+    fillMenu(menu, data.models, first);
+    return label;
   }));
-  showModels();
 
   const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
   let problem = "";
-  if (!configurations.length) problem = "No model configuration exists yet.";
+  if (!data.models.length) problem = "OpenRouter's model list could not be loaded. Reload the page in a minute.";
   else if (!data.key_set) problem = "No OpenRouter API key is set on the server.";
   else if (location.protocol !== "https:" && !local) problem = "Open this page over HTTPS to start a run.";
   $("start-button").disabled = Boolean(problem);
@@ -82,7 +103,9 @@ async function startRun(event) {
     const { id } = await api("runs", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ configuration: $("configuration").value }),
+      body: JSON.stringify({
+        models: Object.fromEntries(agents.map((agent) => [agent.id, $("model-" + agent.id).value])),
+      }),
     });
     say("The run has started. It continues even if you close this page.");
     location.hash = id;
@@ -144,12 +167,12 @@ function usage(totals) {
 }
 
 function downloads(id) {
-  const links = ["protocol.md", "budget.json"].map((name) => {
-    const link = el("a", "Download " + name);
+  const files = [["Download Protocol", "protocol.md"], ["Download Budget", "budget.json"]];
+  return el("p", files.map(([title, name]) => {
+    const link = el("a", title, "download");
     link.href = `api/runs/${id}/files/${name}`;
     return link;
-  });
-  return el("p", [links[0], " · ", links[1]]);
+  }), "row");
 }
 
 function showRun({ id, running, protocol, budget }) {
@@ -224,8 +247,11 @@ function openFromAddress() {
 }
 
 $("start").addEventListener("submit", startRun);
-$("configuration").addEventListener("change", showModels);
+$("apply-all").addEventListener("click", () => {
+  for (const agent of agents) select($("model-" + agent.id), $("all-models").value);
+  say("The model is now selected for all seven agents.");
+});
 window.addEventListener("hashchange", openFromAddress);
-loadConfigurations().catch((error) => say(error.message, true));
+loadModels().catch((error) => say(error.message, true));
 loadSaved().catch((error) => { $("saved").textContent = error.message; });
 openFromAddress();

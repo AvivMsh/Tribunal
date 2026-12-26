@@ -4,6 +4,11 @@ The project moves from one model for all roles toward several distinct models,
 reached through OpenRouter. Each stage records its configuration, results and
 cost so that stages can be compared. The plan is one model, then two, then four.
 
+The exact configurations are kept in [stage-1.toml](stages/stage-1.toml),
+[stage-2.toml](stages/stage-2.toml) and [stage-3.toml](stages/stage-3.toml). The page now
+lets a user choose any model for each agent, so each stage can be repeated by selecting its
+models.
+
 ## Runs
 | Stage | Model configuration | Run files | Actual cost | What changed |
 |---|---|---|---|---|

@@ -29,8 +29,8 @@ python -m venv .venv
 .venv/Scripts/python -m tests.simulate
 ```
 
-**Real runs** cost money and need an [OpenRouter](https://openrouter.ai) key with a low
-spending cap. In PowerShell 7, then open http://127.0.0.1:8000:
+**Real runs** need an [OpenRouter](https://openrouter.ai) key with a low spending cap. The
+page selects a free model first; paid models cost money. In PowerShell 7, then open http://127.0.0.1:8000:
 
 ```
 $env:OPENROUTER_API_KEY = Read-Host -MaskInput "OpenRouter key"
@@ -42,7 +42,7 @@ $env:OPENROUTER_API_KEY = Read-Host -MaskInput "OpenRouter key"
 ## Repository
 | Folder | Content |
 |---|---|
-| `tribunal/` | The application: Python backend, web page and model configuration |
+| `tribunal/` | The application: Python backend, web page and default model |
 | `charge_sheet/`, `prompts/` | What the agents receive |
 | `runs/` | Protocol and budget of every real run |
 | `tests/` | Offline tests |

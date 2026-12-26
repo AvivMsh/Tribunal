@@ -7,13 +7,15 @@
   W14; stage 2, run `20261226-102504-1561`, Y1 to Y6; stage 3, run `20261226-180428-f5c1`,
   X1 to X10.
 - Detailed documentation is in `docs/`. Keep `README.md` short.
-- No further paid runs. Add no features. Prompts stay at 1.4.
+- No further paid runs. Prompts stay at 1.4. Add no features beyond the approved model
+  selection on the page.
+- Next: one free test run by the user with the default model, after its commit. Then step 10.
 - The private course files left the whole Git history on 2026-12-26, before anything was
   published. Messages, dates and order are unchanged; all commit hashes changed, and the
   documents cite the new ones.
 - Public repository: https://github.com/AvivMsh/Tribunal, branch `main` only. Work on `dev`
   and update `main` from it. Every push needs the user's approval.
-- Next, on the user's explicit instruction: step 10. Nothing is deployed yet.
+- Step 10 starts only on the user's explicit instruction. Nothing is deployed yet.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
@@ -170,6 +172,7 @@ From the course assistant's guidance. These are not lecturer requirements.
 | 2026-12-26 | The application, prompts and gates stay independent of model and provider. Only `tribunal/config/` names models | It must work with Claude, GPT, Gemini, DeepSeek and others |
 | 2026-12-26 | Stage 1 stays on Haiku for the next run before any more expensive model is considered | The user's decision, to limit cost |
 | 2026-12-26 | Prompts 1.2: final checks, worded the same for both sides and all judges. G3 checks for a one-sentence position; G3 and G4 reject labels that do not exist | Corrects the faults found in the first real run without favoring a verdict |
+| 2026-12-26 | The page offers every compatible OpenRouter model for each agent, free or paid, with prices and a free default (`google/gemma-4-31b-it:free`). No stage presets and no price limit; the stage files move to `docs/stages/` as records | More useful than presets. The lecturer requires the progression, not presets. Replaces "All three stages can be run again" |
 | 2026-12-25 | No access code: anyone who can open the page can start a run. One run at a time and the key's spending cap stay | The lecturer can run it without sign-in or setup |
 
 ## Open questions

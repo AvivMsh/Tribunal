@@ -12,51 +12,38 @@ from flask import Flask, Response, jsonify, request
 from werkzeug.exceptions import HTTPException
 
 from tribunal import storage
-from tribunal.client import OpenRouterClient
+from tribunal.client import OpenRouterClient, fetch_models
 from tribunal.inputs import ADVOCATES, JUDGES, InputError
+from tribunal.models import Catalogue, default_of, price
 from tribunal.run import run_agents, start_run
 
 HERE = Path(__file__).resolve().parent
-CONFIGS = HERE / "config"
+SETTINGS = HERE / "config" / "models.toml"
 RUN_ID = re.compile(r"[0-9]{8}-[0-9]{6}-[0-9a-f]{4}")
-MODEL = re.compile(r"[\w.-]+/[\w.:-]+")
-
 log = logging.getLogger("tribunal")
 
 
 class ConfigError(Exception):
-    """A configuration file is not valid."""
+    """The configuration file is not valid."""
 
 
 @dataclass(frozen=True)
-class Config:
-    id: str
-    title: str
+class Settings:
+    default: str  # the model selected first for every agent
     max_tokens: int  # length limit for one answer
-    models: dict  # agent id -> model
 
 
-def load_configs(folder=CONFIGS):
-    """Return the configurations by id, one for each .toml file."""
-    agents = [agent.id for agent in ADVOCATES + JUDGES]
-    configs = {}
-    for path in sorted(folder.glob("*.toml")):
-        try:
-            data = tomllib.loads(path.read_text(encoding="utf-8"))
-            title, limit, models = data["title"], data["max_tokens"], data["models"]
-            if sorted(models) != sorted(agents):
-                raise ValueError("it must name one model for each of the seven agents")
-            for model in models.values():
-                # "openrouter/..." names are routers that choose a model themselves.
-                if not MODEL.fullmatch(model) or model.startswith("openrouter/"):
-                    raise ValueError(f"{model!r} is not the name of one model")
-            if type(limit) is not int or limit < 1:
-                raise ValueError("max_tokens must be a positive whole number")
-        except (KeyError, TypeError, ValueError) as error:
-            raise ConfigError(f"{path.name}: {error}") from error
-        ordered = {id: models[id] for id in agents}
-        configs[path.stem] = Config(path.stem, str(title), limit, ordered)
-    return configs
+def load_settings(path=SETTINGS):
+    try:
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
+        settings = Settings(data["default"], data["max_tokens"])
+        if not isinstance(settings.default, str):
+            raise ValueError("default must be the name of a model")
+        if type(settings.max_tokens) is not int or settings.max_tokens < 1:
+            raise ValueError("max_tokens must be a positive whole number")
+    except (OSError, KeyError, ValueError) as error:
+        raise ConfigError(f"{path.name}: {error}") from error
+    return settings
 
 
 class Runner:
@@ -68,12 +55,14 @@ class Runner:
         self._sleep = sleep
         self._lock = threading.Lock()
 
-    def start(self, config, client):
+    def start(self, models, client):
         """Start a run and return its id, or None if another run is active."""
         with self._lock:
             if self.active:
                 return None
-            run = start_run(config.models, config.id, self._runs_folder)
+            count = len(set(models.values()))
+            configuration = f"{count} model{'' if count == 1 else 's'}, chosen on the page"
+            run = start_run(models, configuration, self._runs_folder)
             self.active = run.id
             threading.Thread(target=self._work, args=(run, client), daemon=True).start()
             return run.id
@@ -87,12 +76,13 @@ class Runner:
             self.active = None
 
 
-def create_app(configs, api_key, runs_folder=storage.RUNS,
-               make_client=OpenRouterClient, sleep=time.sleep):
+def create_app(settings, api_key, runs_folder=storage.RUNS,
+               make_client=OpenRouterClient, sleep=time.sleep, fetch=fetch_models):
     app = Flask(__name__, static_folder=HERE / "web", static_url_path="")
     app.config["MAX_CONTENT_LENGTH"] = 4096
     app.json.sort_keys = False
     runner = Runner(runs_folder, sleep)
+    catalogue = Catalogue(fetch, settings.max_tokens)
     api_key = (api_key or "").strip()
 
     def folder_of(run_id):
@@ -103,15 +93,17 @@ def create_app(configs, api_key, runs_folder=storage.RUNS,
     def page():
         return app.send_static_file("index.html")
 
-    @app.get("/api/configs")
-    def list_configs():
-        names = {agent.id: agent.name for agent in ADVOCATES + JUDGES}
+    @app.get("/api/models")
+    def list_models():
+        models = catalogue.models()
         return jsonify(
             key_set=bool(api_key),
-            configurations=[
-                {"id": c.id, "title": c.title, "max_tokens": c.max_tokens,
-                 "models": {names[id]: model for id, model in c.models.items()}}
-                for c in configs.values()
+            default=default_of(models, settings.default),
+            agents=[{"id": a.id, "name": a.name, "role": a.role} for a in ADVOCATES + JUDGES],
+            models=[
+                {"id": m.id, "name": m.name, "free": m.free,
+                 "input_price": price(m.input_price), "output_price": price(m.output_price)}
+                for m in models.values()
             ],
         )
 
@@ -123,12 +115,18 @@ def create_app(configs, api_key, runs_folder=storage.RUNS,
         body = body if isinstance(body, dict) else {}
         if not api_key:
             return _error(503, "No OpenRouter API key is set on the server.")
-        name = body.get("configuration")
-        config = configs.get(name) if isinstance(name, str) else None
-        if config is None:
-            return _error(400, "Unknown configuration.")
+        chosen, agents = body.get("models"), [a.id for a in ADVOCATES + JUDGES]
+        if not isinstance(chosen, dict) or set(chosen) != set(agents):
+            return _error(400, "Choose one model for each of the seven agents.")
+        available = catalogue.models()
+        if not available:
+            return _error(503, "OpenRouter's model list could not be loaded. Try again in a minute.")
+        for model in chosen.values():
+            if not isinstance(model, str) or model not in available:
+                return _error(400, "A chosen model is not available. Reload the page.")
+        models = {id: chosen[id] for id in agents}  # in the panel's order
         try:
-            run_id = runner.start(config, make_client(api_key, config.max_tokens))
+            run_id = runner.start(models, make_client(api_key, settings.max_tokens))
         except (InputError, storage.StorageError) as error:
             log.error("A run could not start: %s", error)
             return _error(500, f"The run could not start. {error}")

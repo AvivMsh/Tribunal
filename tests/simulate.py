@@ -5,6 +5,7 @@
 Runs go to a temporary folder unless one is given, never to runs/, so that they cannot be mistaken for real results.
 """
 
+import json
 import sys
 import tempfile
 import time
@@ -16,9 +17,10 @@ from waitress import serve
 from tests.test_checks import ARGUMENT, RULING
 from tests.test_run import IDS, FakeClient
 from tribunal.client import Reply, Usage
-from tribunal.server import Config, create_app
+from tribunal.server import create_app, load_settings
 
 PORT = 8001
+SAMPLE = Path(__file__).with_name("sample_models.json")
 MODEL = "simulated/no-real-model"
 
 
@@ -42,9 +44,8 @@ class SimulatedClient(FakeClient):
 
 def main():
     folder = Path(sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp(prefix="tribunal-"))
-    config = Config("simulated", "Simulated answers (no real models)", 1000,
-                    {id: MODEL for id in IDS})
-    app = create_app({"simulated": config}, "no-key", folder, SimulatedClient)
+    entries = json.loads(SAMPLE.read_text(encoding="utf-8"))["data"]
+    app = create_app(load_settings(), "no-key", folder, SimulatedClient, fetch=lambda: entries)
     print(f"Simulated Tribunal at http://127.0.0.1:{PORT}, runs in {folder}", flush=True)
     serve(app, host="127.0.0.1", port=PORT, ident=None)
 

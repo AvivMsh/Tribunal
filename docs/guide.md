@@ -97,9 +97,9 @@ made-up answers. Open http://127.0.0.1:8001:
 
 **Tests**, offline and free: `.venv/Scripts/python -m unittest`
 
-**Real runs** cost money and need an [OpenRouter](https://openrouter.ai) key with a
-low spending cap. In PowerShell 7, set the key for this window only, start the
-application, and open http://127.0.0.1:8000:
+**Real runs** need an [OpenRouter](https://openrouter.ai) key with a low spending cap.
+Free models cost nothing; paid models are charged to that key. In PowerShell 7, set the
+key for this window only, start the application, and open http://127.0.0.1:8000:
 
 ```
 $env:OPENROUTER_API_KEY = Read-Host -MaskInput "OpenRouter key"
@@ -109,10 +109,21 @@ $env:OPENROUTER_API_KEY = Read-Host -MaskInput "OpenRouter key"
 The page needs no sign-in: anyone who can open it can start a run, one at a time.
 Never write the key in a file of this project.
 
-**Models.** Each file in `tribunal/config/` names one OpenRouter model for each agent and
-a length limit. Any of the three stages can be run. The application is not tied to a
-provider: any text model on OpenRouter that accepts a length limit can be used. Weaker
-models may fail the format checks; the run is then shown as INCOMPLETE.
+**Models.** The page offers every compatible text model on OpenRouter, free and paid, with
+its price. Choose one for each agent, or one for all seven. The list comes from OpenRouter
+and is refreshed every hour; `tribunal/config/models.toml` names the model selected first
+and the length limit of an answer.
+
+- Weaker models may fail the format checks; the run is then shown as INCOMPLETE.
+- OpenRouter limits free models to
+  [50 requests a day](https://openrouter.ai/docs/api_reference/limits) for accounts that
+  have bought less than about $10 of credit. A run needs at least seven.
+- Some free providers may keep or use the text they receive. Only the case and the agents'
+  arguments are sent.
+- A few prices change with the time of day or for very long inputs. The page shows the
+  standard price; the budget records the actual cost.
+
+The models of the three documented stages are recorded in [stages/](stages/).
 
 ## Verification
 Nine automated gates, G1 to G9, check the charge sheet, agent isolation, answer formats,

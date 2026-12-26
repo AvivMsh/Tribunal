@@ -13,9 +13,11 @@ from dataclasses import dataclass
 from decimal import Decimal
 
 URL = "https://openrouter.ai/api/v1/chat/completions"
+MODELS_URL = "https://openrouter.ai/api/v1/models"  # public: needs no key and costs nothing
 # Seconds without data, and for a slow answer. Enough for 16,000 tokens from a model
 # that writes about 27 tokens a second.
 TIMEOUT = 600
+MAX_LIST = 20_000_000  # bytes read of the model list; it had about 1 million in 2026
 
 # What a failed call means for the run (SPECIFICATION.md, section 8.3).
 RETRY = "retry"
@@ -43,6 +45,18 @@ class Reply:
     generation_id: str | None = None
     usage: Usage = Usage()
     latency: float = 0.0  # seconds
+
+
+def fetch_models(url=MODELS_URL, timeout=15):
+    """Return the entries of OpenRouter's public model list. Raises OSError or ValueError."""
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as response:
+            data = _as_dict(json.loads(response.read(MAX_LIST)))
+    except http.client.HTTPException as error:
+        raise OSError(type(error).__name__) from error
+    if not isinstance(data.get("data"), list):
+        raise ValueError("OpenRouter's answer is not a model list")
+    return data["data"]
 
 
 class OpenRouterClient:

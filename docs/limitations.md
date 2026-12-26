@@ -14,6 +14,8 @@ every content rule of the case.
   - Daenerys claimed that Jon saw something he did not. No judge relied on it.
 
   The full list, X1 to X10, is in [reviews.md](reviews.md), with those of earlier runs.
+- Only the documented stage runs were audited. Runs with other models, including free ones,
+  pass the same automated gates or are marked INCOMPLETE, but nobody has checked their meaning.
 - The audits were done by a coding agent and confirmed by the project's author. They can
   miss faults too.
 - The same configuration can give different answers, and different verdicts, each time.

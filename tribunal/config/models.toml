@@ -1,0 +1,5 @@
+# The model that the page selects first for all seven agents. Any other compatible
+# OpenRouter model can be chosen on the page. If this one is no longer offered for free,
+# the page selects another free model.
+default = "google/gemma-4-31b-it:free"
+max_tokens = 16000  # length limit for one answer, including any hidden reasoning

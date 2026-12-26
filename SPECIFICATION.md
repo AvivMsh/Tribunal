@@ -216,7 +216,7 @@ deliberately broken example before it is trusted.
 | G6 Budget and files | The run wrote exactly two files, every call appears once in the budget, figures match the usage the provider reported, totals by model and role add up, and missing usage is marked as missing | A third output file, an unrecorded retry, or an estimate in place of actual use | FR-8, FR-9, FR-14 |
 | G7 Failure handling | Simulated failures produce the results in FR-14 and FR-15 | An invented or silently missing verdict; a valid ruling retried because of its verdict | FR-14, FR-15 |
 | G8 Repository | Seven versioned prompts exist, each with every required element and the same reminders for both sides, only the configuration names a model or provider, and no secrets are tracked | A prompt missing its "Must admit" section or its reminders; a committed API key | FR-10, FR-17 |
-| G9 API | Every endpoint works against a fake OpenRouter client | A start without a key, from another website's form, or with an unknown configuration; an unknown file; a second run while one is active | FR-18 |
+| G9 API | Every endpoint works against a fake OpenRouter client | A start without a key, from another website's form, or without exactly seven models from the current list; an unknown file; a second run while one is active | FR-18 |
 
 G1 to G9 are deterministic: code decides them. They cannot judge meaning, so M1 to M3 check
 every answer of a run that closes a stage. An automated check of meaning (G10) was tried and
@@ -242,14 +242,14 @@ No gate may pass or fail a ruling because of which verdict it reaches.
 
 **Proposed**
 - The charge sheet has one authoritative copy that every run reads.
-- Model choice per role is configuration, so progression needs no redesign.
+- The model of each agent is chosen per run, so progression needs no redesign.
 - All model calls go through one interface, which records actual usage.
 - Order, isolation, retries and checks are enforced in code, not only in prompts.
 - Arguments and rulings are treated as untrusted data. Instructions inside them
   are never followed.
 - All judges receive the four arguments in the same order.
 - The application, prompts and gates are independent of the model and provider. Any
-  text model on OpenRouter that accepts a length limit can be configured. Every model
+  text model on OpenRouter that section 8.4 counts as compatible can be chosen. Every model
   faces the same gates, and one that fails them is reported as a failure (Approved,
   2026-12-26).
 
@@ -263,18 +263,20 @@ and Waitress as its only dependencies; files on the server instead of a database
 |---|---|
 | `charge_sheet/` | `trb-js-001.md`, the one copy every run reads, and its checksum |
 | `prompts/` | The seven prompts |
-| `tribunal/config/` | One file per stage, naming the model for each agent |
+| `tribunal/config/models.toml` | The model selected first, and the length limit of an answer |
 | `tribunal/__main__.py` | Starts the app |
 | `tribunal/server.py` | API and web page |
 | `tribunal/run.py` | Agent order, retries and run status |
 | `tribunal/inputs.py` | Loads the charge sheet and prompts, builds each agent's input |
-| `tribunal/client.py` | The only code that calls OpenRouter |
+| `tribunal/client.py` | The only code that contacts OpenRouter |
+| `tribunal/models.py` | Decides which OpenRouter models can be chosen |
 | `tribunal/checks.py` | Output format checks |
 | `tribunal/storage.py` | Writes and reads the two run files |
 | `tribunal/web/` | The page |
 | `tests/` | Offline tests with a fake client |
 | `experiments/` | The former compliance checker (section 8.6); the application does not use it |
 | `runs/<run-id>/` | `protocol.md` and `budget.json` |
+| `docs/stages/` | The configuration of each progression stage, kept as a record |
 | `docs/reviews.md` | Results of the manual gates and the G1 comparison |
 | `docs/` | Also the guide, the model progression and the known limitations |
 | `requirements.txt`, `deploy/`, `DEPLOY.md` | Dependencies, Linux service file, deployment steps |
@@ -309,12 +311,20 @@ Details approved at step 4 (2026-12-25):
 ### 8.4 API and storage
 | Endpoint | Purpose |
 |---|---|
-| `GET /api/configs` | Configurations and their models, and whether a key is set |
-| `POST /api/runs` | Start a run; accepts only a JSON request naming a configuration |
+| `GET /api/models` | The seven agents, the compatible models with their prices, the default model, and whether a key is set |
+| `POST /api/runs` | Start a run; accepts only a JSON request naming one compatible model for each of the seven agents |
 | `GET /api/runs` | List saved runs and their status, without verdicts |
 | `GET /api/runs/{id}` | Status, progress, the separate rulings, and usage |
 | `GET /api/runs/{id}/files/{name}` | Download `protocol.md` or `budget.json` |
 
+- **Compatible models** come from OpenRouter's public list, which needs no key. A model is
+  left out for technical reasons only, never because of its price: it must take and return
+  text only, work through the chat endpoint, accept a length limit, allow 16,000 tokens of
+  output and 32,000 of context, and be one fixed model, not a router or a name whose model
+  can change.
+- The list is loaded again after an hour. If that fails, the last list stays in use. Without
+  any list, no run can start.
+- The default is a free model. If it is no longer offered for free, another free one is used.
 - Both run files are created at the start and updated after every call. Results
   shown on the page always come from them.
 - A run interrupted by a shutdown is shown as INCOMPLETE.
@@ -326,6 +336,8 @@ Details approved at step 4 (2026-12-25):
 - Anyone who can open the page can start a run, without signing in (decided on
   2026-12-25; this replaces the earlier access code). The protections are one run at
   a time and the server's own OpenRouter key with a low spending cap.
+- Any compatible model can be chosen, whatever its price, so one run on a very expensive
+  model can use up the cap (decided on 2026-12-26). The page shows every price.
 - Accepted trade-off: online, strangers could use up that cap or keep the app busy.
   The cap limits the cost; if it is reached, runs fail until the user raises it.
 - Development and verification are local. Deployment is the last step.
@@ -476,7 +488,8 @@ because hidden reasoning used up its length limit:
 **Decided after the stage 3 run with the compliance gate** (2026-12-26):
 - The correction loop is removed from the application, and G10 with it. Reasons and results:
   section 8.6.
-- All three stages can be run again, so that the progression can be repeated.
+- All three stages can be run again, so that the progression can be repeated. (Replaced on
+  the same day, see below.)
 - **Closing rule for stage 3.** The run is COMPLETE, G1 to G9 pass, and every answer is
   audited in full. These faults must be fixed: anything that breaks a lecturer requirement
   or an automated gate, and an invented or false fact that a ruling mainly relies on.
@@ -491,3 +504,11 @@ because hidden reasoning used up its length limit:
   requirement or automated gate, and no ruling mainly relies on an invented or false fact.
 - Its answers still break pack rules (X1 to X10 in `docs/reviews.md`). They are published as known
   limits of the models. No further paid run is planned.
+
+**Decided before deployment** (2026-12-26):
+- The page no longer offers the three stages. A user chooses a model for each agent, or one
+  for all seven, from every compatible OpenRouter model, free or paid, with its price shown.
+- The lecturer's texts require the progression from one model toward several, not presets.
+  The recorded runs, `docs/progression.md` and `docs/stages/` show it. The files named
+  above as `tribunal/config/stage-*.toml` are now in `docs/stages/`.
+- Runs started this way are not audited for meaning. G1 to G7 apply to them unchanged.
