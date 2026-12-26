@@ -19,13 +19,19 @@ models.
 | 3 (first run, not approved) | Four models: `openai/gpt-6.1-terra` for the advocates, `google/gemini-4-hydrogen` for Judge A, `anthropic/claude-sonnet-5.6` for Judge B, `deepseek/deepseek-v4-pro-0813` for Judge C, prompts 1.3 | [protocol](../runs/20261226-144928-6456/protocol.md), [budget](../runs/20261226-144928-6456/budget.json) | $0.15213781 | Complete. The software passed; the [review](reviews.md) found 9 faults in the answers (Z1 to Z9), none of high severity. Led to prompts 1.4 and an automated compliance check |
 | 3 (second run, incomplete) | Same models, prompts 1.4, with a checker model (`openai/gpt-6.2-sol`) and corrections | [protocol](../runs/20261226-172636-6467/protocol.md), [budget](../runs/20261226-172636-6467/budget.json) | $1.30400325 | Stopped at the API key's spending cap after 35 calls, with two rulings missing. 65% of the cost was the checker, so it was [removed](../SPECIFICATION.md) from the application |
 | 3 (final run) | Same four models as the first run, prompts 1.4, no checker | [protocol](../runs/20261226-180428-f5c1/protocol.md), [budget](../runs/20261226-180428-f5c1/budget.json) | $0.20084111 | Complete, no retries. The software passed; the [review](reviews.md) found 10 faults in the answers (X1 to X10), none of high severity, published as known limits |
+| After stage 3 (free test 1, incomplete) | A different free model for each agent, chosen on the page, prompts 1.4. Only `google/gemma-4-26b-a4b-it:free` was called | [protocol](../runs/20261226-193618-646d/protocol.md), [budget](../runs/20261226-193618-646d/budget.json) | not reported | Stopped at the first agent: all three attempts returned "429: Provider returned error" |
+| After stage 3 (free test 2, incomplete) | Another set of seven free models, prompts 1.4. Only `z-ai/glm-5.3:free` was called | [protocol](../runs/20261226-193909-64be/protocol.md), [budget](../runs/20261226-193909-64be/budget.json) | not reported | The same error. The page therefore starts with the models of the final stage 3 run |
+
+The two free tests are not a progression stage. They produced no answers, so there was
+nothing to audit. The message points to busy providers rather than an account limit, but the
+saved files do not prove it.
 
 More models did not by themselves give better answers. Stage 1 had faults of high severity;
 stages 2 and 3 had none. Each configuration ran only once or a few times, so this is an
 observation, not a measurement.
 
 ## Figures
-All seven real runs, in order. The figures come from each run's `budget.json`.
+All nine real runs, in order. The figures come from each run's `budget.json`.
 
 | Run | Stage | Prompts | Status | Calls | Tokens in | Tokens out | Cost | Duration |
 |---|---|---|---|---|---|---|---|---|
@@ -36,6 +42,8 @@ All seven real runs, in order. The figures come from each run's `budget.json`.
 | `20261226-144928-6456` | 3 | 1.3 | COMPLETE | 7 | 29,372 | 15,565 | $0.15213781 | 147 s |
 | `20261226-172636-6467` | 3, with checker | 1.4 | INCOMPLETE | 35 | 165,654 | 114,778 | $1.30400325 | 1,171 s |
 | `20261226-180428-f5c1` | 3 | 1.4 | COMPLETE | 7 | 32,244 | 21,637 | $0.20084111 | 195 s |
+| `20261226-193618-646d` | free test 1 | 1.4 | INCOMPLETE | 3 | not reported | not reported | not reported | 26 s |
+| `20261226-193909-64be` | free test 2 | 1.4 | INCOMPLETE | 3 | not reported | not reported | not reported | 27 s |
 
 A complete run without the checker needs seven calls. Extra calls are retries of badly
 formatted answers. [reviews.md](reviews.md) compares the stages in more detail.

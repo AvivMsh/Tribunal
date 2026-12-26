@@ -1,0 +1,116 @@
+{
+  "run_id": "20261226-193909-64be",
+  "case": "TRB-JS-001",
+  "status": "INCOMPLETE",
+  "configuration": "7 models, chosen on the page",
+  "calls": [
+    {
+      "number": 1,
+      "agent": "Jon Snow",
+      "role": "advocate",
+      "attempt": 1,
+      "requested_model": "z-ai/glm-5.3:free",
+      "answering_model": null,
+      "generation_id": null,
+      "outcome": "rate limited",
+      "detail": "429: Provider returned error",
+      "latency_seconds": 0.987,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null,
+      "cost_usd": null
+    },
+    {
+      "number": 2,
+      "agent": "Jon Snow",
+      "role": "advocate",
+      "attempt": 2,
+      "requested_model": "z-ai/glm-5.3:free",
+      "answering_model": null,
+      "generation_id": null,
+      "outcome": "rate limited",
+      "detail": "429: Provider returned error",
+      "latency_seconds": 0.792,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null,
+      "cost_usd": null
+    },
+    {
+      "number": 3,
+      "agent": "Jon Snow",
+      "role": "advocate",
+      "attempt": 3,
+      "requested_model": "z-ai/glm-5.3:free",
+      "answering_model": null,
+      "generation_id": null,
+      "outcome": "rate limited",
+      "detail": "429: Provider returned error",
+      "latency_seconds": 0.799,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null,
+      "cost_usd": null
+    }
+  ],
+  "totals": {
+    "run": {
+      "calls": 3,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null,
+      "cost_usd": null,
+      "calls_not_reporting": {
+        "prompt_tokens": 3,
+        "completion_tokens": 3,
+        "total_tokens": 3,
+        "cost_usd": 3
+      }
+    },
+    "by_role": {
+      "advocate": {
+        "calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "calls_not_reporting": {
+          "prompt_tokens": 3,
+          "completion_tokens": 3,
+          "total_tokens": 3,
+          "cost_usd": 3
+        }
+      }
+    },
+    "by_agent": {
+      "Jon Snow": {
+        "calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "calls_not_reporting": {
+          "prompt_tokens": 3,
+          "completion_tokens": 3,
+          "total_tokens": 3,
+          "cost_usd": 3
+        }
+      }
+    },
+    "by_model": {
+      "z-ai/glm-5.3:free": {
+        "calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "calls_not_reporting": {
+          "prompt_tokens": 3,
+          "completion_tokens": 3,
+          "total_tokens": 3,
+          "cost_usd": 3
+        }
+      }
+    }
+  }
+}
