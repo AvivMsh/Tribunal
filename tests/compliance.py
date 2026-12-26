@@ -1,9 +1,12 @@
-"""Checks each answer's meaning against the case pack's rules (G10).
+"""The compliance checker (G10): a recorded experiment, not part of the application.
+
+It compares an answer's meaning with the case pack's rules. SPECIFICATION.md, section 8.6,
+says why it was removed from the application.
 
 The rules are not written here. They are read from the agent's own prompt and the charge
 sheet, which hold the pack's wording. A checker model only reports which rules an answer
-breaks. It is a gate, not a member of the panel, and it never corrects an answer: the
-agent that wrote the answer does. No rule depends on a side or a verdict.
+breaks. It is not a member of the panel and never corrects an answer. No rule depends on a
+side or a verdict.
 """
 
 import json

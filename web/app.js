@@ -51,8 +51,7 @@ function showModels() {
   const chosen = configurations.find((c) => c.id === $("configuration").value);
   $("models").hidden = !chosen;
   if (chosen) {
-    $("models").lastElementChild.replaceChildren(table(["Agent", "Model"], [
-      ...Object.entries(chosen.models), ["Compliance check (not a panel member)", chosen.checker || "none"]]));
+    $("models").lastElementChild.replaceChildren(table(["Agent", "Model"], Object.entries(chosen.models)));
   }
 }
 
@@ -60,19 +59,15 @@ async function loadConfigurations() {
   const data = await api("configs");
   configurations = data.configurations;
   $("configuration").replaceChildren(...configurations.map((c) => {
-    // Without a compliance check a configuration is a record of an earlier stage.
-    const option = el("option", c.title + (c.checker ? "" : " (record only)"));
+    const option = el("option", c.title);
     option.value = c.id;
-    option.disabled = !c.checker;
     return option;
   }));
-  const ready = configurations.find((c) => c.checker);
-  if (ready) $("configuration").value = ready.id;
   showModels();
 
   const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
   let problem = "";
-  if (!ready) problem = "No model configuration can be run yet.";
+  if (!configurations.length) problem = "No model configuration exists yet.";
   else if (!data.key_set) problem = "No OpenRouter API key is set on the server.";
   else if (location.protocol !== "https:" && !local) problem = "Open this page over HTTPS to start a run.";
   $("start-button").disabled = Boolean(problem);
@@ -189,6 +184,7 @@ function showRun({ id, running, protocol, budget }) {
     ], "rejected"));
   }
   if (checks && checks.results.length) {
+    // Only runs made with the former compliance gate have these.
     parts.push(folded("Compliance checks", [
       el("p", "A checker model compared every answer with the case pack's rules for its author. It is a gate, not a member of the panel, has no view on the verdict and can be wrong."),
       table(Object.keys(checks.results[0]), checks.results.map((row) => Object.values(row))),

@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest import mock
 
 from tests.test_checks import ARGUMENT, RULING
-from tests.test_run import BUSY, CHECKER, CUT_OFF, IDS, MODELS, FakeClient
+from tests.test_run import BUSY, CUT_OFF, IDS, MODELS, FakeClient
 from tribunal import storage
 from tribunal.checks import JUDGE_FIELDS
 from tribunal.client import Reply, Usage
@@ -29,9 +29,9 @@ def answered(text, *figures):
                  usage=Usage(*figures), latency=1.5)
 
 
-def play(folder, script=None, models=MODELS, checks=None):
-    run = start_run(models, CHECKER, "test", folder)
-    run_agents(run, FakeClient(script, checks), sleep=lambda seconds: None)
+def play(folder, script=None, models=MODELS):
+    run = start_run(models, "test", folder)
+    run_agents(run, FakeClient(script), sleep=lambda seconds: None)
     return run
 
 
@@ -113,8 +113,7 @@ class CompleteRun(FilesCase):
     def test_budget_lists_every_call_and_no_verdict(self):
         data = read_budget(self.budget)
         self.assertEqual([call["agent"] for call in data["calls"]],
-                         [name for agent in ADVOCATES + JUDGES
-                          for name in (agent.name, f"Compliance check of {agent.name}")])
+                         [agent.name for agent in ADVOCATES + JUDGES])
         self.assertNotIn("JUSTIFIED", self.budget)
 
     def test_files_that_differ_from_the_run_are_rejected(self):
@@ -164,30 +163,26 @@ class Budget(FilesCase):
         self.assertEqual(calls[:3], [("Jon Snow", 1, "rate limited"),
                                      ("Jon Snow", 2, "invalid format"),
                                      ("Jon Snow", 3, "answered")])
-        self.assertEqual(len(calls), 16)  # nine answers and seven checks
+        self.assertEqual(len(calls), 9)
         self.assertEqual(self.data["calls"][0]["cost_usd"], None)
 
     def test_totals_worked_out_by_hand(self):
         totals = self.data["totals"]
         self.assertEqual(totals["run"], {
-            # Each of the seven checks adds 100 + 20 tokens and $0.001.
-            "calls": 16, "prompt_tokens": 4400, "completion_tokens": 210, "total_tokens": 4610,
-            "cost_usd": "3.8070001",
+            "calls": 9, "prompt_tokens": 3700, "completion_tokens": 70, "total_tokens": 3770,
+            "cost_usd": "3.8000001",
             "calls_not_reporting": {"prompt_tokens": 2, "completion_tokens": 2,
                                     "total_tokens": 2, "cost_usd": 3},
         })
         self.assertEqual({k: (v["calls"], v["total_tokens"], v["cost_usd"])
                           for k, v in totals["by_role"].items()},
-                         {"advocate": (6, 740, "0.3000001"), "judge": (3, 3030, "3.50"),
-                          "compliance check": (7, 840, "0.007")})
+                         {"advocate": (6, 740, "0.3000001"), "judge": (3, 3030, "3.50")})
         self.assertEqual({k: v["cost_usd"] for k, v in totals["by_model"].items()},
-                         {"maker/advocates": "0.3000001", "maker/judges": "3.50",
-                          CHECKER: "0.007"})
+                         {"maker/advocates": "0.3000001", "maker/judges": "3.50"})
         self.assertEqual({k: v["cost_usd"] for k, v in totals["by_agent"].items()},
                          {"Jon Snow": "0.3", "Tyrion Lannister": "0.0000001",
                           "Daenerys Targaryen": "0", "Grey Worm": None,
-                          "Judge A": "1", "Judge B": "2.50", "Judge C": None,
-                          **{f"Compliance check of {a.name}": "0.001" for a in ADVOCATES + JUDGES}})
+                          "Judge A": "1", "Judge B": "2.50", "Judge C": None})
 
     def test_changed_budget_is_rejected(self):
         def change(edit):
@@ -232,6 +227,28 @@ class ModelText(FilesCase):
         self.assertIn("## Overall", protocol["rejected"][0]["Rejected text, not used"])
 
 
+class SavedRuns(unittest.TestCase):
+    """The real runs in the repository, also those made while G10 existed."""
+
+    def test_every_saved_run_still_opens(self):
+        folders = [path for path in storage.RUNS.iterdir() if path.is_dir()]
+        self.assertGreaterEqual(len(folders), 6)
+        for folder in folders:
+            with self.subTest(folder.name):
+                protocol, budget = storage.read_run(folder)
+                self.assertEqual(protocol["record"]["Run ID"], folder.name)
+                self.assertTrue(budget["calls"])
+
+    def test_the_run_with_compliance_checks_keeps_them(self):
+        text = (storage.RUNS / "20261226-172636-6467" / "protocol.md").read_text(encoding="utf-8")
+        checks = storage.read_protocol(text)["checks"]
+        self.assertEqual(checks["checker"]["Instructions version"], "1.1")
+        self.assertEqual(sum(row["Result"] == "FAIL" for row in checks["results"]), 31)
+        last = next(l for l in text.split("\n") if l.startswith("| Jon Snow | 2 | ROLE |"))
+        with self.assertRaisesRegex(StorageError, "without passing its check"):
+            storage.read_protocol(text.replace(last, last.replace("| PASS |", "| FAIL |")))
+
+
 class UnfinishedRuns(FilesCase):
     def test_failed_judge_is_marked_and_other_rulings_kept(self):
         run = play(self.runs, {"judge-b": [CUT_OFF]})
@@ -268,12 +285,12 @@ class UnfinishedRuns(FilesCase):
         real_call = client.call
 
         def call(model, text):
-            if len(client.checked) == 5:
+            if len(client.inputs) == 5:
                 raise KeyboardInterrupt
             return real_call(model, text)
 
         client.call = call
-        run = start_run(MODELS, CHECKER, "test", self.runs)
+        run = start_run(MODELS, "test", self.runs)
         with self.assertRaises(KeyboardInterrupt):
             run_agents(run, client)
         protocol, budget = storage.read_run(run.folder)
@@ -281,7 +298,7 @@ class UnfinishedRuns(FilesCase):
         self.assertEqual(protocol["record"]["Finished (UTC)"], "not finished")
         self.assertIsNotNone(protocol["rulings"]["Judge A"])
         self.assertEqual(protocol["agents"][5]["Result"], "no result yet")
-        self.assertEqual(len(budget["calls"]), 10)  # five answers and their checks
+        self.assertEqual(len(budget["calls"]), 5)
 
     def test_run_that_fails_its_final_check_is_not_complete(self):
         real = storage.verify
@@ -291,7 +308,7 @@ class UnfinishedRuns(FilesCase):
                 raise StorageError("simulated")
             real(run)
 
-        run = start_run(MODELS, CHECKER, "test", self.runs)
+        run = start_run(MODELS, "test", self.runs)
         with mock.patch.object(storage, "verify", verify), self.assertRaises(StorageError):
             run_agents(run, FakeClient())
         self.assertEqual(storage.read_run(run.folder)[0]["record"]["Status"], "INCOMPLETE")

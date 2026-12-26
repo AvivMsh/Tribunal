@@ -32,7 +32,6 @@ class Config:
     title: str
     max_tokens: int  # length limit for one answer
     models: dict  # agent id -> model
-    checker: str | None = None  # the compliance check; without it no run can start
 
 
 def load_configs(folder=CONFIGS):
@@ -43,10 +42,9 @@ def load_configs(folder=CONFIGS):
         try:
             data = tomllib.loads(path.read_text(encoding="utf-8"))
             title, limit, models = data["title"], data["max_tokens"], data["models"]
-            checker = data.get("checker")
             if sorted(models) != sorted(agents):
                 raise ValueError("it must name one model for each of the seven agents")
-            for model in [*models.values()] + ([] if checker is None else [checker]):
+            for model in models.values():
                 # "openrouter/..." names are routers that choose a model themselves.
                 if not MODEL.fullmatch(model) or model.startswith("openrouter/"):
                     raise ValueError(f"{model!r} is not the name of one model")
@@ -55,7 +53,7 @@ def load_configs(folder=CONFIGS):
         except (KeyError, TypeError, ValueError) as error:
             raise ConfigError(f"{path.name}: {error}") from error
         ordered = {id: models[id] for id in agents}
-        configs[path.stem] = Config(path.stem, str(title), limit, ordered, checker)
+        configs[path.stem] = Config(path.stem, str(title), limit, ordered)
     return configs
 
 
@@ -73,7 +71,7 @@ class Runner:
         with self._lock:
             if self.active:
                 return None
-            run = start_run(config.models, config.checker, config.id, self._runs_folder)
+            run = start_run(config.models, config.id, self._runs_folder)
             self.active = run.id
             threading.Thread(target=self._work, args=(run, client), daemon=True).start()
             return run.id
@@ -109,7 +107,7 @@ def create_app(configs, api_key, runs_folder=storage.RUNS,
         return jsonify(
             key_set=bool(api_key),
             configurations=[
-                {"id": c.id, "title": c.title, "max_tokens": c.max_tokens, "checker": c.checker,
+                {"id": c.id, "title": c.title, "max_tokens": c.max_tokens,
                  "models": {names[id]: model for id, model in c.models.items()}}
                 for c in configs.values()
             ],
@@ -127,9 +125,6 @@ def create_app(configs, api_key, runs_folder=storage.RUNS,
         config = configs.get(name) if isinstance(name, str) else None
         if config is None:
             return _error(400, "Unknown configuration.")
-        if not config.checker:
-            return _error(400, "This configuration is kept as a record and cannot be run: "
-                               "it names no model for the compliance check.")
         try:
             run_id = runner.start(config, make_client(api_key, config.max_tokens))
         except (InputError, storage.StorageError) as error:

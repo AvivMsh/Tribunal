@@ -7,7 +7,7 @@ STAGE is 1, 2 or 3. Stages 2 and 3 are for adjusting the checker's instructions.
 the final test, so its results must not be used to adjust them.
 
 The expected results are the answer key in reviews.md. The rules, the checker's input and
-the test of its report are the application's own. The test passes only if every answer was
+the test of its report are those that the application used while it had this gate. The test passes only if every answer was
 checked and no broken rule was missed. Each paid test is saved in checker-tests/.
 """
 
@@ -22,17 +22,17 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from decimal import Decimal
 
+from tests.compliance import build_check, load_gate, load_rules, read_report
 from tribunal import storage
 from tribunal.checks import FormatError, check_advocate, check_judge
 from tribunal.client import RETRY, STOP_RUN, OpenRouterClient
-from tribunal.compliance import build_check, load_gate, load_rules, read_report
 from tribunal.inputs import ADVOCATES, JUDGES, ROOT, load_charge_sheet, load_prompt
 from tribunal.run import ATTEMPTS, WAITS
-from tribunal.server import load_configs
 
 REVIEWS = ROOT / "reviews.md"
 RESULTS = ROOT / "checker-tests"
-CONFIG = "stage-3"  # names the checker
+CHECKER = "openai/gpt-6.2-sol"
+MAX_TOKENS = 16000
 FINAL = 1
 BROKEN, BORDERLINE = "Broken", "Borderline"
 
@@ -237,11 +237,10 @@ def main(arguments=None, client=OpenRouterClient, folder=RESULTS, sleep=time.sle
     parser.add_argument("stage", type=int, choices=(1, 2, 3))
     parser.add_argument("--paid", action="store_true", help="call the real checker")
     options = parser.parse_args(arguments)
-    config = load_configs()[CONFIG]
     run_id, cases = load_cases(options.stage)
     earlier = sorted(path.name for path in folder.glob(f"stage-{options.stage}-*.json"))
 
-    print(f"Stage {options.stage}, run {run_id}, checker {config.checker}")
+    print(f"Stage {options.stage}, run {run_id}, checker {CHECKER}")
     if options.stage == FINAL:
         print("This is the final test: do not adjust the checker's instructions to its results.")
         if earlier:
@@ -255,7 +254,7 @@ def main(arguments=None, client=OpenRouterClient, folder=RESULTS, sleep=time.sle
         return 0
 
     try:
-        caller = client(os.environ.get("OPENROUTER_API_KEY"), config.max_tokens)
+        caller = client(os.environ.get("OPENROUTER_API_KEY"), MAX_TOKENS)
     except ValueError as error:
         raise TestError(str(error)) from error
     now = datetime.now(timezone.utc)
@@ -263,14 +262,14 @@ def main(arguments=None, client=OpenRouterClient, folder=RESULTS, sleep=time.sle
     path = folder / f"stage-{options.stage}-{now:%Y%m%d-%H%M%S}.json"
 
     def save():
-        data = record(options.stage, run_id, config.checker, f"{now:%Y-%m-%d %H:%M:%S}",
+        data = record(options.stage, run_id, CHECKER, f"{now:%Y-%m-%d %H:%M:%S}",
                       earlier, cases)
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
                         encoding="utf-8", newline="\n")
 
     path.touch(exist_ok=False)  # never replaces an earlier result
     save()
-    run_test(cases, caller, config.checker, save, sleep)
+    run_test(cases, caller, CHECKER, save, sleep)
     print("\n".join(summary(cases)))
     print(f"Saved in {path}")
     return 0 if passed(cases) else 1

@@ -13,7 +13,6 @@ import time
 from decimal import Decimal
 
 from tribunal.checks import ADVOCATE_FIELDS, JUDGE_FIELDS, VERDICTS
-from tribunal.compliance import FAIL, PASS
 from tribunal.inputs import ADVOCATES, CASE_ID, JUDGES, ROOT
 
 RUNS = ROOT / "runs"
@@ -26,6 +25,7 @@ RECORD = ("Run ID", "Case", "Status", "Configuration", "Started (UTC)", "Finishe
 AGENT_COLUMNS = ("Agent", "Role", "Requested model", "Answering model", "Prompt version",
                  "Result")
 REJECTED_COLUMNS = ("Agent", "Attempt", "Why it was rejected", "Rejected text, not used")
+# Only runs made with the former compliance gate (G10) have these. They are read, not written.
 CHECKER_FIELDS = ("Requested model", "Answering model", "Instructions version",
                   "Correction request version")
 CHECK_COLUMNS = ("Agent", "Attempt", "Rule", "Requirement", "Result", "Passage",
@@ -122,7 +122,7 @@ def protocol_data(run):
     """Return everything the protocol shows."""
     agents = []
     for agent in ADVOCATES + JUDGES:
-        models = [c.reply.model for c in run.calls if c.agent == agent and not c.checking]
+        models = [c.reply.model for c in run.calls if c.agent == agent]
         result = VALID if agent.id in run.answers else run.problems.get(agent.id, PENDING)
         agents.append(dict(zip(AGENT_COLUMNS, (
             agent.name, agent.role, run.models[agent.id],
@@ -147,26 +147,9 @@ def protocol_data(run):
                 call.reply.text.strip(),
             )))
             for call in run.calls
-            if call.outcome != "answered" and call.reply.text.strip() and not call.checking
+            if call.outcome != "answered" and call.reply.text.strip()
         ],
-        "checks": _checks_data(run),
-    }
-
-
-def _checks_data(run):
-    models = [call.reply.model for call in run.calls if call.checking]
-    return {
-        "checker": dict(zip(CHECKER_FIELDS, (
-            run.checker, (models[-1] if models else None) or "not reported",
-            run.gate.version, run.gate.correction_version,
-        ))),
-        "results": [
-            dict(zip(CHECK_COLUMNS, (
-                check.agent.name, str(check.attempt), r.rule.id,
-                f"{r.rule.source}: {r.rule.text}", PASS if r.passed else FAIL, r.quote, r.note,
-            )))
-            for check in run.checks for r in check.results
-        ],
+        "checks": None,
     }
 
 
@@ -194,11 +177,6 @@ def render_protocol(data):
     if data["rejected"]:
         parts += [_REJECTED_HEADING, REJECTED_NOTE,
                   _table(REJECTED_COLUMNS, (row.values() for row in data["rejected"]))]
-    checks = data["checks"]
-    if checks:  # runs made before this gate existed have none
-        parts += [_CHECKS_HEADING, CHECKS_NOTE,
-                  _table(("Checker", "Record"), checks["checker"].items()),
-                  "### Results", _table(CHECK_COLUMNS, (r.values() for r in checks["results"]))]
     return "\n\n".join(parts) + "\n"
 
 
@@ -275,7 +253,7 @@ def _expect_passed(name, results):
     """Stop unless the last check of an accepted answer found no broken rule (G10)."""
     own = [row for row in results if row["Agent"] == name]
     last = [row["Result"] for row in own if row["Attempt"] == own[-1]["Attempt"]]
-    if not last or set(last) != {PASS}:
+    if not last or set(last) != {"PASS"}:
         raise StorageError(f"The answer of {name} was accepted without passing its check.")
 
 
@@ -382,11 +360,8 @@ def read_budget(text):
 
 def _call_entry(number, call):
     reply, usage = call.reply, call.reply.usage
-    name, role = call.agent.name, "judge" if call.agent.is_judge else "advocate"
-    if call.checking:  # so that the panel's own use and cost stay separate
-        name, role = f"Compliance check of {name}", "compliance check"
     return dict(zip(_CALL_KEYS, (
-        number, name, role,
+        number, call.agent.name, "judge" if call.agent.is_judge else "advocate",
         call.attempt, call.requested_model, reply.model, reply.generation_id,
         call.outcome, call.detail, reply.latency,
         usage.prompt_tokens, usage.completion_tokens, usage.total_tokens,

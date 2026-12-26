@@ -6,17 +6,14 @@
   compliant. In run `20261226-094331-a8b9` (prompts 1.3) the software passed; the audit
   in `reviews.md` leaves W1 to W14 open.
 - Step 8, stage 2, is closed the same way: run `20261226-102504-1561` leaves Y1 to Y6 open.
-- Step 8, stage 3, is **not approved**: run `20261226-144928-6456` left Z1 to Z9. Every
-  mandatory requirement must be fulfilled, whatever its severity.
-- Now: the compliance gate G10 (`SPECIFICATION.md`, section 8.6) and prompts 1.4 are built
-  and tested offline with simulated answers. No run has used them yet.
-- The answer key for 21 saved answers is in `reviews.md`. `tests/try_checker.py` compares
-  the checker with it.
-- The first paid checker test, on stage 3 answers, did **not pass**: 5 of 37 broken rules
-  were missed (`reviews.md`, "Checker tests"). Checker instructions 1.1 and the key were
-  corrected offline.
-- Next, each needing approval: a higher spending cap, new checker tests on stages 2 and 3,
-  the final one on stage 1, one new stage 3 run and its full audit. No paid call is approved.
+- Step 8, stage 3, is **open**. Run `20261226-144928-6456` left Z1 to Z9. Run
+  `20261226-172636-6467`, with the compliance gate G10, stopped at the spending cap.
+- G10 is removed from the application and kept as an experiment (`SPECIFICATION.md`, section
+  8.6). Prompts stay at 1.4, and all three stages can run.
+- Now: one final stage 3 run, approved on 2026-12-26 with the key's cap at $3 and started by
+  the user. Then audit it in full and apply the closing rule (`SPECIFICATION.md`, section
+  11). No other paid call is approved.
+- After that: steps 9 and 10. Add no features.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
@@ -62,9 +59,6 @@ Supplied by the user on 2026-12-24.
 - Judges run separately and receive the charge sheet, all four arguments and
   the verdict format, never another judge's ruling.
 - The verdict is exactly JUSTIFIED or NOT JUSTIFIED.
-- The checker (G10) only reports broken rules. The agent corrects its own answer. The
-  checker is not a panel member, and its notes never reach an agent.
-- Rules come from the prompts and the charge sheet. Never write a second list of them.
 
 ## Evidence rules
 From the asset pack:
@@ -160,6 +154,10 @@ From the course assistant's guidance. These are not lecturer requirements.
 | 2026-12-26 | Stage 1 is recorded as technically successful but not fully semantically compliant. Stage 2 may start with W1 to W14 open | Three prompt versions did not stop these faults; stage 2 tests whether other models do. Relaxes the next rule for this step only |
 | 2026-12-26 | Stage 2 is recorded as technically successful but not fully semantically compliant. Stage 3 may start with Y1 to Y6 open | None undermines a ruling's main reasons. Relaxes the fix-every-violation rule for this step only |
 | 2026-12-26 | Stage 3 is not approved with Z1 to Z9. It closes only with a COMPLETE run, passing gates and an audit without violations | The user requires every lecturer and pack requirement to be met |
+| 2026-12-26 | G10 and its correction loop leave the application; checker, tests, key and results stay as an experiment | Reached the cap at $1.304 without completing a run; 65% of that was the checker |
+| 2026-12-26 | New closing rule for stage 3: COMPLETE, G1 to G9 pass, full audit. Must be fixed: a broken lecturer requirement or gate, or an invented or false fact that a ruling mainly relies on. Other faults are published as known model limits. One final run, at most one more | Replaces "an audit without violations" and "every violation is fixed". No method makes a model follow every rule every time |
+| 2026-12-26 | All three stages can be run again | Lets the lecturer repeat the progression. Replaces the record-only decision |
+| 2026-12-26 | The remaining standalone checker tests are skipped; a full stage 3 trial uses checker 1.1 directly | The user's decision. Checker 1.1 is therefore untested, and the audit must find what it misses |
 | 2026-12-26 | Compliance gate G10: a checker model identifies violations, the original agent corrects its answer, at most 4 drafts | The prompts stated the rules, but nothing enforced their meaning |
 | 2026-12-26 | Strict readings: Grey Worm and every judge test all four Q2 alternatives; advocates use every key evidence item; each of the three points supports its own side. Prompts 1.4 say so | Agents must know the rules they are checked against |
 | 2026-12-26 | Stages 1 and 2 stay as historical records; their configurations cannot start a run | They have no compliance check |
@@ -174,8 +172,7 @@ From the course assistant's guidance. These are not lecturer requirements.
 
 ## Open questions
 Raise each one at the development stage that needs it. Do not settle it early.
-- Whether the checker model catches the known violations (paid test on saved answers).
-- How high the spending cap must be for checked runs.
+- None at present.
 
 ## Implementation plan
 Each step ends with passing tests, the user's approval and a commit.
@@ -203,13 +200,9 @@ Work from the files, not from conversation memory. After every real run:
    - whether any answer cites a nonexistent fact, such as F9 (R3)
    - every other known limit of G3 and G4 (R4 to R8)
    - every fault found in the first real run (R9 to R14)
-
-   Also compare the protocol's compliance checks with your own reading. Record every fault
-   that the checker missed and every good answer that it rejected.
 3. Record results and evidence in `reviews.md`, including failures.
-4. Fix every violation of the lecturer's requirements, including the pack's rules and
-   whatever its severity, and check it in a new run before asking the user to approve
-   step 7. Never judge a run by which verdicts it reached.
+4. Apply the closing rule (`SPECIFICATION.md`, section 11). Never judge a run by which
+   verdicts it reached.
 
 Repeat the checklist for each later stage.
 
@@ -222,9 +215,8 @@ On Linux, use `.venv/bin/python` instead of `.venv/Scripts/python`.
 - One test file: `.venv/Scripts/python -m unittest tests.test_inputs`
 - Page with simulated answers: `.venv/Scripts/python -m tests.simulate`, then open
   http://127.0.0.1:8001
-- What the checker test would send, free: `.venv/Scripts/python -m tests.try_checker 3`
-  (stage 1, 2 or 3). With `--paid` it costs money: only the user starts it. Never adjust
-  the checker to stage 1 results
+- What the former checker test would send, free:
+  `.venv/Scripts/python -m tests.try_checker 3`. With `--paid` it costs money
 - The application: `.venv/Scripts/python -m tribunal`, then open
   http://127.0.0.1:8000. It reads `OPENROUTER_API_KEY`, and optionally
   `TRIBUNAL_HOST` and `TRIBUNAL_PORT`, from the environment

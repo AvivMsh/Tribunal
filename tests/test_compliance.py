@@ -1,24 +1,52 @@
-"""G10 (compliance): the rules, the checker's report and corrections by the agent itself."""
+"""The compliance checker, a recorded experiment (SPECIFICATION.md, section 8.6)."""
 
 import json
 import re
 import unittest
 
 from tests.test_checks import ARGUMENT, RULING
-from tests.test_run import AGENTS, IDS, REJECTED, BUSY, RunCase, answered, report
-from tribunal import storage
+from tests.test_run import AGENTS, answered
 from tribunal.checks import FormatError
-from tribunal.compliance import (
+from tests.compliance import (
     KEEP, NOT_RULES, SHOW, build_check, build_correction, load_gate, load_rules, read_report,
 )
+from tribunal.client import Reply
 from tribunal.inputs import ADVOCATES, JUDGES, InputError, build_input, load_charge_sheet, load_prompt
-from tribunal.run import COMPLETE, INCOMPLETE
 
 SHEET = load_charge_sheet()
 GATE = load_gate()
 RULES = {agent.id: load_rules(agent, load_prompt(agent), SHEET) for agent in AGENTS}
 ARGUMENTS = {a.id: f"Argument of {a.id}" for a in ADVOCATES}
 PROFILE = re.compile(r"^## (.+)\n(.*?)(?=^#|\Z)", re.MULTILINE | re.DOTALL)
+
+
+def report(text, failing=()):
+    """Answer a checker's input: every rule passes, except those named."""
+    answer = re.search(r"<answer>\n(.*)\n</answer>", text, re.DOTALL)[1]
+    quote = next(line for line in reversed(answer.split("\n")) if len(line.split()) > 2)
+    results = []
+    for rule, kind in re.findall(r"^- (\S+) \[(show|keep)\]", text, re.MULTILINE):
+        failed = rule in failing
+        needed = failed == (kind == "keep")
+        results.append({"rule": rule, "result": "FAIL" if failed else "PASS",
+                        "quote": quote if needed else "",
+                        "note": "CHECKER NOTE" if failed else ""})
+    return json.dumps({"results": results}, ensure_ascii=False)
+
+
+class FakeChecker:
+    """Plays, per agent, the planned reports: the rules reported as broken, or a Reply."""
+
+    def __init__(self, checks=None):
+        self.checks = {id: list(replies) for id, replies in (checks or {}).items()}
+        self.checked = []  # (agent id, model, text)
+
+    def call(self, model, text):
+        name = re.search(r"^Check one answer from (.+?) \(", text, re.MULTILINE)[1]
+        id = next(a.id for a in AGENTS if a.name == name)
+        self.checked.append((id, model, text))
+        planned = self.checks[id].pop(0) if self.checks.get(id) else ()
+        return planned if isinstance(planned, Reply) else answered(report(text, planned))
 
 
 def sections(agent, name):
@@ -160,98 +188,6 @@ class Report(unittest.TestCase):
         for text in ("", "All rules pass.", "[]", '{"results": 3}', '{"results": [1]}', "{" * 9999):
             with self.assertRaises(FormatError):
                 read_report(text, self.rules, RULING)
-
-
-class Corrections(RunCase):
-    def test_the_same_agent_corrects_its_answer_and_is_checked_again(self):
-        first = RULING.replace("Lawful authority.", "First principle.")
-        run = self.play({"judge-b": [answered(first)]}, {"judge-b": [["ASK-3", "E5"]]})
-        self.assertEqual(run.status, COMPLETE)
-        inputs = [entry for entry in self.client.inputs if entry[0] == "judge-b"]
-        self.assertEqual([model for _, model, _ in inputs], ["maker/judge-b"] * 2)
-        original, correction = (text for _, _, text in inputs)
-        self.assertTrue(correction.startswith(original + "\n\n# Correction"))
-        self.assertIn(f"<draft>\n{first.strip()}\n</draft>", correction)
-        listed = correction.split("<broken_rules>")[1]
-        broken = [rule for rule in RULES["judge-b"] if rule.id in ("ASK-3", "E5")]
-        self.assertEqual(listed.count("\n- "), 2)
-        for rule in broken:
-            self.assertIn(rule.text, listed)
-        self.assertEqual(len([c for c in self.client.checked if c[0] == "judge-b"]), 2)
-        self.assertIn("Lawful authority.", run.answers["judge-b"].text)
-
-    def test_the_checker_cannot_write_to_an_agent_or_see_another_ruling(self):
-        rulings = {j.id: [answered(RULING.replace("Lawful authority", f"Principle of {j.id}"))] * 2
-                   for j in JUDGES}
-        # OUT-5 is reported without a passage from the answer, and E5 with one.
-        self.play(rulings, {id: [["OUT-5", "E5"]] for id in IDS})
-        self.assertEqual(len(self.client.inputs), 14)
-        for id, _, text in self.client.inputs:
-            self.assertNotIn("CHECKER NOTE", text)
-        for id, _, text in self.client.inputs + self.client.checked:
-            self.assertLessEqual(set(re.findall(r"Principle of (judge-\w)", text)), {id})
-            self.assertEqual(text.count("<argument "), 4 if id.startswith("judge") else 0)
-
-    def test_an_answer_that_stays_wrong_is_never_accepted(self):
-        run = self.play(checks={"judge-c": [["ASK-3"]] * 9})
-        self.assertEqual((run.status, list(run.problems)), (INCOMPLETE, ["judge-c"]))
-        self.assertIn("4 drafts broke the case pack's rules", run.problems["judge-c"])
-        self.assertEqual(self.called().count("judge-c"), 4)
-        protocol, budget = storage.read_run(run.folder)
-        self.assertIsNone(protocol["rulings"]["Judge C"])
-        self.assertEqual([(row["Agent"], row["Why it was rejected"]) for row in protocol["rejected"]],
-                         [("Judge C", "broke rules: ASK-3")] * 4)
-        self.assertEqual(budget["totals"]["run"]["calls"], len(run.calls))
-
-    def test_one_broken_rule_of_an_advocate_stops_the_judges(self):
-        run = self.play(checks={"grey-worm": [["ALT-3-2"]] * 9})
-        self.assertFalse([id for id in self.called() if id.startswith("judge")])
-        self.assertIn("ALT-3-2", run.problems["grey-worm"])
-
-    def test_no_answer_is_accepted_when_the_checker_fails(self):
-        for replies, count in (([answered("Fine by me.")] * 3, 3), ([BUSY] * 3, 3)):
-            run = self.play(checks={"judge-a": replies})
-            self.assertEqual((run.status, list(run.problems)), (INCOMPLETE, ["judge-a"]))
-            self.assertIn("compliance check failed", run.problems["judge-a"])
-            self.assertEqual(len([c for c in self.client.checked if c[0] == "judge-a"]), count)
-            self.assertIn("not checked: the compliance check failed",
-                          [row["Why it was rejected"] for row in storage.read_run(run.folder)[0]["rejected"]])
-        run = self.play(checks={"judge-a": [REJECTED]})
-        self.assertEqual(set(run.problems), {"judge-a", "judge-b", "judge-c"})
-
-    def test_a_bad_report_is_asked_for_again(self):
-        run = self.play(checks={"jon-snow": [answered("not JSON")]})
-        self.assertEqual(run.status, COMPLETE)
-        self.assertEqual([c.outcome for c in run.calls[:3]], ["answered", "invalid format", "answered"])
-
-    def test_the_verdict_never_causes_a_correction(self):
-        for verdict in ("JUSTIFIED", "NOT JUSTIFIED"):
-            ruling = RULING.replace("NOT JUSTIFIED", verdict)
-            run = self.play({j.id: [answered(ruling)] for j in JUDGES})
-            self.assertEqual((self.called(), run.status), (IDS, COMPLETE))
-
-
-class Record(RunCase):
-    def test_protocol_and_budget_show_every_check_apart_from_the_panel(self):
-        run = self.play(checks={"grey-worm": [["ADMIT-1"]]})
-        protocol, budget = storage.read_run(run.folder)
-        self.assertEqual(len(protocol["agents"]), 7)
-        rows = [r for r in protocol["checks"]["results"] if r["Agent"] == "Grey Worm"]
-        self.assertEqual(len(rows), 2 * len(RULES["grey-worm"]))
-        self.assertEqual([(r["Attempt"], r["Rule"]) for r in rows if r["Result"] == "FAIL"],
-                         [("1", "ADMIT-1")])
-        roles = budget["totals"]["by_role"]
-        self.assertEqual({name: t["calls"] for name, t in roles.items()},
-                         {"advocate": 5, "judge": 3, "compliance check": 8})
-
-    def test_an_accepted_answer_without_a_passed_check_is_rejected(self):
-        run = self.play()
-        text = storage.render_protocol(storage.protocol_data(run))
-        row = next(line for line in text.split("\n") if line.startswith("| Judge B | 1 | ASK-1 |"))
-        without = "\n".join(l for l in text.split("\n") if not l.startswith("| Judge B | 1 | "))
-        for changed in (text.replace(row, row.replace("| PASS |", "| FAIL |")), without):
-            with self.assertRaisesRegex(storage.StorageError, "without passing its check"):
-                storage.read_protocol(changed)
 
 
 class CorrectionText(unittest.TestCase):

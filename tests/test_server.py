@@ -9,13 +9,13 @@ import unittest
 from pathlib import Path
 
 from tests.test_checks import RULING
-from tests.test_run import CHECKER, CUT_OFF, IDS, MODELS, FakeClient, answered
+from tests.test_run import CUT_OFF, IDS, MODELS, FakeClient, answered
 from tribunal import storage
 from tribunal.inputs import ADVOCATES, JUDGES
 from tribunal.server import Config, ConfigError, create_app, load_configs
 
 KEY = "test-key-not-real"
-CONFIG = Config("stage-x", "Stage X", 500, MODELS, CHECKER)
+CONFIG = Config("stage-x", "Stage X", 500, MODELS)
 
 
 class ApiCase(unittest.TestCase):
@@ -44,7 +44,7 @@ class ApiCase(unittest.TestCase):
             self.clients.append((api_key, max_tokens, client))
             return client
 
-        app = create_app({"stage-x": CONFIG, "old": Config("old", "Old", 500, MODELS)}, key, self.runs, make_client, lambda s: None)
+        app = create_app({"stage-x": CONFIG}, key, self.runs, make_client, lambda s: None)
         return app.test_client()
 
     def start(self, api=None, **changes):
@@ -91,13 +91,6 @@ class Starting(ApiCase):
                 self.assertEqual(self.start(configuration=name).status_code, 400)
         self.assert_no_run()
 
-    def test_a_configuration_without_a_compliance_check_cannot_run(self):
-        self.assertIsNone(self.api.get("/api/configs").json["configurations"][1]["checker"])
-        response = self.start(configuration="old")
-        self.assertEqual(response.status_code, 400)
-        self.assertIn("compliance check", response.json["error"])
-        self.assert_no_run()
-
     def test_oversized_request(self):
         self.assertIn(self.start(extra="x" * 5000).status_code, (400, 413))
         self.assert_no_run()
@@ -132,7 +125,7 @@ class Results(ApiCase):
         self.assertEqual(data["protocol"]["record"]["Configuration"], "stage-x")
         self.assertEqual(list(data["protocol"]["rulings"]), ["Judge A", "Judge B", "Judge C"])
         self.assertEqual(list(data["protocol"]["rulings"]["Judge A"])[0], "Verdict")
-        self.assertEqual(data["budget"]["totals"]["run"]["calls"], 14)
+        self.assertEqual(data["budget"]["totals"]["run"]["calls"], 7)
         self.assertEqual((data["protocol"], data["budget"]), storage.read_run(self.runs / run_id))
 
         for name in ("protocol.md", "budget.json"):
@@ -275,10 +268,22 @@ class Configurations(unittest.TestCase):
         self.assertEqual((len(advocates), len(judges), len(advocates | judges)), (1, 3, 4))
         self.assertEqual(stages["stage-3"].max_tokens, stages["stage-1"].max_tokens)
 
-    def test_only_the_stage_with_a_compliance_check_can_run(self):
-        checked = {id for id, config in load_configs().items() if config.checker}
-        self.assertEqual(checked, {"stage-3"})
-        self.assertNotIn(load_configs()["stage-3"].checker, load_configs()["stage-3"].models.values())
+    def test_every_stage_can_run_with_seven_calls_to_its_own_models(self):
+        configs = load_configs()
+        self.assertEqual(sorted(configs), ["stage-1", "stage-2", "stage-3"])
+        for id, config in configs.items():
+            with self.subTest(id), tempfile.TemporaryDirectory() as folder:
+                client = FakeClient()
+                api = create_app(configs, KEY, Path(folder), lambda *_: client,
+                                 lambda s: None).test_client()
+                run_id = api.post("/api/runs", json={"configuration": id}).json["id"]
+                deadline = time.monotonic() + 20
+                while (run := api.get(f"/api/runs/{run_id}").json)["running"]:
+                    self.assertLess(time.monotonic(), deadline)
+                    time.sleep(0.02)
+                self.assertEqual(run["protocol"]["record"]["Status"], "COMPLETE")
+                self.assertEqual([model for _, model, _ in client.inputs],
+                                 list(config.models.values()))
 
 
 del ApiCase  # only its subclasses are tests

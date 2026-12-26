@@ -1,7 +1,7 @@
 """Checks the format of each agent's answer.
 
-The checks never depend on which verdict a judge reached. Meaning is checked by the
-compliance gate (compliance.py) and the manual review.
+The checks never depend on which verdict a judge reached. Whether the facts are
+accurate and the reasoning is sound is for the manual review.
 """
 
 import re

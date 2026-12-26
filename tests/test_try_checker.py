@@ -12,7 +12,8 @@ from pathlib import Path
 from unittest import mock
 
 from tests import try_checker
-from tests.test_run import BUSY, CUT_OFF, REJECTED, USAGE, FakeClient, answered
+from tests.test_compliance import FakeChecker
+from tests.test_run import BUSY, CUT_OFF, REJECTED, USAGE, answered
 from tests.try_checker import REVIEWS, TestError, load_cases, main, read_key
 from tribunal.client import Reply, Usage
 
@@ -39,7 +40,7 @@ class Trial(unittest.TestCase):
         self.folder = folder or Path(tempfile.mkdtemp(dir=self.home)) / "results"
 
         def client(api_key, max_tokens):
-            self.made.append(FakeClient(checks=checks))
+            self.made.append(FakeChecker(checks=checks))
             return self.made[-1]
 
         printed = io.StringIO()
@@ -194,7 +195,7 @@ class Spending(Trial):
         self.assertIn("incomplete: 1 calls", text)
 
     def test_progress_is_saved_before_a_crash(self):
-        class Broken(FakeClient):
+        class Broken(FakeChecker):
             def call(self, model, text):
                 if len(self.checked) == 2:
                     raise KeyboardInterrupt

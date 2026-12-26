@@ -132,17 +132,13 @@ every element of its profile:
 6. Write the protocol and the budget.
 
 The separate runs and their order come from the **Pack**, and the two files from
-the **Lecturer**. The checks in steps 1, 3 and 5 are **Proposed**. Steps 3 and 5 happen
-after each answer: first its format (G3, G4), then its meaning (G10).
+the **Lecturer**. The checks in steps 1, 3 and 5 are **Proposed**.
 
 ### 5.2 Inputs
 | Agent | Receives | Never receives |
 |---|---|---|
 | Advocate | The same charge sheet as every other agent, own profile, advocate format | Other advocates' arguments (Proposed) |
 | Judge | The same charge sheet, own profile, all four arguments, verdict format | Another judge's ruling (Pack) |
-
-An agent whose answer broke a rule also receives its own answer and the broken rules
-(section 8.6). This adds nothing about any other agent (Proposed).
 
 ### 5.3 Advocate output (Pack)
 | Field | Rule |
@@ -198,12 +194,11 @@ Details approved at step 5 (2026-12-25):
 | FR-11 | Models are reached through OpenRouter | Lecturer |
 | FR-12 | The project moves from one model for all roles toward several distinct models | Lecturer |
 | FR-13 | Each progression stage records its configuration, results and cost | Clarification |
-| FR-14 | Only failed calls, invalid formats and answers that break a case pack rule are asked for again, up to a fixed limit and never because of the verdict reached. Every attempt is budgeted | Proposed |
+| FR-14 | Only failed calls or invalid formats are retried, up to a fixed limit and never because of the verdict reached. Every attempt is budgeted | Proposed |
 | FR-15 | If an advocate still fails, the judges do not run. If a judge still fails, the other rulings are kept and the missing one is marked. Both files are still written, and the run is marked INCOMPLETE | Proposed |
 | FR-16 | No judge pretends to be Kant, Mill or Arendt, or claims to know what they would have decided | Pack |
 | FR-17 | Each prompt carries every element of its profile (section 4), plus the evidence rules and output format that apply to it. Judge prompts also carry FR-16 | Pack; delivery through the prompt Proposed |
 | FR-18 | A web interface, available online during grading, starts runs and shows their status, the three separate rulings side by side, usage and cost, and downloads of both run files. It also lists saved runs, without verdicts | Proposed; not a lecturer requirement |
-| FR-19 | No answer is accepted unless a compliance check finds that it meets every rule the pack sets for its author. The check only reports broken rules; the author corrects its own answer | Pack rules; the check itself is Proposed |
 
 ## 7. Success criteria and gates
 Building gates that catch real failures is mandatory (Lecturer). The gates
@@ -222,11 +217,10 @@ deliberately broken example before it is trusted.
 | G7 Failure handling | Simulated failures produce the results in FR-14 and FR-15 | An invented or silently missing verdict; a valid ruling retried because of its verdict | FR-14, FR-15 |
 | G8 Repository | Seven versioned prompts exist, each with every required element and the same reminders for both sides, only the configuration names a model or provider, and no secrets are tracked | A prompt missing its "Must admit" section or its reminders; a committed API key | FR-10, FR-17 |
 | G9 API | Every endpoint works against a fake OpenRouter client | A start without a key, from another website's form, or with an unknown configuration; an unknown file; a second run while one is active | FR-18 |
-| G10 Compliance | A checker model gives one result for every rule in section 8.6, code accepts the report, and no rule is broken | An unanswered judge question or missing admission; a skipped rule; an invented quote; a failed checker; another judge's ruling in a correction | FR-4, FR-5, FR-6, FR-16, FR-19 |
 
-G1 to G9 are deterministic. G10 is only partly so: code decides which rules are checked,
-whether the report is complete and whether its quotes are real, but a model decides whether
-a rule is met. It can miss a fault or reject a good answer, so M1 and M2 stay necessary.
+G1 to G9 are deterministic: code decides them. They cannot judge meaning, so M1 to M3 check
+every answer of a run that closes a stage. An automated check of meaning (G10) was tried and
+removed; see section 8.6.
 
 ### Manual review
 | Gate | The reviewer confirms | Covers |
@@ -269,15 +263,13 @@ and Waitress as its only dependencies; files on the server instead of a database
 |---|---|
 | `charge_sheet/` | `trb-js-001.md`, the one copy every run reads, and its checksum |
 | `prompts/` | The seven prompts |
-| `gate/` | The checker's instructions and the correction request, both versioned |
-| `config/` | One file per stage, naming the model for each agent and for the compliance check |
+| `config/` | One file per stage, naming the model for each agent |
 | `tribunal/__main__.py` | Starts the app |
 | `tribunal/server.py` | API and web page |
 | `tribunal/run.py` | Agent order, retries and run status |
 | `tribunal/inputs.py` | Loads the charge sheet and prompts, builds each agent's input |
 | `tribunal/client.py` | The only code that calls OpenRouter |
 | `tribunal/checks.py` | Output format checks |
-| `tribunal/compliance.py` | The rules, the checker's input and report, and corrections (G10) |
 | `tribunal/storage.py` | Writes and reads the two run files |
 | `web/` | The page |
 | `tests/` | Offline tests with a fake client |
@@ -301,8 +293,6 @@ and Waitress as its only dependencies; files on the server instead of a database
 | Timeout, lost connection, rate limit, server error, empty, unreadable or unfinished answer (for example, stopped by a content filter), or invalid format | Same input again, up to 3 attempts in total |
 | Missing or invalid key, no credit, rejected request | Stop the run with a clear message |
 | Answer cut off by the length limit | That agent fails without a retry |
-| Answer breaks a case pack rule | The agent corrects its own answer, up to 4 drafts in total; each draft has the 3 attempts above |
-| Checker fails or its report is not acceptable | Same check again, up to 3 attempts; then the answer is not accepted and its agent fails |
 
 An agent that still fails is handled by FR-15.
 
@@ -342,66 +332,37 @@ Details approved at step 4 (2026-12-25):
 - Accepted trade-off: the link between the distribution and the server is plain
   HTTP. The OpenRouter key never travels over it.
 
-### 8.6 Compliance gate
-*Proposed; approved on 2026-12-26 after the stage 3 audit found violations Z1 to Z9.*
+### 8.6 Compliance checker (G10): a recorded experiment
+*Not part of the application. Tried and removed on 2026-12-26.*
 
-**Rules.** The application reads them from each prompt's profile and required output and
-from the charge sheet, in the pack's wording. No second list exists that could drift.
-- Every admission, key evidence item, judge question, limit, "How to argue" sentence and
-  "Must not" sentence is its own rule. Task, tone, main focus, what matters most, the output
-  fields and E1 to E7 are rules too.
-- Background, Values, Blind spots and the books table are not checked: they describe the
-  agent and demand nothing. "Your ruling" repeats the output format. G4 checks the verdict.
+**Idea.** The stage 3 audit found violations Z1 to Z9 that G1 to G9 cannot see. A checker model
+compared each answer with 31 to 49 rules, read from the agent's own prompt and the charge
+sheet. The agent then corrected its own answer, with at most four drafts. The checker only
+reported broken rules, and no agent saw another judge's ruling.
 
-**Strict readings** (approved 2026-12-26), told to the agents since prompts 1.4:
+**Results**
+- Tested alone on the stage 3 answers, it found 32 of 37 known faults and missed 5.
+- In a full run it caused 12 corrections. The same five agents cost about 12 times as much as
+  their first drafts, and the run stopped at the spending cap after 35 calls and $1.304.
+- Prompts 1.4, written for this experiment, stay. They brought the largest improvement seen.
+
+**Why it was removed.** It cost more than the panel itself, could still miss faults, rejected
+some good answers, and often raised new objections to a corrected draft.
+
+**What is kept**
+- `gate/`: the checker's instructions and the correction request
+- `tests/compliance.py` and `tests/try_checker.py`: the checker and its test
+- `checker-tests/`: the paid test's result
+- `reviews.md`: the answer key, the test and the review of run `20261226-172636-6467`
+- The loop itself is in the Git history, from commit `447f60f` to `1e7601e`. The application
+  still opens the run that was made with it.
+
+**Strict readings** (approved 2026-12-26), stated in prompts 1.4 and used in audits:
 - Grey Worm and every judge test all four alternatives in Q2 with all four questions of E3.
   Other advocates fully test each alternative they raise.
 - Advocates use every item of their key evidence.
 - Each of an advocate's three points supports its own side. A concession can be part of a
   point, but not a whole one.
-
-**Steps.** An answer that passes G3 or G4 goes to the checker with its rules, the charge
-sheet and, for a judge, the four arguments that judge received. If a rule is broken, the
-same agent gets its original input, its own draft and the broken rules, and answers again.
-The new draft is checked in full.
-
-**Decided by code**
-- The report has one result for every rule, in order.
-- A quote is given where one is needed, and it is in the answer word for word, ignoring only
-  Markdown marks, line breaks and the shape of quotation marks.
-- One broken rule, or no acceptable report, means that the answer is not accepted.
-- A COMPLETE protocol shows a passed last check for each accepted answer.
-
-**Neutrality and isolation**
-- No rule names a preferred side or verdict. The checker is not a panel member.
-- The checker's notes stay in the protocol. An agent receives only the pack's wording and
-  passages from its own draft, so the checker cannot steer it or propose text.
-- Neither the checker nor a correction receives another judge's ruling.
-
-**Record.** The protocol lists every result with its passage and note. Drafts that broke a
-rule are kept with the rejected answers. The budget lists each check under the role
-"compliance check", apart from the panel. A run still has two files.
-
-**Testing the checker.** Before it guards a real run, the checker is tried on the 21 saved
-answers, whose faults are listed in `reviews.md` (answer key). `tests/try_checker.py` uses
-the gate's own rules, input and report check.
-- It passes only if every answer was checked and no broken rule was missed. Good rules that
-  the checker rejects are reported, because they cost corrections. Borderline rules count
-  neither way.
-- Its instructions may be adjusted to the results of stages 2 and 3 only. Stage 1 is the
-  final test.
-- Each paid test is saved in `checker-tests/` with its actual tokens and cost, and is never
-  overwritten.
-
-**Earlier stages.** `config/stage-1.toml` and `config/stage-2.toml` name no checker. They
-stay as records and cannot start a run.
-
-**Limits**
-- The checker can be wrong, and a quote proves that words are present, not that they suffice.
-- Without the checker's note, an agent may not see why a passage broke a rule. This is the
-  price of a checker that only identifies violations.
-- A judge may change its verdict while correcting. This is neither asked for nor hidden.
-- Stricter checks cost more and can end in INCOMPLETE.
 
 ## 9. Known pitfalls
 *Responses are Proposed.*
@@ -420,7 +381,7 @@ stay as records and cannot start a run.
 ### Failure risks
 | Risk | Response |
 |---|---|
-| A valid citation that does not support the claim | G3 and G4 cannot detect this; G10 may, and M1 must |
+| A valid citation that does not support the claim | G3 and G4 cannot detect this; M1 must |
 | Judges inventing book quotations | The pack's summaries are its own readings, not quotations; check in M2 |
 | Judge B giving numeric likelihoods, or Judge C using "banality of evil" as a label or slogan | Barred by their profiles; check in M2 |
 | One model in every role making the agents sound alike | Compare across progression stages |
@@ -434,8 +395,7 @@ beyond the pack's sequence; real-world criminal law; evidence excluded by E6.
 database, streaming, and parallel agent calls.
 
 ## 11. Deferred decisions
-- **Before the next real run:** whether the checker model in `config/stage-3.toml` catches
-  the known violations, tested on saved answers (paid, needs approval), and the spending cap.
+None at present. Decisions deferred earlier were resolved as follows.
 
 **Resolved at the prompt stage** (approved 2026-12-24):
 - Prompts keep the pack's original profile wording.
@@ -509,6 +469,18 @@ because hidden reasoning used up its length limit:
   Every mandatory requirement must be fulfilled, whatever its severity.
 - The compliance gate in section 8.6 is added, and prompts 1.4 state the strict readings.
   The pack's wording in the prompts is unchanged.
-- Stages 1 and 2 stay as historical records, with their violations visible.
-- Stage 3 closes only when a run is COMPLETE, every gate passes and a full audit finds no
-  violation.
+- Stages 1 and 2 keep their results, with their violations visible.
+- Stage 3 was to close only without any violation. The next decision replaced this.
+
+**Decided after the stage 3 run with the compliance gate** (2026-12-26):
+- The correction loop is removed from the application, and G10 with it. Reasons and results:
+  section 8.6.
+- All three stages can be run again, so that the progression can be repeated.
+- **Closing rule for stage 3.** The run is COMPLETE, G1 to G9 pass, and every answer is
+  audited in full. These faults must be fixed: anything that breaks a lecturer requirement
+  or an automated gate, and an invented or false fact that a ruling mainly relies on.
+- Every other fault is listed in `reviews.md` and summarized in `README.md` as a known limit
+  of the models. No mandatory requirement is dropped: the prompts still state every rule of
+  the pack, but no known method makes a model follow all of them every time.
+- One final run, and at most one more if a fault must be fixed. No run is judged or repeated
+  because of its verdicts.

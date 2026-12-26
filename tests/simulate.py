@@ -23,7 +23,7 @@ MODEL = "simulated/no-real-model"
 
 
 class SimulatedClient(FakeClient):
-    """Answers slowly, and gives one badly formatted answer and one that breaks a rule."""
+    """Answers slowly, and gives one badly formatted answer to show a retry."""
 
     def __init__(self, api_key, max_tokens):
         usage = Usage(1000, 200, 1200, Decimal("0.0015"))
@@ -31,7 +31,7 @@ class SimulatedClient(FakeClient):
         super().__init__({
             id: [Reply("answered", text=ruling if id.startswith("judge") else ARGUMENT,
                        model=MODEL, usage=usage)] for id in IDS
-        }, checks={"grey-worm": [["ADMIT-1"]]})
+        })
         self.script["judge-b"].insert(0, Reply("answered", text="Here is my ruling.\n\n" + ruling,
                                                model=MODEL, usage=usage))
 
@@ -43,7 +43,7 @@ class SimulatedClient(FakeClient):
 def main():
     folder = Path(sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp(prefix="tribunal-"))
     config = Config("simulated", "Simulated answers (no real models)", 1000,
-                    {id: MODEL for id in IDS}, MODEL)
+                    {id: MODEL for id in IDS})
     app = create_app({"simulated": config}, "no-key", folder, SimulatedClient)
     print(f"Simulated Tribunal at http://127.0.0.1:{PORT}, runs in {folder}", flush=True)
     serve(app, host="127.0.0.1", port=PORT, ident=None)
