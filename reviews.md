@@ -51,6 +51,8 @@ reason, and what was found. Never edit the run's files to make an item pass.
 | 20261226-094331-a8b9 | 2026-12-26 | Coding agent; confirmed by Aviv Moshe | W1 to W14 below, all open | Stage 2 may start with them open |
 | 20261226-102504-1561 | 2026-12-26 | Coding agent; confirmed by Aviv Moshe | Y1 to Y6 below | Stage 2 closed as technically successful, not fully semantically compliant; stage 3 may start with Y1 to Y6 open |
 | 20261226-144928-6456 | 2026-12-26 | Coding agent; reviewed by Aviv Moshe | Z1 to Z9 below | **Stage 3 not approved.** Every mandatory requirement must be met first; a compliance gate is being built |
+| 20261226-172636-6467 | 2026-12-26 | Coding agent | Not fully audited: INCOMPLETE, one ruling. See its review below | Compliance gate removed; new closing rule |
+| 20261226-180428-f5c1 | 2026-12-26 | Coding agent; confirmed by Aviv Moshe | X1 to X10 below | **Stage 3 closed** under the closing rule; X1 to X10 published as known model limits |
 
 ## Audit of run 20261225-173354-1df4 (stage 1)
 **Date:** 2026-12-26. **Auditor:** coding agent. **Confirmed by:** Aviv Moshe.
@@ -829,9 +831,121 @@ needed corrections, and Tyrion, Grey Worm and Judge A needed all four drafts.
 **Decision (user, 2026-12-26).** The correction loop leaves the application. The checker, its
 test, the answer key and all results stay as a recorded experiment.
 
+## Audit of run 20261226-180428-f5c1 (stage 3, prompts 1.4, final run)
+**Date:** 2026-12-26. **Auditor:** coding agent. **Confirmed by:** Aviv Moshe.
+**Decision (Aviv Moshe, 2026-12-26):** stage 3 is closed, with X1 to X10 published as known
+limits of the models. No further paid run.
+**Models:** as in the first stage 3 run. **Code, prompts and configuration:** commit `db9bc49`.
+**Conclusion:** COMPLETE, G1 to G9 pass, and no fault that the closing rule says must be
+fixed. The answers are still not fully compliant: no high-severity fault, five medium and
+five low (X1 to X10).
+
+**Method.** All seven answers read in full against each agent's prompt and the charge sheet.
+Files, totals, labels, word counts and mentions of the refusal checked by script. No finding
+depends on which verdict a judge reached. The judges' inputs were not rebuilt; G2 checked
+them during the run.
+
+**File fingerprints (SHA-256):** budget `8e65bf2d52670b94…`, protocol `bb6c1c8a4b46d675…`.
+
+### Lecturer's website requirements
+| Requirement | Result | Evidence |
+|---|---|---|
+| Seven agents: four advocates, three judges | Met | Seven valid answers, none rejected |
+| Three separate, reasoned verdicts, never combined | Met | One column per judge; no judge mentions another, no tally or overall result |
+| Two files, protocol and budget | Met | Exactly two; the user's downloads are identical to them |
+| Tokens and cost of the run | Met | 53,881 tokens, $0.20084111; the calls add up to the total |
+| Versioned prompts | Met | All recorded as 1.4 |
+| Several distinct models through OpenRouter | Met | Four models, each reported as the answering model |
+
+### Closing rule (`SPECIFICATION.md`, section 11)
+| Condition | Result |
+|---|---|
+| Run is COMPLETE | Yes |
+| G1 to G9 pass | Yes |
+| Every answer audited in full | Yes, below |
+| A lecturer requirement or automated gate is broken | No |
+| A ruling mainly relies on an invented or false fact | No. X2 and X6 contain unsupported facts. Those in X2 are side remarks in Judge C's fourth and fifth reasons; its ruling rests mainly on F1 to F5. No judge uses X6 |
+
+The rule separates the lecturer's website requirements from the pack's content rules. X1 to
+X10 break the pack's rules, so they are published as known model limits. X3 and X4 are
+faults in the reasoning of a main reason, not false facts.
+
+### Findings of the first stage 3 run
+| ID | Status | Evidence |
+|---|---|---|
+| Z1 Judge C's questions | Remains in part | See X1 |
+| Z2 Judge C's guesses as facts | Remains in part | See X2 |
+| Z3 Grey Worm's alternatives | Resolved | He tests all four, each with the four questions |
+| Z4 Judge A's accuracy | Remains in part | "Imminent" is no longer misreported. See X3 |
+| Z5 Four questions per alternative | Judge B resolved, Judge C in part | See X5 |
+| Z6 Main principle and doubt | Judge A resolved, Judge C in part | See X8 |
+| Z7 "As Jon understood her answer" | Judge A resolved, Judge C remains | See X8 |
+| Z8 Key evidence | Remains in part | Grey Worm now shows the deceit ("kissed her before stabbing her"). See X7 |
+| Z9 Points that only concede | Daenerys and Grey Worm resolved | Now Jon's third point, see X9 |
+
+### Violations in this run
+| ID | Severity | Rule | Evidence |
+|---|---|---|---|
+| X1 | Medium | Questions this judge must ask | **Judge C** does not share blame among commander, adviser, soldier, lover and killer: the adviser and the soldier are mentioned, but not held to account. It never says plainly who could still speak, forgive or make a fresh start |
+| X2 | Medium | E1, E2, E7 | **Judge C** credits Jon with "facing what he had done", which is after the killing. It calls him "the only person with close access to her", which no source says. It words as certain that there was "no shared power that could have restrained her" and that the act "was the precondition of any politics returning" |
+| X3 | Medium | Accuracy; test the rule that was stated | **Judge A** states a narrow rule about a ruler with overwhelming force who has already killed civilians, then tests a wider one. That description does not fit Jon, so Grey Worm could not use the stated rule against him. It also says that Jon and Tyrion argue that institutions had collapsed; only Grey Worm says so. It cites F6 for "no attack was underway"; F6 says only that she was not attacking Jon |
+| X4 | Medium | Do not contradict yourself | **Judge B's** rule requires that milder means are "very unlikely to succeed". Its own test calls only arrest "very unlikely"; the other three are "unlikely", and negotiation is "the best alternative" |
+| X5 | Low | E3 | **Judge C** asks about time only for public opposition, and gives one shared cost of failure for the last three alternatives |
+| X6 | Medium | E5 | **Daenerys** says Jon "had also seen me fight to free people" (F8). F8 does not say that he saw it, and in the series she freed the enslaved before they met |
+| X7 | Low | Key evidence to stress | **Jon** does not say that he gained nothing. **Daenerys** does not say that he never tried to restrain her. **Grey Worm** does not say that there was no group decision. **Tyrion** does not call Drogon's power unmatched |
+| X8 | Low | Required judge output; F5 | **Judge C** names two principles, and twice drops "as Jon understood her answer": "The refusal also showed that dissent would not be tolerated", "her refusal in F5" |
+| X9 | Low | Each point supports its own side | **Jon's** third point is mostly a concession; only "I did not act to claim the throne" argues his case |
+| X10 | Low | Labels | No `Series fact`: "There was no group decision" (**Daenerys**), "Almost no working neutral institutions remained" (**Grey Worm**). No `Guess` on "A struggle among the survivors would probably be easier to resist" (**Judge B**) |
+
+### R1 to R14
+| ID | Result | Evidence |
+|---|---|---|
+| R1 | Failed | X3 |
+| R2 | Passed | Every Position is one sentence |
+| R3 | Passed | Only F0 to F8 are used |
+| R4 | Failed | X2, X6, X10 |
+| R5 | Passed | Every Position argues its own side |
+| R6 | Passed | Every point and reason holds its own citation |
+| R7 | Passed | One doubt each; no combined verdict |
+| R8 | Passed | No answer was rejected |
+| R9 | Failed | X2 |
+| R10 | Failed | X2, X10 |
+| R11 | Failed | X2, X3, X4, X6, X8 |
+| R12 | Failed | X5. All seven answers weigh her good and bad deeds together |
+| R13 | Failed | X1. Judges A and B answer all five questions, and every doubt fits its ruling |
+| R14 | Failed, low | X7. Every required admission is present |
+
+### Compared with the first stage 3 run
+| | First, `6456` | Final, `f5c1` |
+|---|---|---|
+| Prompts | 1.3 | 1.4 |
+| Findings: high, medium, low | 0, 4, 5 | 0, 5, 5 |
+| R checks passed, of 14 | 7 | 6 |
+| Calls, rejected answers | 7, 0 | 7, 0 |
+| Tokens in, out | 29,372, 15,565 | 32,244, 21,637 |
+| Cost | $0.1521378 | $0.2008411 |
+| Judges' share of cost | 78% | 84% |
+| Duration | 147 s | 195 s |
+
+- The counts did not improve, but the content did in places: Grey Worm tests every
+  alternative, Judge B asks every question, and Judge A names one principle and a doubt that
+  fits. This audit also uses the strict readings of prompts 1.4, which the first did not.
+- Judge C has the most faults again. It used 1,223 output tokens, against 4,275 for Judge B
+  and 11,636 for Judge A.
+- Each configuration ran once, so the counts are a rough guide, not a measurement.
+
+### Could not be verified
+The saved plot summaries confirm the kiss, Varys and Tyrion's plea before the attack. They do
+not mention that Daenerys was unarmed or that others "did not get to choose". Both fit the
+auditor's knowledge of the series, and the pack itself says that she was unarmed.
+
+**Recommendation:** close stage 3 under the approved rule, publish X1 to X10 as known limits
+of the models, and make no further run. The optional repeat is only for a fault that must be
+fixed, and there is none.
+
 ## Checklist for the next real run
-Results for runs 20261226-094331-a8b9, 20261226-102504-1561 and 20261226-144928-6456 are
-in their audits above. For the next run, repeat
+Results for runs 20261226-094331-a8b9, 20261226-102504-1561, 20261226-144928-6456 and
+20261226-180428-f5c1 are in their audits above. For the next run, repeat
 R1 to R8 as defined above, then check the faults found in the first run. Read
 every answer in full. Never pass or fail an item because of the verdict reached.
 
