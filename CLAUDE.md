@@ -1,7 +1,7 @@
 # Tribunal: context for coding agents
 
 ## Status
-- Phase: step 9, final documents and publishing. Steps 1 to 8 are done.
+- Phase: step 10, deployment and submission. Steps 1 to 9 are done.
 - All three stages are closed: technically successful, but not fully semantically
   compliant. Open findings are in `reviews.md`: stage 1, run `20261226-094331-a8b9`, W1 to
   W14; stage 2, run `20261226-102504-1561`, Y1 to Y6; stage 3, run `20261226-180428-f5c1`,
@@ -10,8 +10,9 @@
 - The private course files left the whole Git history on 2026-12-26, before anything was
   published. Messages, dates and order are unchanged; all commit hashes changed, and the
   documents cite the new ones.
-- Next, each on the user's explicit instruction: create `main` and the public repository,
-  then step 10.
+- Public repository: https://github.com/AvivMsh/Tribunal, branch `main` only. Work on `dev`
+  and update `main` from it. Every push needs the user's approval.
+- Next, on the user's explicit instruction: step 10. Nothing is deployed yet.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
