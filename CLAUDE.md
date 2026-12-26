@@ -9,7 +9,8 @@
 - Detailed documentation is in `docs/`. Keep `README.md` short.
 - No further paid runs. Prompts stay at 1.4. Add no features beyond the approved model
   selection on the page.
-- Next: one free test run by the user with the default model, after its commit. Then step 10.
+- Two free test runs on 2026-12-26 ended INCOMPLETE with 429 errors from the providers. The
+  page therefore starts with the paid models of run `20261226-180428-f5c1`. Next: step 10.
 - The private course files left the whole Git history on 2026-12-26, before anything was
   published. Messages, dates and order are unchanged; all commit hashes changed, and the
   documents cite the new ones.
@@ -173,6 +174,7 @@ From the course assistant's guidance. These are not lecturer requirements.
 | 2026-12-26 | Stage 1 stays on Haiku for the next run before any more expensive model is considered | The user's decision, to limit cost |
 | 2026-12-26 | Prompts 1.2: final checks, worded the same for both sides and all judges. G3 checks for a one-sentence position; G3 and G4 reject labels that do not exist | Corrects the faults found in the first real run without favoring a verdict |
 | 2026-12-26 | The page offers every compatible OpenRouter model for each agent, free or paid, with prices and a free default (`google/gemma-4-31b-it:free`). No stage presets and no price limit; the stage files move to `docs/stages/` as records | More useful than presets. The lecturer requires the progression, not presets. Replaces "All three stages can be run again" |
+| 2026-12-26 | The default model of each agent is the one it had in run `20261226-180428-f5c1`; every compatible model can still be chosen. Retry logic stays as it is | Free models were rate limited in both test runs. Replaces the free default |
 | 2026-12-25 | No access code: anyone who can open the page can start a run. One run at a time and the key's spending cap stay | The lecturer can run it without sign-in or setup |
 
 ## Open questions

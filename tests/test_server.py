@@ -17,7 +17,7 @@ from tribunal.inputs import ADVOCATES, JUDGES
 from tribunal.server import ConfigError, Settings, create_app, load_settings
 
 KEY = "test-key-not-real"
-SETTINGS = Settings("maker/free", 500)
+SETTINGS = Settings(MODELS | {"judge-c": "maker/gone"}, 500)
 
 
 def entry(id, price="0.000001", **changes):
@@ -239,8 +239,11 @@ class PageAndSettings(ApiCase):
     def test_models_are_listed_with_prices_but_no_secrets(self):
         response = self.api.get("/api/models")
         data = response.json
-        self.assertEqual(sorted(data), ["agents", "default", "key_set", "models"])
-        self.assertEqual((data["key_set"], data["default"]), (True, "maker/free"))
+        self.assertEqual(sorted(data), ["agents", "key_set", "models"])
+        self.assertTrue(data["key_set"])
+        # Judge C's default is not in the list, so a free model takes its place.
+        self.assertEqual({agent["id"]: agent["default"] for agent in data["agents"]},
+                         MODELS | {"judge-c": "maker/free"})
         self.assertEqual([agent["id"] for agent in data["agents"]], IDS)
         self.assertEqual(len(data["models"]), 8)
         self.assertEqual(data["models"][0], {"id": "maker/free", "name": "maker/free", "free": True,
@@ -278,13 +281,27 @@ class SettingsFile(unittest.TestCase):
             path.write_text(text, encoding="utf-8")
             return load_settings(path)
 
+    @staticmethod
+    def toml(models, limit="500"):
+        lines = [f"{id} = {json.dumps(model)}" for id, model in models.items()]
+        return "\n".join([f"max_tokens = {limit}", "[defaults]", *lines])
+
     def test_valid_file(self):
-        self.assertEqual(self.load('default = "maker/free"\nmax_tokens = 500'), SETTINGS)
+        self.assertEqual(self.load(self.toml(SETTINGS.defaults)), SETTINGS)
         self.assertEqual(load_settings().max_tokens, 16000)
 
+    def test_defaults_are_the_models_of_the_final_run(self):
+        _, budget = storage.read_run(storage.RUNS / "20261226-180428-f5c1")
+        used = {(call["agent"], call["requested_model"]) for call in budget["calls"]}
+        defaults = load_settings().defaults
+        self.assertEqual({(a.name, defaults[a.id]) for a in ADVOCATES + JUDGES}, used)
+
     def test_invalid_files(self):
-        for text in ("", "default =", "max_tokens = 500", 'default = "a/b"', 'default = 1\nmax_tokens = 5',
-                     'default = "a/b"\nmax_tokens = 0', 'default = "a/b"\nmax_tokens = true'):
+        missing = {id: model for id, model in MODELS.items() if id != "judge-c"}
+        for text in ("", "defaults =", "max_tokens = 500", "defaults = 5\nmax_tokens = 500",
+                     self.toml(missing), self.toml(MODELS | {"judge-d": "maker/x"}),
+                     self.toml(MODELS | {"judge-a": 5}), self.toml(MODELS, "0"),
+                     self.toml(MODELS, "true")):
             with self.subTest(text), self.assertRaisesRegex(ConfigError, "models.toml"):
                 self.load(text)
 

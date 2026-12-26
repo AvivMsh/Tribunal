@@ -1,5 +1,13 @@
-# The model that the page selects first for all seven agents. Any other compatible
-# OpenRouter model can be chosen on the page. If this one is no longer offered for free,
-# the page selects another free model.
-default = "google/gemma-4-31b-it:free"
+# The model that the page selects first for each agent: the models of the final documented
+# run, 20261226-180428-f5c1. Any other compatible OpenRouter model can be chosen on the
+# page. If one of these is no longer offered, the page selects a free model instead.
 max_tokens = 16000  # length limit for one answer, including any hidden reasoning
+
+[defaults]
+jon-snow = "openai/gpt-6.1-terra"
+tyrion-lannister = "openai/gpt-6.1-terra"
+daenerys-targaryen = "openai/gpt-6.1-terra"
+grey-worm = "openai/gpt-6.1-terra"
+judge-a = "google/gemini-4-hydrogen"
+judge-b = "anthropic/claude-sonnet-5.6"
+judge-c = "deepseek/deepseek-v4-pro-0813"

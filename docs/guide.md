@@ -111,9 +111,11 @@ Never write the key in a file of this project.
 
 **Models.** The page offers every compatible text model on OpenRouter, free and paid, with
 its price. Choose one for each agent, or one for all seven. The list comes from OpenRouter
-and is refreshed every hour; `tribunal/config/models.toml` names the model selected first
-and the length limit of an answer.
+and is refreshed every hour; `tribunal/config/models.toml` names the models selected
+first, which are those of the final stage 3 run, and the length limit of an answer.
 
+- Free models are often busy: two test runs with them stopped at the first agent because the
+  providers were rate limited. Such a run is shown as INCOMPLETE.
 - Weaker models may fail the format checks; the run is then shown as INCOMPLETE.
 - OpenRouter limits free models to
   [50 requests a day](https://openrouter.ai/docs/api_reference/limits) for accounts that

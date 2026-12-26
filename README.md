@@ -30,7 +30,8 @@ python -m venv .venv
 ```
 
 **Real runs** need an [OpenRouter](https://openrouter.ai) key with a low spending cap. The
-page selects a free model first; paid models cost money. In PowerShell 7, then open http://127.0.0.1:8000:
+page starts with the paid models of the final run, about $0.20 per run; free models can be
+chosen instead. In PowerShell 7, then open http://127.0.0.1:8000:
 
 ```
 $env:OPENROUTER_API_KEY = Read-Host -MaskInput "OpenRouter key"

@@ -3,7 +3,7 @@
 // Model text only ever goes through textContent, so it is never run as HTML.
 const $ = (id) => document.getElementById(id);
 const POLL = 2000;
-let agents = []; // the panel: id, name and role
+let agents = []; // the panel: id, name, role and default model
 let shown = null; // the id of the run on the page
 let timer = null;
 
@@ -76,13 +76,13 @@ function fillMenu(menu, models, chosen) {
 async function loadModels() {
   const data = await api("models");
   agents = data.agents;
-  const first = data.default || (data.models.length ? data.models[0].id : "");
+  const first = data.models.length ? data.models[0].id : "";
   fillMenu($("all-models"), data.models, first);
   $("agents").replaceChildren(...agents.map((agent) => {
     const menu = el("select");
     menu.id = "model-" + agent.id;
     const label = el("label", [`${agent.name} (${agent.role})`, menu, el("small")]);
-    fillMenu(menu, data.models, first);
+    fillMenu(menu, data.models, agent.default || first);
     return label;
   }));
 

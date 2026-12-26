@@ -92,8 +92,8 @@ class Catalogue:
 
 
 def default_of(models, preferred):
-    """Return the preferred model's id if it is offered for free, or another free one's."""
-    if preferred in models and models[preferred].free:
+    """Return the preferred model's id if it is still offered, or a free one's."""
+    if preferred in models:
         return preferred
     return next((model.id for model in models.values() if model.free), None)
 

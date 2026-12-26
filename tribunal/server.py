@@ -29,19 +29,21 @@ class ConfigError(Exception):
 
 @dataclass(frozen=True)
 class Settings:
-    default: str  # the model selected first for every agent
+    defaults: dict  # agent id -> the model selected first
     max_tokens: int  # length limit for one answer
 
 
 def load_settings(path=SETTINGS):
     try:
         data = tomllib.loads(path.read_text(encoding="utf-8"))
-        settings = Settings(data["default"], data["max_tokens"])
-        if not isinstance(settings.default, str):
-            raise ValueError("default must be the name of a model")
+        settings = Settings(data["defaults"], data["max_tokens"])
+        if set(settings.defaults) != {agent.id for agent in ADVOCATES + JUDGES}:
+            raise ValueError("defaults must name one model for each of the seven agents")
+        if not all(isinstance(model, str) for model in settings.defaults.values()):
+            raise ValueError("every default must be the name of a model")
         if type(settings.max_tokens) is not int or settings.max_tokens < 1:
             raise ValueError("max_tokens must be a positive whole number")
-    except (OSError, KeyError, ValueError) as error:
+    except (OSError, KeyError, TypeError, ValueError) as error:
         raise ConfigError(f"{path.name}: {error}") from error
     return settings
 
@@ -98,8 +100,11 @@ def create_app(settings, api_key, runs_folder=storage.RUNS,
         models = catalogue.models()
         return jsonify(
             key_set=bool(api_key),
-            default=default_of(models, settings.default),
-            agents=[{"id": a.id, "name": a.name, "role": a.role} for a in ADVOCATES + JUDGES],
+            agents=[
+                {"id": a.id, "name": a.name, "role": a.role,
+                 "default": default_of(models, settings.defaults[a.id])}
+                for a in ADVOCATES + JUDGES
+            ],
             models=[
                 {"id": m.id, "name": m.name, "free": m.free,
                  "input_price": price(m.input_price), "output_price": price(m.output_price)}

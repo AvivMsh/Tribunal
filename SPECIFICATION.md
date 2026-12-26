@@ -263,7 +263,7 @@ and Waitress as its only dependencies; files on the server instead of a database
 |---|---|
 | `charge_sheet/` | `trb-js-001.md`, the one copy every run reads, and its checksum |
 | `prompts/` | The seven prompts |
-| `tribunal/config/models.toml` | The model selected first, and the length limit of an answer |
+| `tribunal/config/models.toml` | The model selected first for each agent, and the length limit of an answer |
 | `tribunal/__main__.py` | Starts the app |
 | `tribunal/server.py` | API and web page |
 | `tribunal/run.py` | Agent order, retries and run status |
@@ -324,7 +324,8 @@ Details approved at step 4 (2026-12-25):
   can change.
 - The list is loaded again after an hour. If that fails, the last list stays in use. Without
   any list, no run can start.
-- The default is a free model. If it is no longer offered for free, another free one is used.
+- The default models are those of the final stage 3 run, `20261226-180428-f5c1`. If one is
+  no longer offered, a free model is selected instead.
 - Both run files are created at the start and updated after every call. Results
   shown on the page always come from them.
 - A run interrupted by a shutdown is shown as INCOMPLETE.
@@ -512,3 +513,6 @@ because hidden reasoning used up its length limit:
   The recorded runs, `docs/progression.md` and `docs/stages/` show it. The files named
   above as `tribunal/config/stage-*.toml` are now in `docs/stages/`.
 - Runs started this way are not audited for meaning. G1 to G7 apply to them unchanged.
+- The default was first one free model for all seven agents. Two test runs with free models
+  ended INCOMPLETE because the providers were rate limited (429), so the defaults are now
+  the models of the final stage 3 run, which are paid. Free models can still be chosen.

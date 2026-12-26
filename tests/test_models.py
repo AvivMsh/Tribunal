@@ -49,14 +49,14 @@ class Compatible(unittest.TestCase):
 
 
 class Choices(unittest.TestCase):
-    def test_default_is_always_free(self):
+    def test_missing_default_is_replaced_by_a_free_model(self):
         models = compatible(SAMPLE, 16000)
         free = [id for id, model in models.items() if model.free]
         paid = next(id for id, model in models.items() if not model.free)
         self.assertEqual(default_of(models, free[1]), free[1])
         self.assertEqual(default_of(models, "maker/gone"), free[0])
-        self.assertEqual(default_of(models, paid), free[0])
-        self.assertIsNone(default_of({paid: models[paid]}, free[0]))
+        self.assertEqual(default_of(models, paid), paid)
+        self.assertIsNone(default_of({paid: models[paid]}, "maker/gone"))
 
     def test_prices_are_written_in_full(self):
         for amount, text in (("0", "0.00"), ("40.00000", "40.00"), ("0.1", "0.10"),
