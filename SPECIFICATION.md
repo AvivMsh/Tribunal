@@ -354,7 +354,7 @@ some good answers, and often raised new objections to a corrected draft.
 - `tests/compliance.py` and `tests/try_checker.py`: the checker and its test
 - `checker-tests/`: the paid test's result
 - `reviews.md`: the answer key, the test and the review of run `20261226-172636-6467`
-- The loop itself is in the Git history, from commit `447f60f` to `1e7601e`. The application
+- The loop itself is in the Git history, from commit `67cc054` to `3f9409a`. The application
   still opens the run that was made with it.
 
 **Strict readings** (approved 2026-12-26), stated in prompts 1.4 and used in audits:

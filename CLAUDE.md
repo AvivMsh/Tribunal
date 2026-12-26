@@ -7,9 +7,11 @@
   W14; stage 2, run `20261226-102504-1561`, Y1 to Y6; stage 3, run `20261226-180428-f5c1`,
   X1 to X10.
 - No further paid runs. Add no features. Prompts stay at 1.4.
-- Next, each on the user's explicit instruction: remove the private files from Git history,
-  create `main` and the public repository, then step 10. Rewriting history changes every
-  commit hash, so update the hashes cited in the documents afterwards.
+- The private course files left the whole Git history on 2026-12-26, before anything was
+  published. Messages, dates and order are unchanged; all commit hashes changed, and the
+  documents cite the new ones.
+- Next, each on the user's explicit instruction: create `main` and the public repository,
+  then step 10.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
@@ -84,9 +86,9 @@ basis.
 - Label recommendations as recommendations, and cite sources.
 - Never commit secrets or API keys. The user sets the OpenRouter key in their own
   terminal. Never ask for it, print it or read it.
-- `Materials/` is private. Never push this repository until the Word document and
-  `CourseRequirements.md` are removed from the whole Git history. Rewrite history
-  only on the user's explicit instruction, keeping commit messages, dates and order.
+- `Materials/` is private, ignored by Git and only on the user's computer. Never commit or
+  push it. Rewrite history only on the user's explicit instruction, keeping commit
+  messages, dates and order.
 - The application must never read from `Materials/`.
 - Never hand-edit run outputs. Report failed runs and checks as failures.
 

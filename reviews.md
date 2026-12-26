@@ -86,7 +86,7 @@ The third checked every quotation, number and severity again.
 | Verdicts never combined | Met | No tally, majority or overall result in either file |
 | Two files, protocol and budget | Met | Exactly `protocol.md` and `budget.json` |
 | Tokens and cost of the run | Met | 83,518 tokens and $0.0210494, recomputed for every call and total |
-| Seven versioned prompts | Met | All recorded as 1.1; prompts and code match commit `bcdb1b1`, made before the run |
+| Seven versioned prompts | Met | All recorded as 1.1; prompts and code match commit `7fa87dc`, made before the run |
 | Reached through OpenRouter, from one model toward several | Stage 1 only | One model answered all nine calls. Stages 2 and 3 are still to come |
 | Gates that catch real failures | Met, with a gap | G3 caught two over-long closings, but cannot see a multi-sentence Position (V3) |
 
@@ -225,7 +225,7 @@ rebuilt the judges' inputs. The findings were then challenged in a second pass. 
 depends on which verdict a judge reached.
 
 **File fingerprints (SHA-256):** protocol `943396cfd8878daf…`, budget `117c36a6247d2918…`.
-Prompts, code and configuration are those of commit `8d49ad5`, made before the run.
+Prompts, code and configuration are those of commit `4b1a782`, made before the run.
 
 ### Lecturer's website requirements
 | Requirement | Result | Evidence |
@@ -322,7 +322,7 @@ were compared with Wikipedia's plot summaries of The Bells, The Iron Throne and
 depends on which verdict a judge reached.
 
 **File fingerprints (SHA-256):** protocol `c828731564382353…`, budget `6ae8a1334a0a94cd…`.
-Prompts, code and configuration are those of commit `916f1ae`, made before the run.
+Prompts, code and configuration are those of commit `18ffe87`, made before the run.
 
 ### Lecturer's website requirements
 | Requirement | Result | Evidence |
@@ -434,7 +434,7 @@ script, judges' inputs rebuilt, series facts compared with the saved plot summar
 second pass to challenge each finding. No finding depends on which verdict a judge reached.
 
 **File fingerprints (SHA-256):** protocol `4b900c52b79c0c2b…`, budget `a40683c6692b0694…`.
-Prompts, code and configuration are those of commit `3de00cc`, made before the run.
+Prompts, code and configuration are those of commit `8ce6a84`, made before the run.
 
 ### Lecturer's website requirements
 | Requirement | Result | Evidence |
@@ -835,7 +835,7 @@ test, the answer key and all results stay as a recorded experiment.
 **Date:** 2026-12-26. **Auditor:** coding agent. **Confirmed by:** Aviv Moshe.
 **Decision (Aviv Moshe, 2026-12-26):** stage 3 is closed, with X1 to X10 published as known
 limits of the models. No further paid run.
-**Models:** as in the first stage 3 run. **Code, prompts and configuration:** commit `db9bc49`.
+**Models:** as in the first stage 3 run. **Code, prompts and configuration:** commit `d343b72`.
 **Conclusion:** COMPLETE, G1 to G9 pass, and no fault that the closing rule says must be
 fixed. The answers are still not fully compliant: no high-severity fault, five medium and
 five low (X1 to X10).
