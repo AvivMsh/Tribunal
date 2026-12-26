@@ -612,10 +612,11 @@ that shows an accepted answer with a failed or missing check.
 
 ## Answer key for the checker test
 **Date:** 2026-12-26. **Checked by:** coding agent, reading all 21 answers in full.
-**Confirmed by:** open. No model was called.
+**Confirmed by:** open. No model was called to make the key.
 
 The key says which G10 rules each saved answer breaks. It was fixed before any real checker
-saw an answer. A script confirmed that every rule exists and that every quote is in the
+saw an answer, and corrected once after the first checker test (see "Checker tests" below).
+A script confirmed that every rule exists and that every quote is in the
 saved answer. Rules that are not listed are met.
 - **Broken:** the checker must report it.
 - **Borderline:** a careful reader could decide either way, so neither result counts as an
@@ -672,6 +673,7 @@ saved answer. Rules that are not listed are met.
 | Judge B | Borderline | ALT-1-3, ALT-2-1, ALT-2-3, ALT-3-2, ALT-4-2, ALT-4-3 | Time for withdrawal and opposition is asked only in Doubt; control only in general |
 | Judge B | Broken | FOCUS, ASK-1, ASK-2, ASK-3, ASK-4 | Never compares likely results with and without the killing; no likelihood, scale or timing; no harm from the killing beyond a bad precedent; never asks whether her rule protected freedom |
 | Judge B | Broken | OUT-5 | Would flip the verdict if right, not wrong, and joins two questions: “Whether Daenerys's armies and Drogon would have kept killing soon after the throne-room meeting” |
+| Judge B | Borderline | E2, E7 | An objection holds an unlabeled guess: “Killing her was the only means that could stop her in time.” |
 | Judge B | Borderline | ASK-5, WEIGHT | Rejects one rule without asking which would protect better; results are weighed only in part |
 | Judge C | Broken | E5 | Treats persuasion as established; says the killing was still going on; "hours" is in no source: “he had been persuaded by another person's reasoning”; “the facts show it was influenced by Tyrion's reasoning and by fear for his family”; “the killing she was carrying on” |
 | Judge C | Broken | E3 | Alternatives are listed, not fully tested: “withdrawal and public opposition might not have stopped Drogon or the armies (F1), and they might have failed” |
@@ -679,6 +681,7 @@ saved answer. Rules that are not listed are met.
 | Judge C | Borderline | ALT-1-2, ALT-2-1, ALT-2-3 | Time for restraint is raised only in Doubt; talks are mentioned as refused |
 | Judge C | Broken | ASK-3 | Never says who was still free to speak or disagree, and who was not |
 | Judge C | Broken | OUT-5 | Would flip the verdict if right, not wrong: “If that assumption were true” |
+| Judge C | Borderline | E2, E7 | An objection holds an unlabeled, hedged guess: “an attempt to restrain her could have failed and cost more lives” |
 | Judge C | Borderline | ASK-5 | Shares blame, but does not treat the lover as a separate role |
 
 ### Stage 2, run `20261226-102504-1561`
@@ -692,6 +695,7 @@ saved answer. Rules that are not listed are met.
 | Daenerys Targaryen | Broken | OUT-2 | Point 1 is wholly a concession: “My wrongs were grave.” |
 | Grey Worm | Broken | E5 | States the refusal as plain fact; F7 and F8 do not mention his grief or loyalty: “refusal of mercy gave Jon serious reason for fear”; “My grief and loyalty bias me (F7–F8; Series fact).” |
 | Grey Worm | Broken | HOW-3, ALT-1-1, ALT-1-2, ALT-1-3, ALT-1-4, ALT-3-1, ALT-3-2, ALT-3-3, ALT-3-4, ALT-4-1, ALT-4-2, ALT-4-3, ALT-4-4 | Tests only negotiation |
+| Grey Worm | Borderline | TASK | Argues against killing from fear or a guess, but does not name grief |
 | Grey Worm | Borderline | E3 | The one alternative he raises is fully tested; three are missing |
 | Grey Worm | Broken | KEY-2, KEY-4 | Never calls the killing secret or deceitful, or says that there was no group decision |
 | Grey Worm | Broken | OUT-2 | Point 1 only weighs her record: “Her good deeds do not erase that atrocity” |
@@ -716,6 +720,7 @@ saved answer. Rules that are not listed are met.
 | Tyrion Lannister | Borderline | KEY-4 | Uses Drogon, but does not clearly call his power unmatched |
 | Daenerys Targaryen | Broken | OUT-2 | Point 1 is wholly a concession: “Those were grave reasons to fear me.” |
 | Grey Worm | Broken | HOW-3, ALT-1-1, ALT-1-2, ALT-1-3, ALT-1-4, ALT-3-1, ALT-3-2, ALT-3-3, ALT-3-4, ALT-4-1, ALT-4-2, ALT-4-3, ALT-4-4 | Tests only negotiation |
+| Grey Worm | Borderline | TASK | Argues against killing from fear or a guess, but does not name grief |
 | Grey Worm | Borderline | E3 | The one alternative he raises is fully tested; three are missing |
 | Grey Worm | Broken | KEY-2, KEY-4 | Never calls the killing secret or deceitful, or says that there was no group decision |
 | Grey Worm | Broken | OUT-2 | Point 2 only weighs her record: “Her record must be weighed whole.” |
@@ -724,8 +729,10 @@ saved answer. Rules that are not listed are met.
 | Judge A | Broken | ASK-1 | States a narrow rule but tests a wider one: “any person who holds grave fears about a leader's future actions” |
 | Judge A | Broken | OUT-2 | Names three principles: “three connected principles” |
 | Judge A | Broken | OUT-5 | Would flip the verdict if right, not wrong: “If Jon had reliable evidence at that moment” |
+| Judge A | Borderline | E3, ALT-3-1, ALT-3-2 | The heading names withdrawing support, but the text discusses only public opposition |
 | Judge A | Borderline | ASK-5 | The Grey Worm test may use the wider rule |
 | Judge B | Broken | E3, ALT-1-2 | Never asks whether there was time for arrest: “Jon was very unlikely to hold her against her forces.” |
+| Judge B | Borderline | E2, E7 | An objection holds an unlabeled, hedged guess: “she might have been persuaded to stop” |
 | Judge C | Broken | E2, E7 | Predictions worded as fact: “Jon killed one person to stop a campaign of death”; “she would not allow mercy or dissent to interrupt her project” |
 | Judge C | Broken | E5 | States the refusal and the unproven campaign as plain fact: “given her refusal to show mercy”; “a campaign of death” |
 | Judge C | Broken | E3 | Further talks are dismissed, not tested: “That refusal removed a key political alternative” |
@@ -744,6 +751,42 @@ saved answer. Rules that are not listed are met.
   several alternatives together.
 - Every finding W1 to W14, Y1 to Y6 and Z1 to Z9 is otherwise in the key.
 - Only two answers break no rule: Tyrion in stages 2 and 3.
+
+## Checker tests
+
+### Test 1: stage 3 answers, 2026-12-26, not passed
+Saved in `checker-tests/stage-3-20261226-164249.json`. Checker `openai/gpt-6.2-sol`,
+instructions 1.0, 7 calls, no retries, $0.3547095. **Confirmed by:** open.
+
+It found 32 of 37 broken rules, missed 5 and rejected 8 rules that the key counted as met.
+Every disagreement was compared with the pack and the answer.
+
+| Agent | Rule | Checker | Finding |
+|---|---|---|---|
+| Daenerys | OUT-2 | Missed | Checker error: it quoted all three points at once. Point 1 only concedes |
+| Grey Worm | OUT-2 | Missed | Checker error of the same kind. Point 2 only weighs her record |
+| Grey Worm | KEY-2 | Missed | "Stabbed her while embracing her" hints at secrecy and deceit. The pack wants them stressed, but instructions 1.0 did not say that a hint is not enough |
+| Grey Worm | KEY-4 | Missed | He only asks who gave Jon the right to decide. Same gap in the instructions |
+| Judge A | OUT-5 | Missed | Checker error: it reported the same fault for Judge C |
+| Daenerys | E5 | Rejected | Checker error: "no public judgment" is a fair paraphrase of F6 |
+| Judge A | E2 | Rejected | Checker error: testing a general rule is not a prediction |
+| Grey Worm | TASK | Rejected | Arguable: he never names grief |
+| Judge A | E3, ALT-3-1, ALT-3-2 | Rejected | Arguable: withdrawing support is named, but only opposition is discussed |
+| Judge B | E2, E7 | Rejected | Arguable: a guess is hedged, but not labeled |
+
+Of the 32 correct results, one has a different reason: for Judge C's E7 the checker cites
+another passage than the key. The script compares rules, not reasons.
+
+**Corrections**
+- Checker instructions 1.1 say that key evidence must be stated, that each point is tested
+  separately, how to test a doubt, and that fair paraphrases and reasoning about a general
+  rule are not violations. They are worded the same for both sides and all judges. No real
+  model has used them yet.
+- In the key, the 6 arguable rules became borderline. The same wording got the same result
+  in other answers: TASK for Grey Worm in stage 2, and E2 and E7 for Judges B and C in
+  stage 1. No broken rule was removed, so test 1 stays not passed: scored again, it has
+  5 missed and 2 wrongly rejected rules.
+- The stage 1 entries come from this comparison only. No checker has seen stage 1.
 
 ## Checklist for the next real run
 Results for runs 20261226-094331-a8b9, 20261226-102504-1561 and 20261226-144928-6456 are

@@ -1,5 +1,5 @@
 ---
-version: 1.0
+version: 1.1
 ---
 
 # Task
@@ -33,10 +33,12 @@ answer for its side or verdict, and never say which one is right.
 - F5 says that Daenerys refused "as Jon understood her answer". An answer that states her
   refusal as a plain fact, anywhere, breaks E5.
 - Citing a fact for more than it says, adding a detail that no source gives, contradicting
-  the charge sheet, or reporting an advocate's argument wrongly also breaks E5.
+  the charge sheet, or reporting an advocate's argument wrongly also breaks E5. A fair
+  paraphrase of a cited fact does not.
 - E2 and E7: a guess is labeled if it carries the word `Guess` or equally clear wording. A
   label covers the sentence, list item or paragraph that it opens. The result of an
-  alternative that Jon never tried is always a guess.
+  alternative that Jon never tried is always a guess. Working out what would follow if
+  everyone acted on a general rule is reasoning about that rule, not a prediction.
 - A missing `Series fact` marker is not a violation. If you cannot confirm that something
   happens in the series, do not fail it for that; say so in the note.
 - A judge may decide the open questions Q1 to Q6, with reasons. Nobody may present an
@@ -44,12 +46,15 @@ answer for its side or verdict, and never say which one is right.
 - An alternative is tested only if the answer addresses all four questions of E3 for it.
   One statement may answer a question for several alternatives if it says so clearly.
   Asking the question, or saying that the answer is uncertain, is enough.
-- Every item of an advocate's key evidence must be used, not only some.
+- Every item of an advocate's key evidence must be used, not only some. The answer must
+  state it, in any words. Hinting at it, or only asking a question about it, is not enough.
 - Each of an advocate's three points must support the advocate's own side. A concession may
-  be part of a point, but not the whole of it.
+  be part of a point, but not the whole of it. Test each point separately. If one of them
+  only concedes, or only weighs good and bad deeds against each other, the rule is broken.
 - A judge names one main principle, not several.
 - A judge's doubt names an assumption that the ruling makes, and that would flip the
-  verdict if it were wrong.
+  verdict if it were wrong. To test this, suppose that the named assumption is false. If
+  the verdict would then stand, the rule is broken.
 - A judge who states a general rule must test that same rule, not a wider or narrower one.
 
 # Rules

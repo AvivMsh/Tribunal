@@ -9,11 +9,14 @@
 - Step 8, stage 3, is **not approved**: run `20261226-144928-6456` left Z1 to Z9. Every
   mandatory requirement must be fulfilled, whatever its severity.
 - Now: the compliance gate G10 (`SPECIFICATION.md`, section 8.6) and prompts 1.4 are built
-  and tested offline with simulated answers. No real model has checked an answer yet.
+  and tested offline with simulated answers. No run has used them yet.
 - The answer key for 21 saved answers is in `reviews.md`. `tests/try_checker.py` compares
-  the checker with it, and is tested offline only.
-- Next, each needing approval: that paid test, a higher spending cap, one new stage 3 run,
-  and its full audit. No paid call is approved.
+  the checker with it.
+- The first paid checker test, on stage 3 answers, did **not pass**: 5 of 37 broken rules
+  were missed (`reviews.md`, "Checker tests"). Checker instructions 1.1 and the key were
+  corrected offline.
+- Next, each needing approval: a higher spending cap, new checker tests on stages 2 and 3,
+  the final one on stage 1, one new stage 3 run and its full audit. No paid call is approved.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
