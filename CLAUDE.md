@@ -16,7 +16,8 @@
   documents cite the new ones.
 - Public repository: https://github.com/AvivMsh/Tribunal, branch `main` only. Work on `dev`
   and update `main` from it. Every push needs the user's approval.
-- Step 10 starts only on the user's explicit instruction. Nothing is deployed yet.
+- Deployment was approved on 2026-12-26 and follows `docs/deployment.md`. The user does the
+  AWS console steps. The website has its own OpenRouter key with a $1 limit that resets daily.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 

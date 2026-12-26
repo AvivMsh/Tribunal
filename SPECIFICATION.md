@@ -279,7 +279,7 @@ and Waitress as its only dependencies; files on the server instead of a database
 | `docs/stages/` | The configuration of each progression stage, kept as a record |
 | `docs/reviews.md` | Results of the manual gates and the G1 comparison |
 | `docs/` | Also the guide, the model progression and the known limitations |
-| `requirements.txt`, `deploy/`, `DEPLOY.md` | Dependencies, Linux service file, deployment steps |
+| `requirements.txt`, `deploy/`, `docs/deployment.md` | Dependencies, Linux service file, deployment steps |
 
 ### 8.2 Runs
 - One run at a time, in the background. Agents are called one after another.

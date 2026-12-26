@@ -47,6 +47,7 @@ $env:OPENROUTER_API_KEY = Read-Host -MaskInput "OpenRouter key"
 | `charge_sheet/`, `prompts/` | What the agents receive |
 | `runs/` | Protocol and budget of every real run |
 | `tests/` | Offline tests |
+| `deploy/` | Service file for the server |
 | `experiments/` | A compliance checker that was tried and removed |
 | `docs/` | Detailed documentation |
 
@@ -56,4 +57,5 @@ $env:OPENROUTER_API_KEY = Read-Host -MaskInput "OpenRouter key"
 - [Known limitations](docs/limitations.md): the models do not follow every content rule of
   the case, and the faults found are listed openly
 - [Reviews](docs/reviews.md): the full audits
+- [Deployment](docs/deployment.md): how it is put online
 - [CLAUDE.md](CLAUDE.md): context file for coding agents
