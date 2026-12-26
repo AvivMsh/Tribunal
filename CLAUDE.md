@@ -3,9 +3,10 @@
 ## Status
 - Phase: step 10, deployment and submission. Steps 1 to 9 are done.
 - All three stages are closed: technically successful, but not fully semantically
-  compliant. Open findings are in `reviews.md`: stage 1, run `20261226-094331-a8b9`, W1 to
+  compliant. Open findings are in `docs/reviews.md`: stage 1, run `20261226-094331-a8b9`, W1 to
   W14; stage 2, run `20261226-102504-1561`, Y1 to Y6; stage 3, run `20261226-180428-f5c1`,
   X1 to X10.
+- Detailed documentation is in `docs/`. Keep `README.md` short.
 - No further paid runs. Add no features. Prompts stay at 1.4.
 - The private course files left the whole Git history on 2026-12-26, before anything was
   published. Messages, dates and order are unchanged; all commit hashes changed, and the
@@ -153,6 +154,7 @@ From the course assistant's guidance. These are not lecturer requirements.
 | 2026-12-26 | Stage 1 is recorded as technically successful but not fully semantically compliant. Stage 2 may start with W1 to W14 open | Three prompt versions did not stop these faults; stage 2 tests whether other models do. Relaxes the next rule for this step only |
 | 2026-12-26 | Stage 2 is recorded as technically successful but not fully semantically compliant. Stage 3 may start with Y1 to Y6 open | None undermines a ruling's main reasons. Relaxes the fix-every-violation rule for this step only |
 | 2026-12-26 | Stage 3 is not approved with Z1 to Z9. It closes only with a COMPLETE run, passing gates and an audit without violations | The user requires every lecturer and pack requirement to be met |
+| 2026-12-26 | Repository layout: the page and configuration in `tribunal/`, the former checker in `experiments/`, details in `docs/`, graded deliverables at the top level, a short `README.md` | Easier for the lecturer to review |
 | 2026-12-26 | Stage 3 is closed with run `20261226-180428-f5c1`; X1 to X10 are published as known model limits. No further paid runs | The run meets the closing rule below |
 | 2026-12-26 | G10 and its correction loop leave the application; checker, tests, key and results stay as an experiment | Reached the cap at $1.304 without completing a run; 65% of that was the checker |
 | 2026-12-26 | New closing rule for stage 3: COMPLETE, G1 to G9 pass, full audit. Must be fixed: a broken lecturer requirement or gate, or an invented or false fact that a ruling mainly relies on. Other faults are published as known model limits. One final run, at most one more | Replaces "an audit without violations" and "every violation is fixed". No method makes a model follow every rule every time |
@@ -194,13 +196,13 @@ After grading: save online runs, then delete the AWS resources and OpenRouter ke
 ## Real-run review checklist
 Work from the files, not from conversation memory. After every real run:
 1. Read the saved protocol and budget of that run.
-2. Complete every item, R1 to R14, in `reviews.md`. They include:
+2. Complete every item, R1 to R14, in `docs/reviews.md`. They include:
    - whether cited facts genuinely support each argument and reason (R1)
    - whether each position is one sentence (R2)
    - whether any answer cites a nonexistent fact, such as F9 (R3)
    - every other known limit of G3 and G4 (R4 to R8)
    - every fault found in the first real run (R9 to R14)
-3. Record results and evidence in `reviews.md`, including failures.
+3. Record results and evidence in `docs/reviews.md`, including failures.
 4. Apply the closing rule (`SPECIFICATION.md`, section 11). Never judge a run by which
    verdicts it reached.
 

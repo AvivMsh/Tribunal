@@ -208,7 +208,7 @@ deliberately broken example before it is trusted.
 ### Automated
 | Gate | Passes when | Must catch | Covers |
 |---|---|---|---|
-| G1 Charge sheet | The charge sheet file was compared once with the pack's wording in 3.1 to 3.4, with the result recorded in `reviews.md`; every run then matches its stored checksum | An altered or missing fact | FR-1 |
+| G1 Charge sheet | The charge sheet file was compared once with the pack's wording in 3.1 to 3.4, with the result recorded in `docs/reviews.md`; every run then matches its stored checksum | An altered or missing fact | FR-1 |
 | G2 Isolation | The input built for each of the seven agents matches 5.2, checked before the call is sent | A ruling leaked to another judge | FR-2, FR-3 |
 | G3 Advocate format | All fields are present, the position is one sentence, every F, Q or E label cited exists, there are exactly three numbered points, each cites at least one of F0 to F8, and the closing is within 120 words | A point that cites only a series fact; a two-sentence position; a made-up F9 | FR-4, FR-5 |
 | G4 Judge format | The verdict is exactly one allowed value, all fields are present, every label cited exists, and there are at least two numbered reasons, each citing F0 to F8 or a marked series fact | "PARTLY JUSTIFIED"; a made-up F9 | FR-4, FR-5 |
@@ -275,7 +275,8 @@ and Waitress as its only dependencies; files on the server instead of a database
 | `tests/` | Offline tests with a fake client |
 | `experiments/` | The former compliance checker (section 8.6); the application does not use it |
 | `runs/<run-id>/` | `protocol.md` and `budget.json` |
-| `reviews.md` | Results of the manual gates and the G1 comparison |
+| `docs/reviews.md` | Results of the manual gates and the G1 comparison |
+| `docs/` | Also the guide, the model progression and the known limitations |
 | `requirements.txt`, `deploy/`, `DEPLOY.md` | Dependencies, Linux service file, deployment steps |
 
 ### 8.2 Runs
@@ -353,7 +354,7 @@ some good answers, and often raised new objections to a corrected draft.
 **What is kept**
 - `experiments/compliance_checker/`: the checker's instructions, the correction request, the
   code with its tests, and the paid test's result in `results/`
-- `reviews.md`: the answer key, the test and the review of run `20261226-172636-6467`
+- `docs/reviews.md`: the answer key, the test and the review of run `20261226-172636-6467`
 - The loop itself is in the Git history, from commit `67cc054` to `3f9409a`. The application
   still opens the run that was made with it.
 
@@ -421,7 +422,7 @@ None at present. Decisions deferred earlier were resolved as follows.
 - Spending cap: $1 on the OpenRouter key, without a reset, and automatic top-up off.
 - Reasoning settings are not sent, so the model's default applies.
 
-**Changed after the first real run** (2026-12-26). Its audit in `reviews.md` found
+**Changed after the first real run** (2026-12-26). Its audit in `docs/reviews.md` found
 answers that broke the pack's rules:
 - Prompts 1.2 add only the list of final checks. The pack's wording stays unchanged.
 - G3 also requires a one-sentence position. G3 and G4 also reject labels that do not
@@ -437,7 +438,7 @@ because hidden reasoning used up its length limit:
 
 **Decided after the third real run** (2026-12-26):
 - Stage 1 is technically successful but not fully semantically compliant. Its open
-  findings, W1 to W14, are in `reviews.md`.
+  findings, W1 to W14, are in `docs/reviews.md`.
 - Stage 2 may start with these findings open. This relaxes the rule above, that every
   violation is fixed before a stage is approved, for this step only. The findings still
   count as violations, and stage 2 is reviewed against the same checklist.
@@ -451,7 +452,7 @@ because hidden reasoning used up its length limit:
 
 **Decided after the stage 2 run** (2026-12-26):
 - Stage 2 is technically successful but not fully semantically compliant. Its open
-  findings, Y1 to Y6, are in `reviews.md`.
+  findings, Y1 to Y6, are in `docs/reviews.md`.
 - Stage 3 may start with these findings open. This again relaxes the fix-every-violation
   rule for this step only. The findings still count as violations, and stage 3 is reviewed
   against the same checklist.
@@ -465,7 +466,7 @@ because hidden reasoning used up its length limit:
   prices on this date. The run's budget records the actual cost.
 
 **Decided after the first stage 3 run** (2026-12-26):
-- Stage 3 is **not approved**: its answers break pack rules (Z1 to Z9 in `reviews.md`).
+- Stage 3 is **not approved**: its answers break pack rules (Z1 to Z9 in `docs/reviews.md`).
   Every mandatory requirement must be fulfilled, whatever its severity.
 - The compliance gate in section 8.6 is added, and prompts 1.4 state the strict readings.
   The pack's wording in the prompts is unchanged.
@@ -479,7 +480,7 @@ because hidden reasoning used up its length limit:
 - **Closing rule for stage 3.** The run is COMPLETE, G1 to G9 pass, and every answer is
   audited in full. These faults must be fixed: anything that breaks a lecturer requirement
   or an automated gate, and an invented or false fact that a ruling mainly relies on.
-- Every other fault is listed in `reviews.md` and summarized in `README.md` as a known limit
+- Every other fault is listed in `docs/reviews.md` and summarized in `docs/limitations.md` as a known limit
   of the models. No mandatory requirement is dropped: the prompts still state every rule of
   the pack, but no known method makes a model follow all of them every time.
 - One final run, and at most one more if a fault must be fixed. No run is judged or repeated
@@ -488,5 +489,5 @@ because hidden reasoning used up its length limit:
 **Decided after the final stage 3 run** (2026-12-26):
 - Stage 3 is closed under this rule with run `20261226-180428-f5c1`. It broke no lecturer
   requirement or automated gate, and no ruling mainly relies on an invented or false fact.
-- Its answers still break pack rules (X1 to X10 in `reviews.md`). They are published as known
+- Its answers still break pack rules (X1 to X10 in `docs/reviews.md`). They are published as known
   limits of the models. No further paid run is planned.

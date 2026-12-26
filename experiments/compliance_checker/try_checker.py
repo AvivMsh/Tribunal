@@ -6,7 +6,7 @@
 STAGE is 1, 2 or 3. Stages 2 and 3 are for adjusting the checker's instructions. Stage 1 is
 the final test, so its results must not be used to adjust them.
 
-The expected results are the answer key in reviews.md. The rules, the checker's input and
+The expected results are the answer key in docs/reviews.md. The rules, the checker's input and
 the test of its report are those that the application used while it had this gate. The test
 passes only if every answer was checked and no broken rule was missed. Each paid test is saved in results/.
 """
@@ -30,7 +30,7 @@ from tribunal.client import RETRY, STOP_RUN, OpenRouterClient
 from tribunal.inputs import ADVOCATES, JUDGES, ROOT, load_charge_sheet, load_prompt
 from tribunal.run import ATTEMPTS, WAITS
 
-REVIEWS = ROOT / "reviews.md"
+REVIEWS = ROOT / "docs" / "reviews.md"
 RESULTS = Path(__file__).resolve().parent / "results"
 CHECKER = "openai/gpt-6.2-sol"
 MAX_TOKENS = 16000
