@@ -1,0 +1,300 @@
+{
+  "run_id": "20261226-102504-1561",
+  "case": "TRB-JS-001",
+  "status": "COMPLETE",
+  "configuration": "stage-2",
+  "calls": [
+    {
+      "number": 1,
+      "agent": "Jon Snow",
+      "role": "advocate",
+      "attempt": 1,
+      "requested_model": "openai/gpt-6.1-terra",
+      "answering_model": "openai/gpt-6.1-terra",
+      "generation_id": "gen-1798280707-53gswnqknD82QTvW7yaC",
+      "outcome": "answered",
+      "detail": "",
+      "latency_seconds": 13.744,
+      "prompt_tokens": 2474,
+      "completion_tokens": 913,
+      "total_tokens": 3387,
+      "cost_usd": "0.00765675"
+    },
+    {
+      "number": 2,
+      "agent": "Tyrion Lannister",
+      "role": "advocate",
+      "attempt": 1,
+      "requested_model": "openai/gpt-6.1-terra",
+      "answering_model": "openai/gpt-6.1-terra",
+      "generation_id": "gen-1798280720-MXGKCJzbObkMio1eGXwS",
+      "outcome": "answered",
+      "detail": "",
+      "latency_seconds": 21.37,
+      "prompt_tokens": 2520,
+      "completion_tokens": 1386,
+      "total_tokens": 3906,
+      "cost_usd": "0.01007925"
+    },
+    {
+      "number": 3,
+      "agent": "Daenerys Targaryen",
+      "role": "advocate",
+      "attempt": 1,
+      "requested_model": "openai/gpt-6.1-terra",
+      "answering_model": "openai/gpt-6.1-terra",
+      "generation_id": "gen-1798280741-HyarhL0SI9S4skCJwoVP",
+      "outcome": "answered",
+      "detail": "",
+      "latency_seconds": 12.492,
+      "prompt_tokens": 2486,
+      "completion_tokens": 832,
+      "total_tokens": 3318,
+      "cost_usd": "0.00726675"
+    },
+    {
+      "number": 4,
+      "agent": "Grey Worm",
+      "role": "advocate",
+      "attempt": 1,
+      "requested_model": "openai/gpt-6.1-terra",
+      "answering_model": "openai/gpt-6.1-terra",
+      "generation_id": "gen-1798280753-6jv9kN6WbzrmpkHqaT6a",
+      "outcome": "answered",
+      "detail": "",
+      "latency_seconds": 13.286,
+      "prompt_tokens": 2472,
+      "completion_tokens": 965,
+      "total_tokens": 3437,
+      "cost_usd": "0.00791425"
+    },
+    {
+      "number": 5,
+      "agent": "Judge A",
+      "role": "judge",
+      "attempt": 1,
+      "requested_model": "anthropic/claude-sonnet-5.6",
+      "answering_model": "anthropic/claude-sonnet-5.6",
+      "generation_id": "gen-1798280767-hahSKeXLbGp4pP0gNA0F",
+      "outcome": "answered",
+      "detail": "",
+      "latency_seconds": 34.038,
+      "prompt_tokens": 8150,
+      "completion_tokens": 4278,
+      "total_tokens": 12428,
+      "cost_usd": "0.05908"
+    },
+    {
+      "number": 6,
+      "agent": "Judge B",
+      "role": "judge",
+      "attempt": 1,
+      "requested_model": "anthropic/claude-sonnet-5.6",
+      "answering_model": "anthropic/claude-sonnet-5.6",
+      "generation_id": "gen-1798280801-sdAjsHG1zus3zrT1cbX1",
+      "outcome": "invalid format",
+      "detail": "reason 3 cites no fact (F0 to F8 or a Series fact)",
+      "latency_seconds": 27.331,
+      "prompt_tokens": 8168,
+      "completion_tokens": 3573,
+      "total_tokens": 11741,
+      "cost_usd": "0.052066"
+    },
+    {
+      "number": 7,
+      "agent": "Judge B",
+      "role": "judge",
+      "attempt": 2,
+      "requested_model": "anthropic/claude-sonnet-5.6",
+      "answering_model": "anthropic/claude-sonnet-5.6",
+      "generation_id": "gen-1798280829-1NnBbqYt3pjwfcYlmzEy",
+      "outcome": "answered",
+      "detail": "",
+      "latency_seconds": 27.505,
+      "prompt_tokens": 8168,
+      "completion_tokens": 3529,
+      "total_tokens": 11697,
+      "cost_usd": "0.051626"
+    },
+    {
+      "number": 8,
+      "agent": "Judge C",
+      "role": "judge",
+      "attempt": 1,
+      "requested_model": "anthropic/claude-sonnet-5.6",
+      "answering_model": "anthropic/claude-sonnet-5.6",
+      "generation_id": "gen-1798280856-X9LKQr3VZlvDpTDa8Jmi",
+      "outcome": "answered",
+      "detail": "",
+      "latency_seconds": 33.875,
+      "prompt_tokens": 8164,
+      "completion_tokens": 4407,
+      "total_tokens": 12571,
+      "cost_usd": "0.060398"
+    }
+  ],
+  "totals": {
+    "run": {
+      "calls": 8,
+      "prompt_tokens": 42602,
+      "completion_tokens": 19883,
+      "total_tokens": 62485,
+      "cost_usd": "0.25608700",
+      "calls_not_reporting": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "cost_usd": 0
+      }
+    },
+    "by_role": {
+      "advocate": {
+        "calls": 4,
+        "prompt_tokens": 9952,
+        "completion_tokens": 4096,
+        "total_tokens": 14048,
+        "cost_usd": "0.03291700",
+        "calls_not_reporting": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      "judge": {
+        "calls": 4,
+        "prompt_tokens": 32650,
+        "completion_tokens": 15787,
+        "total_tokens": 48437,
+        "cost_usd": "0.223170",
+        "calls_not_reporting": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "cost_usd": 0
+        }
+      }
+    },
+    "by_agent": {
+      "Jon Snow": {
+        "calls": 1,
+        "prompt_tokens": 2474,
+        "completion_tokens": 913,
+        "total_tokens": 3387,
+        "cost_usd": "0.00765675",
+        "calls_not_reporting": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      "Tyrion Lannister": {
+        "calls": 1,
+        "prompt_tokens": 2520,
+        "completion_tokens": 1386,
+        "total_tokens": 3906,
+        "cost_usd": "0.01007925",
+        "calls_not_reporting": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      "Daenerys Targaryen": {
+        "calls": 1,
+        "prompt_tokens": 2486,
+        "completion_tokens": 832,
+        "total_tokens": 3318,
+        "cost_usd": "0.00726675",
+        "calls_not_reporting": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      "Grey Worm": {
+        "calls": 1,
+        "prompt_tokens": 2472,
+        "completion_tokens": 965,
+        "total_tokens": 3437,
+        "cost_usd": "0.00791425",
+        "calls_not_reporting": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      "Judge A": {
+        "calls": 1,
+        "prompt_tokens": 8150,
+        "completion_tokens": 4278,
+        "total_tokens": 12428,
+        "cost_usd": "0.05908",
+        "calls_not_reporting": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      "Judge B": {
+        "calls": 2,
+        "prompt_tokens": 16336,
+        "completion_tokens": 7102,
+        "total_tokens": 23438,
+        "cost_usd": "0.103692",
+        "calls_not_reporting": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      "Judge C": {
+        "calls": 1,
+        "prompt_tokens": 8164,
+        "completion_tokens": 4407,
+        "total_tokens": 12571,
+        "cost_usd": "0.060398",
+        "calls_not_reporting": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "cost_usd": 0
+        }
+      }
+    },
+    "by_model": {
+      "openai/gpt-6.1-terra": {
+        "calls": 4,
+        "prompt_tokens": 9952,
+        "completion_tokens": 4096,
+        "total_tokens": 14048,
+        "cost_usd": "0.03291700",
+        "calls_not_reporting": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      "anthropic/claude-sonnet-5.6": {
+        "calls": 4,
+        "prompt_tokens": 32650,
+        "completion_tokens": 15787,
+        "total_tokens": 48437,
+        "cost_usd": "0.223170",
+        "calls_not_reporting": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "cost_usd": 0
+        }
+      }
+    }
+  }
+}

@@ -413,3 +413,10 @@ because hidden reasoning used up its length limit:
   stage 1, so the models are the only planned difference.
 - Estimated cost: about $0.29 per run, from the last stage 1 run's token use and
   OpenRouter's prices on this date. The run's budget records the actual cost.
+
+**Decided after the stage 2 run** (2026-12-26):
+- Stage 2 is technically successful but not fully semantically compliant. Its open
+  findings, Y1 to Y6, are in `reviews.md`.
+- Stage 3 may start with these findings open. This again relaxes the fix-every-violation
+  rule for this step only. The findings still count as violations, and stage 3 is reviewed
+  against the same checklist.

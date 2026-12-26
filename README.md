@@ -3,10 +3,9 @@
 Seven AI agents examine one hard decision from a well-known story and return
 three separate, reasoned verdicts. The verdicts are never combined.
 
-**Status:** the application works. Stage 1, with one model, is technically
-successful but not fully compliant: its [review](reviews.md) lists answers that still
-break the case's rules. Stage 2, with two models, is
-prepared but has not been run yet.
+**Status:** the application works. Stage 1, with one model, and stage 2, with two, are
+technically successful but not fully compliant: their [reviews](reviews.md) list answers
+that still break the case's rules. Stage 3, with four models, is being planned.
 
 ## The case
 TRB-JS-001: was Jon Snow justified in killing Daenerys Targaryen on purpose,
@@ -127,6 +126,7 @@ cost so that stages can be compared. The plan is one model, then two, then four.
 | 1 (first run) | One model for all seven agents: `anthropic/claude-haiku-5.5`, prompts 1.1 | [protocol](runs/20261225-173354-1df4/protocol.md), [budget](runs/20261225-173354-1df4/budget.json) | $0.0210494 | First real run. Its [review](reviews.md) led to prompts 1.2 and stricter format checks |
 | 1 (incomplete run) | Same model, prompts 1.2 | [protocol](runs/20261226-091644-e0fd/protocol.md), [budget](runs/20261226-091644-e0fd/budget.json) | $0.0186495 | Grey Worm's answer reached the 8,000-token limit, so no judge ran. Led to prompts 1.3 and a limit of 16,000 |
 | 1 (final run) | Same model, prompts 1.3 | [protocol](runs/20261226-094331-a8b9/protocol.md), [budget](runs/20261226-094331-a8b9/budget.json) | $0.0203817 | Complete, no cut-off. The software passed; the [review](reviews.md) found 14 faults in the answers (W1 to W14), which stay open |
+| 2 | Two models: `openai/gpt-6.1-terra` for the advocates, `anthropic/claude-sonnet-5.6` for the judges, prompts 1.3 | [protocol](runs/20261226-102504-1561/protocol.md), [budget](runs/20261226-102504-1561/budget.json) | $0.256087 | Complete. The software passed; the [review](reviews.md) found 6 faults in the answers (Y1 to Y6), none of high severity, which stay open |
 
 ## Verification
 Nine automated gates, G1 to G9, check the charge sheet, agent isolation, answer formats,

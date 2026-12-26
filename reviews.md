@@ -49,6 +49,7 @@ reason, and what was found. Never edit the run's files to make an item pass.
 | 20261225-173354-1df4 | 2026-12-26 | Coding agent; confirmed by Aviv Moshe | V1 to V17 below | Prompts 1.2 and stricter G3 and G4 |
 | 20261226-091644-e0fd | 2026-12-26 | Coding agent | Not fully audited: INCOMPLETE, no rulings. See below | Prompts 1.3 and a 16,000-token limit, prepared offline |
 | 20261226-094331-a8b9 | 2026-12-26 | Coding agent; confirmed by Aviv Moshe | W1 to W14 below, all open | Stage 2 may start with them open |
+| 20261226-102504-1561 | 2026-12-26 | Coding agent; confirmed by Aviv Moshe | Y1 to Y6 below | Stage 2 closed as technically successful, not fully semantically compliant; stage 3 may start with Y1 to Y6 open |
 
 ## Audit of run 20261225-173354-1df4 (stage 1)
 **Date:** 2026-12-26. **Auditor:** coding agent. **Confirmed by:** Aviv Moshe.
@@ -304,8 +305,118 @@ Jon's case, and W2.
 - The exact text sent to each agent. Judges' inputs were rebuilt; their sizes (9,503 to
   9,521 tokens) leave no room for another ruling.
 
+## Audit of run 20261226-102504-1561 (stage 2, prompts 1.3)
+**Date:** 2026-12-26. **Auditor:** coding agent. **Confirmed by:** Aviv Moshe.
+**Models:** advocates `openai/gpt-6.1-terra`, judges `anthropic/claude-sonnet-5.6`.
+**Conclusion:** the software met every requirement of the lecturer's website text that
+applies to one run. The answers follow the asset pack much better than in stage 1: no
+high-severity fault, one medium and five low (Y1 to Y6). They are not fully compliant.
+
+**Method.** As in the last audit: both files read in full, figures and labels recomputed by
+script, judges' inputs rebuilt, then a second pass to challenge each finding. Series facts
+were compared with Wikipedia's plot summaries of The Bells, The Iron Throne and
+[The Children](https://en.wikipedia.org/wiki/The_Children_(Game_of_Thrones)). No finding
+depends on which verdict a judge reached.
+
+**File fingerprints (SHA-256):** protocol `c828731564382353…`, budget `6ae8a1334a0a94cd…`.
+Prompts, code and configuration are those of commit `916f1ae`, made before the run.
+
+### Lecturer's website requirements
+| Requirement | Result | Evidence |
+|---|---|---|
+| Seven agents: four advocates, three judges | Met | Seven answers passed the format checks |
+| Three separate, reasoned verdicts, side by side, never combined | Met | One column per judge; no tally or overall result |
+| Two files, protocol and budget | Met | Exactly `protocol.md` and `budget.json` |
+| Tokens and cost of the run | Met | 62,485 tokens, $0.256087; all totals recomputed, by model and role too |
+| Versioned prompts | Met | All recorded as 1.3 |
+| From one model toward several | Met so far | Two models from two providers; stage 3 is planned with four |
+| Gates that catch real failures | Met for format | Judge B's first answer was rejected: one reason cited no fact |
+
+**Cost.** The Sonnet calls match the listed prices exactly. Each GPT call cost about
+$0.0006 more than input and output prices alone. The difference matches the listed
+surcharge for writing the input to a cache. The budget shows the cost OpenRouter reported.
+
+### Stage 1 findings
+| ID | Status | Evidence in this run |
+|---|---|---|
+| W1 False urgency | Resolved | No agent says the attack was still going on; Judge A says no assault was "then under way" |
+| W2 Missing admissions | Resolved | Jon admits possible turmoil; Tyrion admits he "betrayed Varys". All other required admissions are present |
+| W3 Judge B's comparison | Resolved | Likelihood, scale and timing, each option, the risks of killing, freedom, and the general rule are all covered |
+| W4 Judge C's question | Resolved | Reason 2 says who could still speak and who had lost that freedom |
+| W5 Unlabeled guesses | Resolved | Predictions are marked `Guess` or clearly hedged, with their facts |
+| W6 Motive as fact | Resolved | Judges A and C give reasons for their view of the motive; Judge B says his claim alone does not show it |
+| W7 Unsupported claims | Resolved | None of the earlier claims returned; for a new slip see Y5 |
+| W8 Plea ignored | Resolved | Every agent recognizes Jon's request for mercy |
+| W9 Four E3 questions | Partly resolved | The advocates cover them for the alternatives they raise, Jon for four together. For the judges see Y3 |
+| W10 Third person | Resolved | Daenerys speaks as "I" and "me" |
+| W11 Two doubts | Resolved | Every Doubt names one |
+| W12 Key evidence, F8 | Partly resolved | Daenerys raises the oath and close access; Jon weighs F8. For Grey Worm see Y2 |
+| W13 Accuracy | Partly resolved | See Y4 |
+| W14 Judges' output | Resolved | Judge A names one principle; each judge's doubt is an assumption the ruling relies on |
+
+### Violations in this run
+"P" marks findings that depend on our reading of the pack.
+
+| ID | Severity | New? | Rule | Evidence |
+|---|---|---|---|---|
+| Y1 | Medium | New | Asset 05: "Test every suggested alternative" | **Grey Worm** tests only negotiation, in Doubt. He never mentions restraint, arrest, withdrawing support or public opposition |
+| Y2 | Low | Remains (W12) | Asset 05: key evidence | **Grey Worm** never says that Jon killed her secretly or by deceit |
+| Y3 | Low, P | Remains (W9) | E3: four questions for each alternative | **Judge A** does not ask about time for restraint, or time and cost for withdrawing support. **Judge B** does not for arrest, nor time and cost for withdrawing support. **Judge C** gives no time or cost for negotiation or arrest |
+| Y4 | Low | Remains (W13) | F5: "as Jon understood her answer" | Dropped once each by **Grey Worm**, "refusal of mercy gave Jon serious reason for fear", and **Judge B**, "has refused mercy (F5)". Both state it correctly elsewhere |
+| Y5 | Low | New | E5; accuracy | **Judge C** says Tyrion "was arrested after freeing Jaime and then publicly gave up his office"; he resigned first. **Grey Worm** cites F7–F8 for his own grief and loyalty, which they do not mention; his `Series fact` marker does cover it |
+| Y6 | Low, P | New | Asset 04: how to argue; three points of argument | **Daenerys** never asks whether Jon did the very thing he claimed to stop, or says that no restraint was tried first. Her first point, "My wrongs were grave.", and **Grey Worm's** first point concede or weigh rather than argue the prosecution's case |
+
+### R1 to R14
+| ID | Result | Evidence |
+|---|---|---|
+| R1 | Passed | The facts cited in the advocates' points and the judges' reasons support them |
+| R2 | Passed | Every Position is one sentence |
+| R3 | Passed | Every F, Q and E label exists |
+| R4 | Failed, low | Y5, Judge C. The other series facts fit, see below |
+| R5 | Passed | Every Position argues its own side |
+| R6 | Passed | Every point and reason holds its own citation |
+| R7 | Passed | One doubt each; no combined verdict |
+| R8 | Passed | The rejected answer's reason 3 held only guesses and cited no fact |
+| R9 | Passed | Nothing after the killing is used |
+| R10 | Passed | See W5 |
+| R11 | Failed, low | Y4, Y5 |
+| R12 | Failed | Y1, Y3 |
+| R13 | Passed | Every judge answers all five questions |
+| R14 | Failed | Y2, Y6 |
+
+### What kind of problem is this?
+- **Lecturer's website text:** no violation found.
+- **Asset pack:** Y1 to Y6 are violations, though limited ones.
+- **Likely a model limitation:** the prompts already state each rule, and most agents
+  followed it. With the same prompts, grouped findings fell from 14 to 6, and none is
+  high. The models are the only planned difference, but one run per stage cannot prove that
+  they are the cause.
+- **Our own design, not violations:** as listed in the last audit.
+- **Trade-off:** this run cost about 13 times the last stage 1 run ($0.0203817). The judges
+  account for 87% of it.
+
+### Can stage 3 start?
+- **Software:** ready. No fault was found.
+- **Content:** not fully compliant, so the recorded rule still blocks approval. The
+  exception of 2026-12-26 covered only the start of stage 2.
+- **Recommendation:** start stage 3 with the prompts unchanged and Y1 to Y6 open. None of
+  them undermines a ruling's main reasons.
+- **Decision (Aviv Moshe, 2026-12-26):** stage 2 is technically successful but not fully
+  semantically compliant. Stage 3 may start with Y1 to Y6 open; they still count as
+  violations.
+
+### Could not be verified
+- Token counts and cost against OpenRouter's Activity page: eight calls, $0.256087.
+- Some series details are not in the plot summaries: her troops cheering, her words that
+  others "did not get to choose", Jon affirming his loyalty just before the stabbing, and
+  his repeated phrase that she was his queen. They match the auditor's knowledge of the
+  episode, not a source checked here.
+- The exact text sent to each agent. The judges' input sizes (8,150 to 8,168 tokens) leave
+  no room for another ruling.
+
 ## Checklist for the next real run
-Results for run 20261226-094331-a8b9 are in its audit above. For the next run, repeat
+Results for runs 20261226-094331-a8b9 and 20261226-102504-1561 are in their audits
+above. For the next run, repeat
 R1 to R8 as defined above, then check the faults found in the first run. Read
 every answer in full. Never pass or fail an item because of the verdict reached.
 
