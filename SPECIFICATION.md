@@ -382,6 +382,17 @@ The new draft is checked in full.
 rule are kept with the rejected answers. The budget lists each check under the role
 "compliance check", apart from the panel. A run still has two files.
 
+**Testing the checker.** Before it guards a real run, the checker is tried on the 21 saved
+answers, whose faults are listed in `reviews.md` (answer key). `tests/try_checker.py` uses
+the gate's own rules, input and report check.
+- It passes only if every answer was checked and no broken rule was missed. Good rules that
+  the checker rejects are reported, because they cost corrections. Borderline rules count
+  neither way.
+- Its instructions may be adjusted to the results of stages 2 and 3 only. Stage 1 is the
+  final test.
+- Each paid test is saved in `checker-tests/` with its actual tokens and cost, and is never
+  overwritten.
+
 **Earlier stages.** `config/stage-1.toml` and `config/stage-2.toml` name no checker. They
 stay as records and cannot start a run.
 

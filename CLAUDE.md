@@ -10,8 +10,10 @@
   mandatory requirement must be fulfilled, whatever its severity.
 - Now: the compliance gate G10 (`SPECIFICATION.md`, section 8.6) and prompts 1.4 are built
   and tested offline with simulated answers. No real model has checked an answer yet.
-- Next, each needing approval: a paid test of the checker on saved answers, a higher
-  spending cap, one new stage 3 run, and its full audit. No paid call is approved.
+- The answer key for 21 saved answers is in `reviews.md`. `tests/try_checker.py` compares
+  the checker with it, and is tested offline only.
+- Next, each needing approval: that paid test, a higher spending cap, one new stage 3 run,
+  and its full audit. No paid call is approved.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
@@ -217,6 +219,9 @@ On Linux, use `.venv/bin/python` instead of `.venv/Scripts/python`.
 - One test file: `.venv/Scripts/python -m unittest tests.test_inputs`
 - Page with simulated answers: `.venv/Scripts/python -m tests.simulate`, then open
   http://127.0.0.1:8001
+- What the checker test would send, free: `.venv/Scripts/python -m tests.try_checker 3`
+  (stage 1, 2 or 3). With `--paid` it costs money: only the user starts it. Never adjust
+  the checker to stage 1 results
 - The application: `.venv/Scripts/python -m tribunal`, then open
   http://127.0.0.1:8000. It reads `OPENROUTER_API_KEY`, and optionally
   `TRIBUNAL_HOST` and `TRIBUNAL_PORT`, from the environment
