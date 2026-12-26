@@ -359,8 +359,7 @@ beyond the pack's sequence; real-world criminal law; evidence excluded by E6.
 database, streaming, and parallel agent calls.
 
 ## 11. Deferred decisions
-- **Before stage 3:** the exact models, and whether the length limit and
-  spending cap still fit
+None at present. Decisions deferred earlier were resolved as follows.
 
 **Resolved at the prompt stage** (approved 2026-12-24):
 - Prompts keep the pack's original profile wording.
@@ -420,3 +419,11 @@ because hidden reasoning used up its length limit:
 - Stage 3 may start with these findings open. This again relaxes the fix-every-violation
   rule for this step only. The findings still count as violations, and stage 3 is reviewed
   against the same checklist.
+
+**Resolved before stage 3** (approved 2026-12-26), in `config/stage-3.toml`:
+- Advocates: `openai/gpt-6.1-terra`. Judge A: `google/gemini-4-hydrogen`. Judge B:
+  `anthropic/claude-sonnet-5.6`. Judge C: `deepseek/deepseek-v4-pro-0813`.
+- Only the models of Judges A and C change from stage 2. The prompts, application code,
+  gates, 16,000-token limit and $1 spending cap stay the same.
+- Estimated cost: about $0.16 per run, from the stage 2 run's token use and OpenRouter's
+  prices on this date. The run's budget records the actual cost.

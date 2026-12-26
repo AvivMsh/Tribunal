@@ -5,7 +5,8 @@ three separate, reasoned verdicts. The verdicts are never combined.
 
 **Status:** the application works. Stage 1, with one model, and stage 2, with two, are
 technically successful but not fully compliant: their [reviews](reviews.md) list answers
-that still break the case's rules. Stage 3, with four models, is being planned.
+that still break the case's rules. Stage 3, with four models, is
+prepared but has not been run yet.
 
 ## The case
 TRB-JS-001: was Jon Snow justified in killing Daenerys Targaryen on purpose,

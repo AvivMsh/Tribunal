@@ -259,6 +259,15 @@ class Configurations(unittest.TestCase):
         self.assertEqual((len(advocates), len(judges), len(advocates | judges)), (1, 1, 2))
         self.assertEqual(stages["stage-2"].max_tokens, stages["stage-1"].max_tokens)
 
+    def test_stage_3_uses_one_model_for_advocates_and_a_different_one_for_each_judge(self):
+        stages = load_configs()
+        models = stages["stage-3"].models
+        self.assertEqual(len(models), 7)
+        advocates = {models[agent.id] for agent in ADVOCATES}
+        judges = {models[agent.id] for agent in JUDGES}
+        self.assertEqual((len(advocates), len(judges), len(advocates | judges)), (1, 3, 4))
+        self.assertEqual(stages["stage-3"].max_tokens, stages["stage-1"].max_tokens)
+
 
 del ApiCase  # only its subclasses are tests
 
