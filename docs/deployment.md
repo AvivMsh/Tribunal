@@ -1,12 +1,18 @@
 # Deployment
 
-How the Tribunal is put online for grading, on Amazon Lightsail:
+How the Tribunal is put online for grading, on Amazon Lightsail. It has run at
+https://tribunal.amazonlightsail.com since 27 December 2026.
 
 **Visitor → HTTPS → Lightsail distribution → HTTP → one small server → OpenRouter**
 
 The reasons and accepted trade-offs are in [SPECIFICATION.md](../SPECIFICATION.md),
 section 8.5. It costs about $7.50 a month: $5.00 for the server and $2.50 for the
-distribution, plus the cost of runs.
+distribution, plus the cost of runs. The AWS account is on the Free plan, whose credits are
+expected to cover AWS's part. That plan ends on 29 April 2027, and the site goes offline with it.
+
+The steps below describe the AWS console. The actual deployment made the same choices with
+AWS CLI. The names are `tribunal` (server), `tribunal-ip` (static IP), `tribunal-key` (SSH
+key) and `tribunal-web` (distribution).
 
 ## 1. OpenRouter key
 Create a separate key for the website, with a **$1 limit that resets daily**. Keep automatic
@@ -14,7 +20,8 @@ top-up off. Never write the key in a file of this project.
 
 ## 2. Server
 In the Lightsail console, create an instance:
-- Region Frankfurt, platform Linux, blueprint **Ubuntu 24.04 LTS** (operating system only)
+- Region Stockholm (Frankfurt was planned, but a policy of this AWS account blocks it),
+  platform Linux, blueprint **Ubuntu 24.04 LTS** (operating system only)
 - Plan: $5.00 a month, with public IPv4
 - Name: `tribunal`
 
@@ -76,4 +83,4 @@ the result goes in [reviews.md](reviews.md).
 
 ## After grading
 Download the online runs. Then delete the web address, the distribution, the instance, the
-static IP and the website's OpenRouter key. A stopped instance is still billed.
+static IP, the SSH key and the website's OpenRouter key. A stopped instance is still billed.

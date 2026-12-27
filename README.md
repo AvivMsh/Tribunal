@@ -4,7 +4,8 @@ Seven AI agents examine one hard decision from *Game of Thrones*: was Jon Snow j
 killing Daenerys Targaryen? Four advocates argue the case, and three judges with different
 principles rule on it separately. Their verdicts are never combined.
 
-**Live application:** not deployed yet. The link will be added here.
+**Live application:** https://tribunal.amazonlightsail.com. No sign-in or setup is needed.
+It is online until grading is finished.
 
 ## Graded deliverables
 | Deliverable | Where |

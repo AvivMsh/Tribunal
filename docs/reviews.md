@@ -965,10 +965,17 @@ every answer in full. Never pass or fail an item because of the verdict reached.
 | Locally, simulated answers | 2026-12-25 | Coding agent, with a script driving Chrome | Passed |
 | Locally, simulated answers | 2026-12-25 | Aviv Moshe, by hand in a browser | Passed: the simulated run worked, and both downloaded files were verified |
 | Locally, real run `20261226-094331-a8b9` | 2026-12-26 | Aviv Moshe, by hand in a browser | Passed: the three rulings appeared side by side, and both files downloaded and opened |
-| Live URL | | | Open |
+| Live URL, https://tribunal.amazonlightsail.com | 2026-12-27 | Coding agent, with scripts and a headless browser | Partly passed: every check except a full run. The run is **open** |
 
 **Checked locally:** a wrong access code is refused (the code was removed later that
 day, see `SPECIFICATION.md`, section 8.5); a full run shows live status; the
 three rulings stand side by side with no tally; the saved-runs list shows no verdict;
 a rejected answer is kept apart and marked as not valid; both files download; saved
 runs survive a restart; a run stopped midway is shown as INCOMPLETE.
+
+**Checked on the live URL:** HTTPS has a valid certificate, and HTTP redirects to it; the page
+opens without sign-in and lists the models and all ten saved runs; all 20 protocol and budget
+files download and are identical to the repository's; page, model list and run list come with
+`no-store` and not from a cache; other files cannot be downloaded; an invalid start request
+reaches the application and is refused; all of this data is still there after a server reboot,
+and the service starts by itself. **Not checked:** a real run started on the live page.

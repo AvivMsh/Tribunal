@@ -17,9 +17,11 @@
   documents cite the new ones.
 - Public repository: https://github.com/AvivMsh/Tribunal, branch `main` only. Work on `dev`
   and update `main` from it. Every push needs the user's approval.
-- Deployment was approved on 2026-12-26 and follows `docs/deployment.md`. The user does the
-  AWS console steps. The website gets its own OpenRouter key with a $1 limit that resets
-  daily. Nothing is created on AWS yet; it is planned for 2026-12-27.
+- Deployment was approved on 2026-12-26 and follows `docs/deployment.md`. The website
+  has its own OpenRouter key with a $1 limit that resets daily.
+- Live since 2026-12-27 at https://tribunal.amazonlightsail.com, in Stockholm. Still open: a full
+  run on the live page (M5, `docs/reviews.md`) and the submission. The AWS account is on the
+  Free plan, which ends on 2027-04-29. Never upgrade it or add a payment method.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.
 
@@ -153,6 +155,7 @@ From the course assistant's guidance. These are not lecturer requirements.
 | 2026-12-25 | One model first; stages 2 and 3 only after a successful full run | Verify before adding models |
 | 2026-12-25 | Charge sheet compared once with the pack, then checked by checksum | The app must not depend on the private Word document |
 | 2026-12-25 | Temporary hosting on AWS Lightsail with a free AWS HTTPS address, about $7.50 a month | No domain purchase, little maintenance |
+| 2026-12-27 | The server is in Stockholm instead of Frankfurt, and the coding agent deploys with AWS CLI | An AWS policy blocks Frankfurt for this account; the price is the same |
 | 2026-12-25 | Word document and `CourseRequirements.md` stay private and leave Git history before publishing | They are the course's materials |
 | 2026-12-25 | Stage 1 uses `anthropic/claude-haiku-5.5` for all seven agents | Low cost ($0.10 input, $0.50 output per million tokens on this date) and fairly predictable length |
 | 2026-12-25 | At most 8,000 tokens per answer | A cut-off answer fails its agent; unused tokens cost nothing |
