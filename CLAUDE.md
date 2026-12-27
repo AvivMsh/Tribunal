@@ -20,7 +20,8 @@
 - Deployment was approved on 2026-12-26 and follows `docs/deployment.md`. The website
   has its own OpenRouter key with a $1 limit that resets daily.
 - Live since 2026-12-27 at https://tribunal.amazonlightsail.com, in Stockholm. M5 passed there
-  with run `20261227-091059-d4b8`, which closes no stage. Still open: the submission. The AWS account is on the
+  with run `20261227-091059-d4b8`, which closes no stage (findings L1 to L9). The graded
+  protocol stays that of run `20261226-180428-f5c1`. Still open: the submission. The AWS account is on the
   Free plan, which ends on 2027-04-29. Never upgrade it or add a payment method.
 - Deadline: 18 January 2027.
 - Update this section whenever the phase changes.

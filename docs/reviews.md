@@ -53,6 +53,7 @@ reason, and what was found. Never edit the run's files to make an item pass.
 | 20261226-144928-6456 | 2026-12-26 | Coding agent; reviewed by Aviv Moshe | Z1 to Z9 below | **Stage 3 not approved.** Every mandatory requirement must be met first; a compliance gate is being built |
 | 20261226-172636-6467 | 2026-12-26 | Coding agent | Not fully audited: INCOMPLETE, one ruling. See its review below | Compliance gate removed; new closing rule |
 | 20261226-180428-f5c1 | 2026-12-26 | Coding agent; confirmed by Aviv Moshe | X1 to X10 below | **Stage 3 closed** under the closing rule; X1 to X10 published as known model limits |
+| 20261227-091059-d4b8 | 2026-12-27 | Coding agent; publication approved by Aviv Moshe | L1 to L9 below | Published as known model limits. Live site test; closes no stage |
 
 ## Audit of run 20261225-173354-1df4 (stage 1)
 **Date:** 2026-12-26. **Auditor:** coding agent. **Confirmed by:** Aviv Moshe.
@@ -943,9 +944,46 @@ auditor's knowledge of the series, and the pack itself says that she was unarmed
 of the models, and make no further run. The optional repeat is only for a fault that must be
 fixed, and there is none.
 
+## Review of run 20261227-091059-d4b8 (live site, prompts 1.4)
+**Date:** 2026-12-27. **Reviewer:** coding agent. **Approved for publication by:** Aviv Moshe.
+**Models:** as in the final stage 3 run. **Purpose of the run:** to test the live site (M5).
+**Conclusion:** COMPLETE, and the software met the lecturer's requirements. The answers do not
+follow every rule of the pack: one fault of high severity, five medium and three low (L1 to L9).
+The run closes no stage. Because of L1 it would not qualify to. The graded protocol stays that of
+run `20261226-180428-f5c1`.
+
+**Method.** All seven answers read in full against each agent's prompt and the charge sheet.
+Labels, closing lengths, totals and mentions of other judges checked by script. Series events
+were checked only against the reviewer's knowledge of the series. No finding depends on which
+verdict a judge reached.
+
+### Violations in this run
+| ID | Severity | Rule | Evidence |
+|---|---|---|---|
+| L1 | High | E1, E2 | **Judge C**, reason 2, uses what happened after the killing: Jon "did not seize the throne, kill her supporters, or use Drogon", and "his act stopped one disaster without creating another large-scale one". Jon could not know this, and it supports a main reason |
+| L2 | Medium | Questions this judge must ask; E7 | **Judge C** does not say who could still speak, disagree or forgive, only that this space "was already gone". It says that Jon "had to answer for his own choice, and he did", with no source |
+| L3 | Medium | E3 | **Judge C** tests only public opposition with all four questions. For arrest, negotiation and withdrawing support, time and the cost of failure are missing |
+| L4 | Medium | Test the rule that was stated | **Judge A** states a rule about a ruler with overwhelming force who has recently killed soldiers and civilians, then says that Grey Worm could use "that exact rule" to kill Jon. That description does not fit Jon |
+| L5 | Medium | E5, E7; accuracy | **Judge A** says that the killing "operated as one private person punishing her for King's Landing", which no fact shows. It says that Jon and Tyrion argue that there were no working courts; neither does |
+| L6 | Medium | Questions this judge must ask | **Judge B** never says how likely negotiation was to work, only that it was "the best alternative". Its own doubt says that this could change the verdict |
+| L7 | Low | Cite a fact only for what it says | **Judge A** cites F3 for Jon's dissent over the executions, and F6 for "no new battle had begun" |
+| L8 | Low | Key evidence to stress | **Jon** does not say that he gained nothing. **Tyrion** does not call Drogon's power unmatched. **Daenerys** does not say that Jon never tried to restrain her |
+| L9 | Low | Labels | No `Series fact`: "Daenerys was unarmed" (**Tyrion**, citing F6), "No group decision authorized the killing" (**Daenerys**), Tyrion as a prisoner (**Judge B**), "There was no institution left that could judge her" (**Judge C**). No `Guess` on "More mass killing was very likely" (**Judge B**, heading of reason 1) |
+
+No violation was found in Grey Worm's answer.
+
+### R1 to R14
+| Result | Items |
+|---|---|
+| Passed | R2, R3, R5, R6, R7, R8 |
+| Failed | R1 (L7), R4 (L9), R9 (L1), R10 (L1, L9), R11 (L2, L4, L5), R12 (L3), R13 (L2, L6), R14 (L8, low) |
+
+Most of these faults are of kinds already found in earlier runs. No further run or prompt change
+follows from them.
+
 ## Checklist for the next real run
-Results for runs 20261226-094331-a8b9, 20261226-102504-1561, 20261226-144928-6456 and
-20261226-180428-f5c1 are in their audits above. For the next run, repeat
+Results for runs 20261226-094331-a8b9, 20261226-102504-1561, 20261226-144928-6456,
+20261226-180428-f5c1 and 20261227-091059-d4b8 are in their sections above. For the next run, repeat
 R1 to R8 as defined above, then check the faults found in the first run. Read
 every answer in full. Never pass or fail an item because of the verdict reached.
 
@@ -984,5 +1022,5 @@ and the service starts by itself.
 **Live run `20261227-091059-d4b8`:** started on the page without sign-in, with the default models. The files in
 `runs/`, on the server, from the live download and in the user's downloads are identical. The
 seven calls add up to the totals: 50,530 tokens and $0.1750147. This row is about the website,
-not about the content of the answers. SHA-256: protocol `b9a41506387b92bd…`, budget
+not about the content of the answers, which has its own review above. SHA-256: protocol `b9a41506387b92bd…`, budget
 `1579302a307e2f6f…`.

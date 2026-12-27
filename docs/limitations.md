@@ -14,7 +14,11 @@ every content rule of the case.
   - Daenerys claimed that Jon saw something he did not. No judge relied on it.
 
   The full list, X1 to X10, is in [reviews.md](reviews.md), with those of earlier runs.
-- Only the documented stage runs were audited. Runs with other models, including free ones,
+- **The live test run shows the same limits.** In run `20261227-091059-d4b8`, Judge C based one of its main
+  reasons on what happened after the killing, which the case forbids. This is a fault of high
+  severity. The run tested the website and is not the graded one. All its findings, L1 to L9,
+  are in [reviews.md](reviews.md).
+- Only the documented stage runs and the live test run were checked for meaning. Runs with other models, including free ones,
   pass the same automated gates or are marked INCOMPLETE, but nobody has checked their meaning.
 - The audits were done by a coding agent and confirmed by the project's author. They can
   miss faults too.
@@ -28,7 +32,8 @@ every content rule of the case.
 | 1 | `20261226-094331-a8b9` | W1 to W14 | 3 | 8 | 3 |
 | 2 | `20261226-102504-1561` | Y1 to Y6 | 0 | 1 | 5 |
 | 3, first run | `20261226-144928-6456` | Z1 to Z9 | 0 | 4 | 5 |
-| 3, final run | `20261226-180428-f5c1` | X1 to X10 | 0 | 5 | 5 |
+| 3, final run (graded) | `20261226-180428-f5c1` | X1 to X10 | 0 | 5 | 5 |
+| None, live site test | `20261227-091059-d4b8` | L1 to L9 | 1 | 5 | 3 |
 
 Stage 3 was closed under a rule set before its final run: no broken lecturer requirement or
 automated gate, and no ruling that mainly relies on an invented or false fact. See
