@@ -255,6 +255,7 @@ class PageAndSettings(ApiCase):
         web = storage.ROOT / "tribunal" / "web"
         text = "".join((web / name).read_text(encoding="utf-8") for name in ("index.html", "app.js"))
         self.assertIsNone(re.search(r"stage[- ][123]", text, re.IGNORECASE))
+        self.assertNotIn("all-models", text)  # one menu for each agent, none for all of them
         for words in ('["Download Protocol", "protocol.md"]', '["Download Budget", "budget.json"]'):
             self.assertIn(words, text)
 

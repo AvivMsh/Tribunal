@@ -507,8 +507,9 @@ because hidden reasoning used up its length limit:
   limits of the models. No further paid run is planned.
 
 **Decided before deployment** (2026-12-26):
-- The page no longer offers the three stages. A user chooses a model for each agent, or one
-  for all seven, from every compatible OpenRouter model, free or paid, with its price shown.
+- The page no longer offers the three stages. A user chooses a model for each agent from
+  every compatible OpenRouter model, free or paid, with its price shown. (A menu that set one
+  model for all seven was removed on 2026-12-27 to keep the page simple.)
 - The lecturer's texts require the progression from one model toward several, not presets.
   The recorded runs, `docs/progression.md` and `docs/stages/` show it. The files named
   above as `tribunal/config/stage-*.toml` are now in `docs/stages/`.

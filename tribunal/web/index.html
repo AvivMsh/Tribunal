@@ -10,20 +10,13 @@
 <body>
   <header>
     <h1>Tribunal</h1>
-    <p>Was Jon Snow justified in killing Daenerys Targaryen? Four advocates argue the
-      case and three judges rule separately. Their rulings are never combined: weighing
-      them is up to you.</p>
+    <p>An AI-powered tribunal examining the case of Jon Snow and Daenerys Targaryen.</p>
   </header>
 
   <main>
     <section aria-labelledby="start-title">
       <h2 id="start-title">Start a run</h2>
       <form id="start">
-        <fieldset class="row">
-          <legend>One model for all agents</legend>
-          <label>Model <select id="all-models"></select><small></small></label>
-          <button type="button" id="apply-all">Apply to all seven</button>
-        </fieldset>
         <fieldset>
           <legend>Model for each agent</legend>
           <div id="agents"></div>
@@ -33,7 +26,10 @@
         <p>Prices are in US dollars per million tokens, set by OpenRouter. They cover input
           (what the agent reads) and output (what it writes, including hidden reasoning).
           Free models are limited per day and can be busy, so a run may end INCOMPLETE.</p>
-        <button id="start-button" class="start" disabled>Start Run</button>
+        <div class="row">
+          <button id="start-button" class="start" disabled>Start Run</button>
+          <div id="downloads" class="row"></div>
+        </div>
       </form>
       <p id="message" role="status"></p>
       <p><a href="https://github.com/AvivMsh/Tribunal/blob/main/docs/progression.md">How the

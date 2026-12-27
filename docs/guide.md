@@ -110,7 +110,7 @@ The page needs no sign-in: anyone who can open it can start a run, one at a time
 Never write the key in a file of this project.
 
 **Models.** The page offers every compatible text model on OpenRouter, free and paid, with
-its price. Choose one for each agent, or one for all seven. The list comes from OpenRouter
+its price. Choose one for each agent. The list comes from OpenRouter
 and is refreshed every hour; `tribunal/config/models.toml` names the models selected
 first, which are those of the final stage 3 run, and the length limit of an answer.
 

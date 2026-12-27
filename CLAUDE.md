@@ -155,6 +155,8 @@ From the course assistant's guidance. These are not lecturer requirements.
 | 2026-12-25 | One model first; stages 2 and 3 only after a successful full run | Verify before adding models |
 | 2026-12-25 | Charge sheet compared once with the pack, then checked by checksum | The app must not depend on the private Word document |
 | 2026-12-25 | Temporary hosting on AWS Lightsail with a free AWS HTTPS address, about $7.50 a month | No domain purchase, little maintenance |
+| 2026-12-27 | The page has a one-sentence introduction and no menu for all seven agents. The download buttons stand next to Start Run and appear once a run has ended and its file exists | A simpler page. Changes the 2026-12-26 page decision |
+| 2026-12-27 | Dark theme. A run shows its status, the three separate verdicts and its total cost; everything else is in cards that start closed. Both verdict values look the same | A compact page where the reader chooses what to inspect, without favoring a verdict |
 | 2026-12-27 | The server is in Stockholm instead of Frankfurt, and the coding agent deploys with AWS CLI | An AWS policy blocks Frankfurt for this account; the price is the same |
 | 2026-12-25 | Word document and `CourseRequirements.md` stay private and leave Git history before publishing | They are the course's materials |
 | 2026-12-25 | Stage 1 uses `anthropic/claude-haiku-5.5` for all seven agents | Low cost ($0.10 input, $0.50 output per million tokens on this date) and fairly predictable length |

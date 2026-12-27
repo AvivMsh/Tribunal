@@ -5,7 +5,9 @@ const $ = (id) => document.getElementById(id);
 const POLL = 2000;
 let agents = []; // the panel: id, name, role and default model
 let shown = null; // the id of the run on the page
+let started = null; // the run this page started, until it ends
 let timer = null;
+let drawn = ""; // the data now on the page, so that an open card is not redrawn for nothing
 
 function el(tag, content = "", className = "") {
   const node = document.createElement(tag);
@@ -22,8 +24,9 @@ function table(columns, rows) {
   return el("div", [el("table", [el("thead", [head]), el("tbody", body)])], "scroll");
 }
 
-function folded(title, content, className = "") {
-  return el("details", [el("summary", title), ...content], className);
+// A card that starts closed and opens on its own.
+function card(title, content, className = "") {
+  return el("details", [el("summary", title), el("div", content)], className);
 }
 
 async function api(path, options) {
@@ -38,12 +41,11 @@ function say(text, isError = false) {
   $("message").className = isError ? "error" : "";
 }
 
-function cost(amount, missing) {
-  const note = missing ? ` (${missing} call${missing === 1 ? "" : "s"} did not report a cost)` : "";
-  return (amount === null ? "not reported" : "$" + amount) + note;
-}
-
-const figure = (value) => (value === null ? "not reported" : value);
+const without = (missing, what) =>
+  (missing ? ` (${missing} call${missing === 1 ? "" : "s"} did not report ${what})` : "");
+const cost = (amount, missing) =>
+  (amount === null ? "not reported" : "$" + amount) + without(missing, "a cost");
+const tokens = (count, missing) => (count === null ? "not reported" : count) + without(missing, "it");
 
 // --- Start a run -----------------------------------------------------------
 
@@ -77,7 +79,6 @@ async function loadModels() {
   const data = await api("models");
   agents = data.agents;
   const first = data.models.length ? data.models[0].id : "";
-  fillMenu($("all-models"), data.models, first);
   $("agents").replaceChildren(...agents.map((agent) => {
     const menu = el("select");
     menu.id = "model-" + agent.id;
@@ -107,6 +108,7 @@ async function startRun(event) {
         models: Object.fromEntries(agents.map((agent) => [agent.id, $("model-" + agent.id).value])),
       }),
     });
+    started = id;
     say("The run has started. It continues even if you close this page.");
     location.hash = id;
     await loadSaved();
@@ -137,83 +139,101 @@ async function loadSaved() {
 
 // --- One run ---------------------------------------------------------------
 
-function ruling(judge, role, fields) {
-  const parts = [el("h3", judge), el("p", role)];
-  if (!fields) return el("article", [...parts, el("p", "No valid ruling.")], "ruling");
-  for (const [name, text] of Object.entries(fields)) {
-    parts.push(el("h4", name), el("div", text, name === "Verdict" ? "text verdict" : "text"));
-  }
-  return el("article", parts, "ruling");
+function verdict(judge, fields, running) {
+  const text = fields ? fields.Verdict : running ? "Not ruled yet" : "No valid ruling";
+  return el("article", [el("h4", judge.Agent), el("p", judge.Role.replace("Judge, ", ""), "note"),
+    el("div", text, fields ? "verdict" : "note")]);
 }
 
-function argument(agent, fields) {
-  const parts = fields
+function answer(title, fields, missing) {
+  return card(title, fields
     ? Object.entries(fields).flatMap(([name, text]) => [el("h4", name), el("div", text, "text")])
-    : [el("p", "No valid argument.")];
-  return folded(`${agent.Agent} (${agent.Role})`, parts);
+    : [el("p", missing)]);
 }
 
-function usage(totals) {
-  const row = (name, t) => [name, t.calls, figure(t.prompt_tokens), figure(t.completion_tokens),
-    figure(t.total_tokens), cost(t.cost_usd, t.calls_not_reporting.cost_usd)];
-  const columns = (first) => [first, "Calls", "Input tokens", "Output tokens", "Total tokens", "Cost"];
-  const group = (first, items) => table(columns(first), Object.entries(items).map(([n, t]) => row(n, t)));
-  return [
-    table(columns("Total"), [row("Whole run", totals.run)]),
-    el("h4", "By model"), group("Model", totals.by_model),
-    el("h4", "By role"), group("Role", totals.by_role),
-    el("h4", "By agent"), group("Agent", totals.by_agent),
-  ];
+const pairs = (item) => table(["Item", "Value"], Object.entries(item));
+const rows = (items) => table(Object.keys(items[0]).map((name) => name.replaceAll("_", " ")),
+  items.map((item) => Object.values(item).map((value) => value ?? "not reported")));
+
+function tokenTable(first, items) {
+  const kinds = ["prompt_tokens", "completion_tokens", "total_tokens"];
+  return table([first, "Input tokens", "Output tokens", "Total tokens"], Object.entries(items).map(
+    ([name, t]) => [name, ...kinds.map((kind) => tokens(t[kind], t.calls_not_reporting[kind]))]));
 }
 
-function downloads(id) {
+function costTable(first, items) {
+  return table([first, "Calls", "Cost"], Object.entries(items).map(
+    ([name, t]) => [name, t.calls, cost(t.cost_usd, t.calls_not_reporting.cost_usd)]));
+}
+
+// The buttons belong to the run on the page. Each one appears only if its file exists.
+async function showDownloads(id) {
   const files = [["Download Protocol", "protocol.md"], ["Download Budget", "budget.json"]];
-  return el("p", files.map(([title, name]) => {
+  const links = await Promise.all(files.map(async ([title, name]) => {
     const link = el("a", title, "download");
     link.href = `api/runs/${id}/files/${name}`;
-    return link;
-  }), "row");
+    const response = await fetch(link.href, { method: "HEAD" }).catch(() => null);
+    return response && response.ok ? link : null;
+  }));
+  if (shown !== id) return; // another run was opened meanwhile
+  const found = links.filter(Boolean);
+  $("downloads").replaceChildren(...found, ...(found.length ? [el("small", "Run " + id)] : []));
 }
 
-function showRun({ id, running, protocol, budget }) {
+function showRun(run) {
+  if (JSON.stringify(run) === drawn) return;
+  drawn = JSON.stringify(run);
+  const { running, protocol, budget } = run;
+  const { record, agents, rejected, checks } = protocol;
+  const { totals, calls } = budget;
   const open = new Set([...document.querySelectorAll("#run-content details[open] > summary")]
     .map((summary) => summary.textContent));
-  const { record, agents, rejected, checks } = protocol;
+
   const done = agents.filter((agent) => agent.Result === "valid answer").length;
-  let status = `${record.Status}: ${done} of 7 agents gave a valid answer.`;
-  if (running) status = `RUNNING: ${done} of 7 agents have answered.`;
-  else if (record["Finished (UTC)"] === "not finished") status += " The run was interrupted.";
-  $("run-status").textContent = status;
+  let text = `${done} of 7 agents gave a valid answer.`;
+  if (running) text = `${done} of 7 agents have answered.`;
+  else if (record["Finished (UTC)"] === "not finished") text += " The run was interrupted.";
+  const status = running ? "RUNNING" : record.Status;
+  $("run-status").replaceChildren(el("span", status, "badge " + status.toLowerCase()), text);
 
   const judges = agents.filter((agent) => agent.Agent in protocol.rulings);
   const advocates = agents.filter((agent) => agent.Agent in protocol.arguments);
-  const parts = [
-    el("p", record.Question),
-    downloads(id),
-    el("h3", "The three rulings"),
-    el("p", "Each judge ruled separately. The rulings are never combined."),
-    el("div", judges.map((j) => ruling(j.Agent, j.Role.replace("Judge, ", ""), protocol.rulings[j.Agent])), "rulings"),
-    el("h3", "The four arguments"),
-    ...advocates.map((a) => argument(a, protocol.arguments[a.Agent])),
-    el("h3", "Agents"),
-    table(Object.keys(agents[0]), agents.map((agent) => Object.values(agent))),
-    el("h3", "Usage and cost"),
-    ...usage(budget.totals),
-  ];
+  const technical = [card("Run record", [pairs(record)]), card("Agents and models", [rows(agents)])];
+  if (calls.length) technical.push(card("Attempts", [rows(calls)]));
   if (rejected.length) {
-    parts.push(folded("Rejected answers (not valid, not used)", [
+    technical.push(card("Rejected answers (not valid, not used)", [
       el("p", "Kept only for review. These are not arguments or rulings of this Tribunal, and any verdict inside them does not count."),
-      table(Object.keys(rejected[0]), rejected.map((row) => Object.values(row))),
+      rows(rejected),
     ], "rejected"));
   }
   if (checks && checks.results.length) {
     // Only runs made with the former compliance gate have these.
-    parts.push(folded("Compliance checks", [
+    technical.push(card("Compliance checks", [
       el("p", "A checker model compared every answer with the case pack's rules for its author. It is a gate, not a member of the panel, has no view on the verdict and can be wrong."),
-      table(Object.keys(checks.results[0]), checks.results.map((row) => Object.values(row))),
+      pairs(checks.checker), rows(checks.results),
     ]));
   }
-  $("run-content").replaceChildren(...parts);
+
+  $("run-content").replaceChildren(
+    el("p", ["Total run cost: ", el("strong", cost(totals.run.cost_usd, totals.run.calls_not_reporting.cost_usd))], "cost"),
+    el("h3", "Three separate verdicts"),
+    el("div", judges.map((j) => verdict(j, protocol.rulings[j.Agent], running)), "verdicts"),
+    el("h3", "Judges' detailed reasoning"),
+    el("div", judges.map((j) => answer(j.Agent, protocol.rulings[j.Agent], "No valid ruling.")), "three"),
+    el("h3", "Advocates' arguments"),
+    el("div", advocates.map((a) =>
+      answer(`${a.Agent} (${a.Role.replace("Advocate, ", "")})`, protocol.arguments[a.Agent], "No valid argument.")), "two"),
+    el("h3", "Tokens and cost"),
+    el("div", [
+      card("Token usage", [tokenTable("Total", { "Whole run": totals.run }), tokenTable("Agent", totals.by_agent),
+        tokenTable("Model", totals.by_model), tokenTable("Category", totals.by_role)]),
+      card("Cost by agent", [costTable("Agent", totals.by_agent)]),
+      card("Cost by model", [costTable("Model", totals.by_model)]),
+      card("Cost by category", [costTable("Category", totals.by_role), costTable("Total", { "Whole run": totals.run })]),
+    ], "two"),
+    el("h3", "Technical details"),
+    el("div", technical, "one"),
+  );
   for (const details of document.querySelectorAll("#run-content details")) {
     details.open = open.has(details.firstElementChild.textContent);
   }
@@ -226,11 +246,17 @@ async function follow(id) {
     if (shown !== id) return; // another run was opened meanwhile
     showRun(run);
     again = run.running;
-    if (!again) await loadSaved();
+    if (!again && id === started) {
+      started = null;
+      say("");
+    }
+    if (!again) await Promise.all([showDownloads(id), loadSaved()]);
   } catch (error) {
     if (shown !== id) return;
     $("run-status").textContent = error.message;
+    drawn = "";
     again = error instanceof TypeError; // no connection: try again
+    if (!again) await showDownloads(id); // a damaged run may still have a file
   }
   if (again && shown === id) timer = setTimeout(follow, POLL, id);
 }
@@ -239,18 +265,16 @@ function openFromAddress() {
   clearTimeout(timer);
   shown = /^#[0-9]{8}-[0-9]{6}-[0-9a-f]{4}$/.test(location.hash) ? location.hash.slice(1) : null;
   $("run").hidden = !shown;
+  $("downloads").replaceChildren();
   if (!shown) return;
   $("run-title").textContent = "Run " + shown;
   $("run-status").textContent = "Loading…";
+  drawn = "";
   $("run-content").replaceChildren();
   follow(shown);
 }
 
 $("start").addEventListener("submit", startRun);
-$("apply-all").addEventListener("click", () => {
-  for (const agent of agents) select($("model-" + agent.id), $("all-models").value);
-  say("The model is now selected for all seven agents.");
-});
 window.addEventListener("hashchange", openFromAddress);
 loadModels().catch((error) => say(error.message, true));
 loadSaved().catch((error) => { $("saved").textContent = error.message; });
