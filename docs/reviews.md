@@ -965,7 +965,8 @@ every answer in full. Never pass or fail an item because of the verdict reached.
 | Locally, simulated answers | 2026-12-25 | Coding agent, with a script driving Chrome | Passed |
 | Locally, simulated answers | 2026-12-25 | Aviv Moshe, by hand in a browser | Passed: the simulated run worked, and both downloaded files were verified |
 | Locally, real run `20261226-094331-a8b9` | 2026-12-26 | Aviv Moshe, by hand in a browser | Passed: the three rulings appeared side by side, and both files downloaded and opened |
-| Live URL, https://tribunal.amazonlightsail.com | 2026-12-27 | Coding agent, with scripts and a headless browser | Partly passed: every check except a full run. The run is **open** |
+| Live URL, https://tribunal.amazonlightsail.com | 2026-12-27 | Coding agent, with scripts and a headless browser | Passed, except for a full run, which followed (next row) |
+| Live URL, real run `20261227-091059-d4b8` | 2026-12-27 | Aviv Moshe, by hand in a browser; files checked by the coding agent | Passed: COMPLETE, seven of seven valid answers, and both files downloaded |
 
 **Checked locally:** a wrong access code is refused (the code was removed later that
 day, see `SPECIFICATION.md`, section 8.5); a full run shows live status; the
@@ -978,4 +979,10 @@ opens without sign-in and lists the models and all ten saved runs; all 20 protoc
 files download and are identical to the repository's; page, model list and run list come with
 `no-store` and not from a cache; other files cannot be downloaded; an invalid start request
 reaches the application and is refused; all of this data is still there after a server reboot,
-and the service starts by itself. **Not checked:** a real run started on the live page.
+and the service starts by itself.
+
+**Live run `20261227-091059-d4b8`:** started on the page without sign-in, with the default models. The files in
+`runs/`, on the server, from the live download and in the user's downloads are identical. The
+seven calls add up to the totals: 50,530 tokens and $0.1750147. This row is about the website,
+not about the content of the answers. SHA-256: protocol `b9a41506387b92bd…`, budget
+`1579302a307e2f6f…`.
